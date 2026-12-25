@@ -45,21 +45,6 @@ async function styleFor(view: View): Promise<StyleSpecification> {
   return base
 }
 
-function circle(km: number): [number, number][] {
-  const dLat = km / 111.195
-  const dLon = dLat / Math.cos((OFFICE.lat * Math.PI) / 180)
-  return Array.from({ length: 97 }, (_, i) => {
-    const a = (i / 96) * 2 * Math.PI
-    return [OFFICE.lon + dLon * Math.sin(a), OFFICE.lat + dLat * Math.cos(a)]
-  })
-}
-const ringData = (km: number) => ({
-  type: 'FeatureCollection' as const,
-  features: [
-    { type: 'Feature' as const, properties: { part: 'outside' }, geometry: { type: 'Polygon' as const, coordinates: [[[70, 5], [85, 5], [85, 20], [70, 20], [70, 5]], circle(km).reverse()] } },
-    { type: 'Feature' as const, properties: { part: 'edge' }, geometry: { type: 'LineString' as const, coordinates: circle(km) } },
-  ],
-})
 const placeData = (places: Place[]) => ({
   type: 'FeatureCollection' as const,
   features: places.map((p, i) => ({
@@ -75,7 +60,7 @@ function drawTag(id: string) {
   const r = 2
   const c = document.createElement('canvas')
   const g = c.getContext('2d')!
-  const font = "700 13px 'Anek Kannada Variable', sans-serif"
+  const font = "700 13px 'Figtree Variable', sans-serif"
   g.font = font
   const w = Math.ceil(g.measureText(text).width) + 16
   const h = 23
@@ -97,8 +82,8 @@ function drawTag(id: string) {
   g.font = font
   g.fillStyle = '#fff'
   g.textAlign = 'center'
-  g.textBaseline = 'middle'
-  g.fillText(text, w / 2, h / 2 + 1.5)
+  // Centre on the height of the digits, not on the font's own box.
+  g.fillText(text, w / 2, (h + g.measureText('0').actualBoundingBoxAscent) / 2)
   return g.getImageData(0, 0, c.width, c.height)
 }
 
@@ -107,7 +92,6 @@ export interface Handlers { onPick: (id: string) => void; onHover: (id?: string)
 export class FoodMap {
   readonly map: MapLibre
   private places: Place[] = []
-  private km = 6
   private ready = false
   private office: maplibregl.Marker
   private focus?: maplibregl.Marker
@@ -119,7 +103,7 @@ export class FoodMap {
   constructor(el: HTMLElement, view: View, private on: Handlers) {
     this.map = new maplibregl.Map({
       container: el, style: { version: 8, sources: {}, layers: [] },
-      center: [OFFICE.lon, OFFICE.lat], zoom: calm() ? 13.4 : 11.6, minZoom: 10, maxZoom: 19.5, maxPitch: 68,
+      center: [OFFICE.lon, OFFICE.lat], zoom: 12.4, minZoom: 10, maxZoom: 19.5, maxPitch: 68,
       attributionControl: false,
     })
     this.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
@@ -128,7 +112,7 @@ export class FoodMap {
     this.map.touchZoomRotate.enableRotation()
     this.map.setMissingStyleImageResolver(async (id) => {
       if (id.startsWith('tag:')) {
-        await document.fonts.load("700 13px 'Anek Kannada Variable'", '₹0')
+        await document.fonts.load("700 13px 'Figtree Variable'", '₹0')
         if (!this.map.hasImage(id)) this.map.addImage(id, drawTag(id), { pixelRatio: 2 })
       } else if (!this.map.hasImage(id)) {
         // The base styles name a few patterns their sprite does not have. Leave those clear.
@@ -162,9 +146,10 @@ export class FoodMap {
     void this.setView(view)
   }
 
-  intro() {
-    if (!calm()) this.map.easeTo({ zoom: 13.5, pitch: 38, bearing: -12, duration: 1800, easing: EASE, padding: this.padding })
-    else this.map.jumpTo({ zoom: 13.4, padding: this.padding })
+  /** Opens on both neighbourhoods, settling into a slight tilt. */
+  intro(places: Place[]) {
+    if (!calm()) this.map.jumpTo({ pitch: 34, bearing: -8 })
+    this.frame(places)
   }
 
   async setView(view: View) {
@@ -185,10 +170,7 @@ export class FoodMap {
     const m = this.map
     if (m.getSource('places')) return
     const view = m.getContainer().dataset.view as View
-    m.addSource('ring', { type: 'geojson', data: ringData(this.km) })
     m.addSource('places', { type: 'geojson', data: placeData(this.places) })
-    m.addLayer({ id: 'ring-outside', type: 'fill', source: 'ring', filter: ['==', ['get', 'part'], 'outside'], paint: { 'fill-color': view === 'map' ? '#0a3a2c' : '#000', 'fill-opacity': view === 'map' ? 0.13 : 0.38 } })
-    m.addLayer({ id: 'ring-edge', type: 'line', source: 'ring', filter: ['==', ['get', 'part'], 'edge'], paint: { 'line-color': view === 'map' ? '#0b6b4f' : '#ffb81c', 'line-width': 2, 'line-dasharray': [2, 2] } })
     m.addLayer({
       id: 'place-dots', type: 'circle', source: 'places',
       paint: {
@@ -210,11 +192,6 @@ export class FoodMap {
   setPlaces(places: Place[]) {
     this.places = places
     if (this.ready) this.map.getSource<GeoJSONSource>('places')?.setData(placeData(places))
-  }
-
-  setRing(km: number) {
-    this.km = km
-    if (this.ready) this.map.getSource<GeoJSONSource>('ring')?.setData(ringData(km))
   }
 
   /** Raises one place above the rest. Selected places bounce in, hovered ones just appear. */
@@ -254,18 +231,12 @@ export class FoodMap {
     if (camera) m.easeTo({ ...camera, pitch: m.getPitch(), padding: this.padding, duration: calm() ? 0 : 800, easing: EASE })
   }
 
-  fitRing() {
-    const c = circle(this.km)
-    this.fit(c.reduce((x, p) => x.extend(p), new maplibregl.LngLatBounds(c[0], c[0])), 24, 15.5)
-  }
-
   /** Brings a set of results into view, keeping the office in frame. */
   frame(places: Place[]) {
     if (!places.length) return
     const b = new maplibregl.LngLatBounds([OFFICE.lon, OFFICE.lat], [OFFICE.lon, OFFICE.lat])
-    // The nearest few dozen are enough. A stray far result should not zoom everything out.
-    for (const p of [...places].sort((a, c) => a.km - c.km).slice(0, 40)) b.extend([p.lon, p.lat])
-    this.fit(b, 48, 15.2)
+    for (const p of places) b.extend([p.lon, p.lat])
+    this.fit(b, innerWidth < 720 ? 30 : 56, 15.2)
   }
 
   toOffice() { this.flyTo(OFFICE, 14.2, 900) }

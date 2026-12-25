@@ -1,9 +1,8 @@
 import raw from '../public/places.json?raw'
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, OCCASIONS, applied, fromParams, openState, search, toParams, understand, wayOut, weekMinute, type Filters, type Place } from './lib'
+import { AREAS, DEFAULTS, OCCASIONS, applied, fromParams, openState, search, toParams, understand, wayOut, weekMinute, type Filters, type Place } from './lib'
 
 const place = (over: Partial<Place>): Place => ({ id: 'n1', name: 'X', lat: 0, lon: 0, km: 1, kind: 'eat', area: 'Jayanagar', cuisines: [], order: [], vibes: [], ...over })
-const none = new Set<string>()
 const all = [
   place({ id: 'n1', name: 'Taaza Thindi', two: 100, cuisines: ['South Indian'], diet: 'veg', alcohol: false, rating: 4.6, votes: 9000 }),
   place({ id: 'n2', name: 'Nagarjuna', two: 800, km: 3, cuisines: ['Andhra', 'South Indian'], diet: 'both', alcohol: false, rating: 4.3, votes: 5000, vibes: ['Good for groups'] }),
@@ -11,7 +10,7 @@ const all = [
   place({ id: 'n4', name: 'Pump House', kind: 'bar', two: 2000, cuisines: ['Bar food'], diet: 'both', alcohol: true, vibes: ['Good for groups', 'Rooftop'] }),
   place({ id: 'n5', name: 'Mystery', cuisines: ['Italian'] }),
 ]
-const ids = (f: Partial<Filters>) => search(all, { ...DEFAULTS, ...f }, none).map((p) => p.id)
+const ids = (f: Partial<Filters>) => search(all, { ...DEFAULTS, ...f }).map((p) => p.id)
 
 describe('filters', () => {
   it('ranks by rating, but does not let a handful of votes win', () => expect(ids({})[0]).toBe('n1'))
@@ -53,7 +52,7 @@ describe('typed search', () => {
 
 it('offers the one filter that is in the way', () => {
   const f: Filters = { ...DEFAULTS, cuisines: ['Thai'], diet: 'veg' }
-  expect(wayOut(all, f, none).map((x) => [x.label, x.n])).toEqual([['Pure veg', 1], ['Thai', 1]])
+  expect(wayOut(all, f).map((x) => [x.label, x.n])).toEqual([['Pure veg', 1], ['Thai', 1]])
   expect(applied(f)).toHaveLength(2)
 })
 
@@ -70,27 +69,31 @@ describe('opening hours', () => {
 
 describe('links', () => {
   it('round-trips filters', () => {
-    const f: Filters = { ...DEFAULTS, occasion: 'lunch', diet: 'both', drinks: 'no', budget: 500, km: 3, areas: ['JP Nagar'], cuisines: ['Thai', 'Kerala & coastal'], vibes: ['Rooftop'], rating: 4.3 }
-    expect(fromParams(toParams(f, 'n5', ['n1', 'w2']))).toEqual({ filters: f, place: 'n5', list: ['n1', 'w2'] })
+    const f: Filters = { ...DEFAULTS, occasion: 'lunch', diet: 'both', drinks: 'no', budget: 500, areas: ['JP Nagar'], cuisines: ['Thai', 'Kerala & coastal'], vibes: ['Rooftop'], rating: 4.3 }
+    expect(fromParams(toParams(f, 'n5'))).toEqual({ filters: f, place: 'n5' })
   })
   it('ignores junk', () => {
-    const r = fromParams('for=zzz&budget=abc&km=-4&area=Mars&diet=meat&rated=9&list=<script>.n1')
-    expect(r.filters).toEqual({ ...DEFAULTS, km: 0.5 })
-    expect(r.list).toEqual(['n1'])
+    const r = fromParams('for=zzz&budget=abc&area=Mars&diet=meat&rated=9')
+    expect(r.filters).toEqual(DEFAULTS)
   })
 })
 
 it('an empty typed search offers to drop one part of it, not the whole thing', () => {
   const list = JSON.parse(raw).places as Place[]
   const f: Filters = { ...DEFAULTS, q: 'thai under 300 with beer' }
-  expect(search(list, f, new Set())).toHaveLength(0)
-  const ways = wayOut(list, f, new Set())
+  expect(search(list, f)).toHaveLength(0)
+  const ways = wayOut(list, f)
   expect(ways.length).toBeGreaterThan(0)
-  for (const w of ways) expect(search(list, w.clear, new Set())).toHaveLength(w.n)
+  for (const w of ways) expect(search(list, w.clear)).toHaveLength(w.n)
+})
+
+it('covers only JP Nagar and Jayanagar', () => {
+  const list = JSON.parse(raw).places as Place[]
+  expect(new Set(list.map((p) => p.area))).toEqual(new Set(AREAS))
 })
 
 it('the example in the search box and every occasion find something', () => {
   const list = JSON.parse(raw).places as Place[]
-  expect(search(list, { ...DEFAULTS, q: 'pure veg under 300' }, new Set()).length).toBeGreaterThan(4)
-  for (const o of OCCASIONS) expect(search(list, { ...DEFAULTS, occasion: o.id }, new Set()).length, o.id).toBeGreaterThan(2)
+  expect(search(list, { ...DEFAULTS, q: 'pure veg under 300' }).length).toBeGreaterThan(4)
+  for (const o of OCCASIONS) expect(search(list, { ...DEFAULTS, occasion: o.id }).length, o.id).toBeGreaterThan(2)
 })

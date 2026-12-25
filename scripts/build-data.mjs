@@ -14,25 +14,6 @@ export const km = (a, b) => {
   return 12742 * Math.asin(Math.sqrt(h))
 }
 
-// Every neighbourhood in OSM rolls up to a name people actually use for the area.
-const AREA_GROUPS = [
-  ['JP Nagar', /^(jp nagar|marenahalli|puttenahalli|sarakki|ksrtc layout|lic colony|dollars colony|k r layout|ramappa|jagruthi|sri rama layout|rbi layout)/i],
-  ['Jayanagar', /^(jayanagar|tilak nagar|canara bank colony|byrasandra|yediyuru|dk naik|geetha colony|ias officers colony|someshwaranagar|siddapura|kankanpalya)/i],
-  ['BTM Layout', /^(btm|mico layout|tavarekere|maruthi|ns palya|bismillah|nal layout|gurappana|balaji layout|bhbcs|sfhs|madiwala|kuvempu nagar|sidhartha colony|jai bheema|dollar scheme|n\. g\. r|mahadeshwara|madeena|roopena|mchs)/i],
-  ['Bannerghatta Road', /^(arekere|mico arekere|bilekahalli|hulimavu|panduranga|vijaya bank layout|kodichikkanahalli|govinda reddy|lakkasandra|m s ramaiah|nobo)/i],
-  ['Koramangala', /^(koramangala|adugodi|ejipura|jakkasandra|venkatpura|st bed|sbi colony|jogi colony|sadgunte|green leaf|chandra reddy|maistri|rajendranagar|l\.r\. nagar|r d layout|munniswamy|indira gandhi)/i],
-  ['HSR Layout', /^(hsr|sector|agara|iblur|teacher|shbcs|somasundara|mangamman|iti layout|yellukunte|parangi|bommanahalli|hongasandra)/i],
-  ['Basavanagudi', /^(basavanagudi|gandhi bazaar|nr colony|hanumantha|gavipuram|mount joy|thyagaraja|shankarapuram|vv puram|mavalli|chamarajapete|srinagar|ashokanagara)/i],
-  ['Banashankari', /^(banashankari|padmanabha|kumaraswamy|kadirenahalli|jhbcs|shakambari|katriguppe|yelachenahalli|ilyas|isro layout|bendre|chandra nagar|hosakerehalli|chikkalasandra|seven hills|minaz|rajotsava|bhuvaneshwari|vikram)/i],
-]
-const areaPoints = read('osm-areas.json').map(([name, lat, lon]) => ({
-  lat, lon, group: AREA_GROUPS.find(([, re]) => re.test(name))?.[0] ?? (lat > 12.95 ? 'Central Bengaluru' : null),
-})).filter((a) => a.group)
-const areaOf = (p) => areaPoints.reduce((best, a) => {
-  const d = km(p, a)
-  return d < best.d ? { d, group: a.group } : best
-}, { d: Infinity, group: '' }).group
-
 // Opening hours become [start, end] minutes since Monday 00:00, so the app needs no parser.
 const WEEK = 7 * 24 * 60
 const weekly = (spec) => {
@@ -62,18 +43,21 @@ const kindOf = (p) => {
   return 'eat'
 }
 
+// The map covers these two neighbourhoods. The other picks stay in picks.json, ready to switch on.
+const AREAS = ['JP Nagar', 'Jayanagar']
+
 const places = []
 const skipped = []
 picks.forEach((p, i) => {
+  if (!AREAS.includes(p.area)) return
   const e = p.osm_id && osm.get(p.osm_id)
   const at = e ?? p.at
   if (!at) { skipped.push(`${p.name} (no location)`); return }
   const d = km(OFFICE, at)
-  if (d > 6) { skipped.push(`${p.name} (${d.toFixed(1)} km)`); return }
   const t = e?.tags ?? {}
   places.push({
     id: p.osm_id ?? `x${p.key ?? i}`, name: p.name, kn: t['name:kn'], lat: +at.lat.toFixed(6), lon: +at.lon.toFixed(6),
-    km: +d.toFixed(2), kind: kindOf(p), area: areaOf(at), approx: p.at?.approx || undefined,
+    km: +d.toFixed(2), kind: kindOf(p), area: p.area, approx: p.at?.approx || undefined,
     street: p.address ?? ([t['addr:housenumber'], t['addr:street']].filter(Boolean).join(', ') || undefined),
     cuisines: [...new Set([...p.cuisines, ...p.cuisines.map((c) => ALSO[c]).filter(Boolean)])],
     diet: p.diet ?? undefined, alcohol: p.alcohol ?? undefined,

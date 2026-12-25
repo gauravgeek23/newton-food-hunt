@@ -1,5 +1,4 @@
 export const OFFICE = { lat: 12.9224568, lon: 77.6001283, name: 'Newton School', building: 'Adwitiya Knowledge Park' }
-export const MAX_KM = 6
 export const MAX_BUDGET = 1300
 /** Where the budget slider goes when someone picks "Cheap & good". */
 export const CHEAP = 250
@@ -27,15 +26,14 @@ export const KINDS: Record<Kind, { label: string; color: string }> = {
   club: { label: 'Club', color: '#3730c9' },
 }
 
-export type Occasion = 'all' | 'cheap' | 'quick' | 'lunch' | 'dinner' | 'drinks' | 'clubs' | 'coffee' | 'sweet'
+export type Occasion = 'all' | 'cheap' | 'quick' | 'lunch' | 'dinner' | 'drinks' | 'coffee' | 'sweet'
 export const OCCASIONS: { id: Occasion; label: string; hint: string }[] = [
-  { id: 'all', label: 'Best picks', hint: 'Every place here made the list on ratings or a good write-up' },
-  { id: 'cheap', label: 'Cheap & good', hint: 'Proper food at everyday prices. Slide the budget to suit' },
+  { id: 'all', label: 'Best picks', hint: 'Picked on ratings and local write-ups' },
+  { id: 'cheap', label: 'Cheap eats', hint: 'Proper food at everyday prices' },
   { id: 'quick', label: 'Near office', hint: 'Within 2.5 km, for when the next meeting is close' },
   { id: 'lunch', label: 'Team lunch', hint: 'Places that suit a group, without the bar crowd. Call ahead for a table' },
   { id: 'dinner', label: 'Team dinner', hint: 'Places that suit a group, breweries included. Call ahead for a table' },
-  { id: 'drinks', label: 'Drinks', hint: 'Breweries, pubs and bars' },
-  { id: 'clubs', label: 'Clubs', hint: 'Dance floors and DJ nights' },
+  { id: 'drinks', label: 'Drinks', hint: 'Breweries, pubs, bars and a dance floor' },
   { id: 'coffee', label: 'Coffee', hint: 'Cafés for a break or a one-on-one' },
   { id: 'sweet', label: 'Dessert', hint: 'Ice cream, cakes and mithai' },
 ]
@@ -47,17 +45,17 @@ export const CUISINES: { group: string; items: string[] }[] = [
   { group: 'Café and dessert', items: ['Cafe', 'Bakery & desserts'] },
 ]
 export const ALL_CUISINES = CUISINES.flatMap((c) => c.items)
-export const AREAS = ['JP Nagar', 'Jayanagar', 'BTM Layout', 'Bannerghatta Road', 'Koramangala', 'HSR Layout', 'Basavanagudi', 'Banashankari', 'Central Bengaluru']
+export const AREAS = ['Jayanagar', 'JP Nagar']
 export const VIBES = ['Good for groups', 'Outdoor seating', 'Rooftop', 'Buffet', 'Breakfast', 'Quick bite', 'Work friendly', 'Good for a date', 'Live music', 'Sports screening', 'Dance floor', 'Open late', 'Private room', 'Quiet', 'Kid friendly']
 
 export interface Filters {
   q: string; occasion: Occasion; diet: 'any' | 'veg' | 'both'; drinks: 'any' | 'yes' | 'no'
-  cuisines: string[]; budget: number; km: number; areas: string[]; vibes: string[]
-  rating: number; open: boolean; saved: boolean; sort: 'best' | 'near' | 'cheap'
+  cuisines: string[]; budget: number; areas: string[]; vibes: string[]
+  rating: number; open: boolean; sort: 'best' | 'near' | 'cheap'
 }
 export const DEFAULTS: Filters = {
-  q: '', occasion: 'all', diet: 'any', drinks: 'any', cuisines: [], budget: MAX_BUDGET, km: MAX_KM,
-  areas: [], vibes: [], rating: 0, open: false, saved: false, sort: 'best',
+  q: '', occasion: 'all', diet: 'any', drinks: 'any', cuisines: [], budget: MAX_BUDGET,
+  areas: [], vibes: [], rating: 0, open: false, sort: 'best',
 }
 
 export const perHead = (p: Place) => (p.two ? Math.round(p.two / 2) : undefined)
@@ -125,7 +123,7 @@ export function understand(q: string): { patch: Partial<Filters>; labels: string
   take(/ (pure veg|vegetarian|veg)(?= )/, () => { if (!patch.diet) { patch.diet = 'veg'; labels.push('Pure veg') } })
   take(/ (no (?:alcohol|drinks|bar)|alcohol free|without (?:alcohol|drinks))(?= )/, () => { patch.drinks = 'no'; labels.push('No alcohol') })
   take(/ (beers?|alcohol|cocktails?|drinks?|booze|wine|whisky)(?= )/, () => { if (!patch.drinks) { patch.drinks = 'yes'; labels.push('Serves alcohol') } })
-  take(/ (near me|nearby|near office|near|walkable|walking)(?= )/, () => { patch.km = 2; labels.push('Within 2 km') })
+  take(/ (near me|nearby|near office|near|walkable|walking)(?= )/, () => { patch.occasion = 'quick'; labels.push('Near office') })
   take(/ open now(?= )/, () => { patch.open = true; labels.push('Open now') })
   take(/ (team|group|groups)(?: (?:lunch|dinner|outing))?(?= )/, () => { patch.vibes = ['Good for groups']; labels.push('Good for groups') })
   for (const v of ['Rooftop', 'Live music', 'Buffet', 'Breakfast']) take(new RegExp(` ${v.toLowerCase()}(?= )`), () => { patch.vibes = [...(patch.vibes ?? []), v]; labels.push(v) })
@@ -149,7 +147,6 @@ function occasionFits(p: Place, o: Occasion) {
     case 'lunch': return group && !bar
     case 'dinner': return group
     case 'drinks': return bar
-    case 'clubs': return p.kind === 'club'
     case 'coffee': return p.kind === 'cafe'
     case 'sweet': return p.kind === 'sweet'
   }
@@ -163,15 +160,14 @@ export const score = (p: Place) => {
 
 const any = (want: string[], have: string[]) => !want.length || want.some((x) => have.includes(x))
 
-export function search(all: Place[], f: Filters, saved: Set<string>, now = weekMinute()): Place[] {
+export function search(all: Place[], f: Filters, now = weekMinute()): Place[] {
   const { patch, words } = understand(f.q)
   // Typed limits narrow what the filters already say. They never widen it.
-  const g: Filters = { ...f, ...patch, budget: Math.min(f.budget, patch.budget ?? MAX_BUDGET), km: Math.min(f.km, patch.km ?? MAX_KM), vibes: f.vibes, cuisines: f.cuisines }
+  const g: Filters = { ...f, ...patch, budget: Math.min(f.budget, patch.budget ?? MAX_BUDGET), occasion: f.occasion === 'all' ? patch.occasion ?? 'all' : f.occasion, vibes: f.vibes, cuisines: f.cuisines }
   // Nobody crosses town for a weekday lunch, so distance counts for more there.
   const far = f.occasion === 'lunch' ? 0.12 : 0.04
   const found = all.filter((p) => {
-    if (g.saved && !saved.has(p.id)) return false
-    if (p.km > g.km || !occasionFits(p, g.occasion)) return false
+    if (!occasionFits(p, g.occasion)) return false
     if (g.diet !== 'any' && p.diet !== g.diet) return false
     if (g.drinks !== 'any' && p.alcohol !== (g.drinks === 'yes')) return false
     if (!any(g.cuisines, p.cuisines) || !any(patch.cuisines ?? [], p.cuisines) || !any(g.areas, [p.area])) return false
@@ -203,7 +199,6 @@ export function applied(f: Filters): Applied[] {
   if (f.drinks !== 'any') out.push({ key: 'drinks', label: f.drinks === 'yes' ? 'Serves alcohol' : 'No alcohol', clear: { drinks: 'any' } })
   if (f.cuisines.length) out.push({ key: 'cuisines', label: summary(f.cuisines), clear: { cuisines: [] } })
   if (f.budget < MAX_BUDGET) out.push({ key: 'budget', label: `Up to ${rupees(f.budget)}`, clear: { budget: MAX_BUDGET } })
-  if (f.km < MAX_KM) out.push({ key: 'km', label: `Within ${distanceText(f.km)}`, clear: { km: MAX_KM } })
   if (f.rating) out.push({ key: 'rating', label: `Rated ${f.rating}+`, clear: { rating: 0 } })
   if (f.areas.length) out.push({ key: 'areas', label: summary(f.areas), clear: { areas: [] } })
   if (f.vibes.length) out.push({ key: 'vibes', label: summary(f.vibes), clear: { vibes: [] } })
@@ -217,25 +212,25 @@ export const summary = (xs: string[]) => {
 }
 
 /** For an empty result: the single filters whose removal brings places back, most places first. */
-export function wayOut(all: Place[], f: Filters, saved: Set<string>) {
+export function wayOut(all: Place[], f: Filters) {
   // Spell a typed search out as filters, so "thai under 300 with beer" can lose just the beer.
   const { patch, words } = understand(f.q)
-  const base: Filters = { ...f, ...patch, q: words.join(' '), budget: Math.min(f.budget, patch.budget ?? MAX_BUDGET), km: Math.min(f.km, patch.km ?? MAX_KM),
+  const base: Filters = { ...f, ...patch, q: words.join(' '), budget: Math.min(f.budget, patch.budget ?? MAX_BUDGET),
+    occasion: f.occasion === 'all' ? patch.occasion ?? 'all' : f.occasion,
     cuisines: f.cuisines.length ? f.cuisines : patch.cuisines ?? [], vibes: [...new Set([...f.vibes, ...(patch.vibes ?? [])])] }
   const options = applied(base)
-  if (f.occasion !== 'all') options.push({ key: 'occasion', label: OCCASIONS.find((o) => o.id === f.occasion)!.label, clear: { occasion: 'all' } })
+  if (base.occasion !== 'all') options.push({ key: 'occasion', label: OCCASIONS.find((o) => o.id === base.occasion)!.label, clear: { occasion: 'all' } })
   if (base.q) options.push({ key: 'q', label: `“${base.q}”`, clear: { q: '' } })
-  return options.map((o) => ({ ...o, clear: { ...base, ...o.clear } })).map((o) => ({ ...o, n: search(all, o.clear, saved).length })).filter((o) => o.n).sort((a, b) => b.n - a.n).slice(0, 3)
+  return options.map((o) => ({ ...o, clear: { ...base, ...o.clear } })).map((o) => ({ ...o, n: search(all, o.clear).length })).filter((o) => o.n).sort((a, b) => b.n - a.n).slice(0, 3)
 }
 
-export function toParams(f: Filters, place?: string, list?: string[]) {
+export function toParams(f: Filters, place?: string) {
   const q = new URLSearchParams()
   if (f.q) q.set('q', f.q)
   if (f.occasion !== 'all') q.set('for', f.occasion)
   if (f.diet !== 'any') q.set('diet', f.diet)
   if (f.drinks !== 'any') q.set('drinks', f.drinks)
   if (f.budget < MAX_BUDGET) q.set('budget', String(f.budget))
-  if (f.km < MAX_KM) q.set('km', String(f.km))
   if (f.rating) q.set('rated', String(f.rating))
   if (f.cuisines.length) q.set('cuisine', f.cuisines.join('|'))
   if (f.areas.length) q.set('area', f.areas.join('|'))
@@ -243,7 +238,6 @@ export function toParams(f: Filters, place?: string, list?: string[]) {
   if (f.open) q.set('open', '1')
   if (f.sort !== 'best') q.set('sort', f.sort)
   if (place) q.set('place', place)
-  if (list?.length) q.set('list', list.join('.'))
   return q.toString()
 }
 
@@ -259,11 +253,11 @@ export function fromParams(text: string) {
     ...DEFAULTS, q: (q.get('q') ?? '').slice(0, 80),
     occasion: one('for', OCCASIONS.map((o) => o.id), 'all'),
     diet: one('diet', ['any', 'veg', 'both'], 'any'), drinks: one('drinks', ['any', 'yes', 'no'], 'any'),
-    budget: num('budget', 50, MAX_BUDGET), km: num('km', 0.5, MAX_KM), rating: RATINGS.find((r) => String(r) === q.get('rated')) ?? 0,
+    budget: num('budget', 50, MAX_BUDGET), rating: RATINGS.find((r) => String(r) === q.get('rated')) ?? 0,
     cuisines: pick('cuisine', ALL_CUISINES), areas: pick('area', AREAS), vibes: pick('with', VIBES),
     open: q.has('open'), sort: one('sort', ['best', 'near', 'cheap'], 'best'),
   }
-  return { filters, place: q.get('place') ?? undefined, list: (q.get('list') ?? '').split('.').filter((x) => /^[nwrx]\d+$/.test(x)).slice(0, 60) }
+  return { filters, place: q.get('place') ?? undefined }
 }
 export const RATINGS = [0, 4, 4.3, 4.5]
 

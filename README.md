@@ -1,6 +1,6 @@
 # Newton Food Hunt
 
-A short list of the best places to eat, drink and take the team within 6 km of the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
+A short list of the best places to eat, drink and take the team in Jayanagar and JP Nagar, near the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
 
 Open it: https://gauravgeek23.github.io/newton-food-hunt/
 
@@ -15,11 +15,11 @@ npm run build    # static site in dist/
 
 Every push to `main` runs the tests and publishes the site to GitHub Pages.
 
-The build is a static site with relative paths, so any static host works, at a domain root or in a sub-folder. There is no server. Shortlists stay in each person's browser and are shared by link.
+The build is a static site with relative paths, so any static host works, at a domain root or in a sub-folder. There is no server.
 
 ## The list
 
-`data/picks.json` is the list. Add, edit or remove a place there, then run `npm run data`, which joins it with OpenStreetMap locations, hours and Kannada names and writes `public/places.json`. Do not edit that output by hand.
+`data/picks.json` is the list. Add, edit or remove a place there, then run `npm run data`, which joins it with OpenStreetMap locations, hours and Kannada names and writes `public/places.json`. Do not edit that output by hand. `picks.json` also holds places in other areas. To show them, add the area to `AREAS` in both `scripts/build-data.mjs` and `src/lib.ts`.
 
 | Field | Meaning |
 | --- | --- |
@@ -37,7 +37,7 @@ Things to know before relying on it:
 
 ## How the filters work
 
-People tend to pick the kind of food first, then rule places out on price, distance and reviews, and groups start from the occasion. So the occasion row comes first, the pills under it cover the usual deal-breakers, and everything else is in the filter panel. Each option shows how many places it would leave, search understands phrases like "pure veg under 300", and an empty result offers the one filter to drop.
+People tend to pick the kind of food first, then rule places out on area, price and reviews, and groups start from the occasion. So the occasion row comes first, the pills under it cover the usual deal-breakers, and everything else is in the filter panel. Each option shows how many places it would leave, search understands phrases like "pure veg under 300", and an empty result offers the one filter to drop.
 
 ## Map tiles
 

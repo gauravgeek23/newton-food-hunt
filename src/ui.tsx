@@ -1,9 +1,9 @@
-import { Beer, Check, Coffee, Footprints, Heart, IceCreamCone, Minus, Music2, Plus, Star, Users, Utensils, UtensilsCrossed, Wallet, type LucideIcon } from 'lucide-react'
+import { Beer, Check, Coffee, Footprints, IceCreamCone, Minus, Music2, Plus, Star, Users, Utensils, UtensilsCrossed, Wallet, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MAX_BUDGET, rupees, type Kind, type Occasion } from './lib'
 
 export const KIND_ICON: Record<Kind, LucideIcon> = { eat: Utensils, cafe: Coffee, sweet: IceCreamCone, bar: Beer, club: Music2 }
-export const OCCASION_ICON: Record<Occasion, LucideIcon> = { all: Star, cheap: Wallet, quick: Footprints, lunch: Users, dinner: UtensilsCrossed, drinks: Beer, clubs: Music2, coffee: Coffee, sweet: IceCreamCone }
+export const OCCASION_ICON: Record<Occasion, LucideIcon> = { all: Star, cheap: Wallet, quick: Footprints, lunch: Users, dinner: UtensilsCrossed, drinks: Beer, coffee: Coffee, sweet: IceCreamCone }
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Rolls from the old number to the new one, so a filter's effect is visible. */
@@ -24,15 +24,6 @@ export function Count({ value, format = (n: number) => Math.round(n).toLocaleStr
     return () => cancelAnimationFrame(raf)
   }, [value])
   return <span className="num">{format(shown)}</span>
-}
-
-export function Heartbeat({ on, onClick, name }: { on: boolean; onClick: () => void; name: string }) {
-  return (
-    <button type="button" className="heart" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Save'} ${name}`} title={on ? 'Remove from shortlist' : 'Save to shortlist'}
-      onClick={(e) => { e.stopPropagation(); onClick() }}>
-      <Heart size={19} aria-hidden /><span className="heart-ring" aria-hidden />
-    </button>
-  )
 }
 
 export function Chip({ on, n, onClick, children }: { on: boolean; n?: number; onClick: () => void; children: ReactNode }) {

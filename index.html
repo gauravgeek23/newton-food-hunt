@@ -29,6 +29,17 @@
       // Before the first paint: the saved night view, and no flash of the full list for a link to one place or search.
       try { if (localStorage.getItem('hunt.map') === '"night"') document.documentElement.dataset.theme = 'dark' } catch {}
       if (location.hash.length > 1) document.documentElement.dataset.deep = ''
+      // While a new version goes out, a visitor can hold a page whose script is already gone. Fetch it past the cache and
+      // load the page again, once, rather than leave them with a list that does nothing.
+      function heal(url) {
+        try {
+          if (Date.now() - (sessionStorage.getItem('hunt.healed') || 0) < 30000) return
+          sessionStorage.setItem('hunt.healed', Date.now())
+        } catch { return }
+        Promise.resolve(url && fetch(url, { cache: 'reload' })).catch(() => {}).then(() => setTimeout(() => location.reload(), 1500))
+      }
+      addEventListener('error', (e) => { if (e.target instanceof HTMLScriptElement) heal(e.target.src) }, true)
+      addEventListener('vite:preloadError', () => heal())
     </script>
     <link rel="preload" href="./places.json?v=%PLACES%" as="fetch" crossorigin />
   </head>

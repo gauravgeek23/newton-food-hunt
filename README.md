@@ -1,6 +1,6 @@
 # Newton Food Hunt
 
-A map of places to eat, drink and take the team within 6 km of the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
+A short list of the best places to eat, drink and take the team within 6 km of the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
 
 ## Run it
 
@@ -13,23 +13,27 @@ npm run build    # static site in dist/
 
 The build is a static site with relative paths, so any static host works, at a domain root or in a sub-folder. There is no server. Shortlists stay in each person's browser and are shared by link.
 
-## Where the data comes from
+## The list
 
-| What | Source | File |
-| --- | --- | --- |
-| Places, hours, phones, Kannada names | OpenStreetMap (ODbL), 25 December 2026 | `data/osm-places.json` |
-| Cost for two, dish notes | Listing sites, collected from search results in December 2026 | `data/research-*.json` |
-| Team-friendly list, dropped prices | Our own rules | `data/curation.json` |
+`data/picks.json` is the list. Add, edit or remove a place there, then run `npm run data`, which joins it with OpenStreetMap locations, hours and Kannada names and writes `public/places.json`. Do not edit that output by hand.
 
-`npm run data` joins these into `public/places.json`. Edit the files in `data/`, not the output.
+| Field | Meaning |
+| --- | --- |
+| `osm_id` or `at` | Where it is. `at` is a geocoded address, and `approx` means the pin is on the street, not the door |
+| `diet` | `veg` is pure vegetarian, `both` serves non-veg, `null` is not confirmed |
+| `alcohol` | `true`, `false`, or `null` when not confirmed |
+| `rating`, `cost_for_two` | As shown by the listing site in the matching `_source` field |
+| `check` | A listing site showed it as closed. The app tells people to call first |
 
 Things to know before relying on it:
 
-- **Prices are a guide.** Per-head figures are half the listed cost for two. Where a chain's price came from another outlet, the app says so.
-- **Most places have no price.** They show as plain dots, and a budget filter hides them unless you choose to show them.
-- **Team-friendly is a judgement by format** (buffet, brewery, large dining room), not a confirmed booking policy.
-- **Dish notes and some pure-veg marks** have not been checked with the restaurants.
-- **`check: true`** means one listing site marked the place closed. The app warns people to call first.
+- Ratings, prices, diet and alcohol were collected from search results of listing sites in December 2026. They were not confirmed with the restaurants.
+- Unconfirmed diet or alcohol keeps a place out of both sides of that filter, so nobody is promised something we do not know.
+- Per-head prices are half the listed cost for two.
+
+## How the filters work
+
+People tend to pick the kind of food first, then rule places out on price, distance and reviews, and groups start from the occasion. So the occasion row comes first, the pills under it cover the usual deal-breakers, and everything else is in the filter panel. Each option shows how many places it would leave, search understands phrases like "pure veg under 300", and an empty result offers the one filter to drop.
 
 ## Map tiles
 

@@ -65,7 +65,7 @@ const placeData = (places: Place[]) => ({
   features: places.map((p, i) => ({
     type: 'Feature' as const,
     geometry: { type: 'Point' as const, coordinates: [p.lon, p.lat] },
-    properties: { id: p.id, color: KINDS[p.kind].color, rank: i, ...(p.two ? { tag: `tag:${p.kind}:${rupees(perHead(p)!)}` } : {}) },
+    properties: { id: p.id, color: KINDS[p.kind].color, rank: i, name: p.name, tag: `tag:${p.kind}:${p.two ? rupees(perHead(p)!) : p.rating ? `★ ${p.rating.toFixed(1)}` : 'Pick'}` },
   })),
 })
 
@@ -193,13 +193,16 @@ export class FoodMap {
       id: 'place-dots', type: 'circle', source: 'places',
       paint: {
         'circle-color': ['get', 'color'], 'circle-stroke-color': '#fff',
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 1.5, 13.5, 3.1, 16, 7, 19, 11],
-        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 0.3, 14, 0.8, 17, 2],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.6, 13.5, 4.4, 16, 7, 19, 11],
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 1, 14, 1.4, 17, 2],
       },
     })
     m.addLayer({
-      id: 'place-tags', type: 'symbol', source: 'places', filter: ['has', 'tag'],
-      layout: { 'icon-image': ['get', 'tag'], 'icon-anchor': 'bottom', 'icon-padding': 1, 'symbol-sort-key': ['get', 'rank'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 14, 1] },
+      id: 'place-tags', type: 'symbol', source: 'places',
+      layout: {
+        'text-field': ['step', ['zoom'], '', 14.2, ['get', 'name']], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.5], 'text-optional': true, 'text-max-width': 9,
+        'icon-image': ['get', 'tag'], 'icon-anchor': 'bottom', 'icon-padding': 1, 'symbol-sort-key': ['get', 'rank'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 14, 1] },
+      paint: view === 'map' ? { 'text-color': '#0e2a21', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } : { 'text-color': '#fff', 'text-halo-color': 'rgba(0,0,0,.85)', 'text-halo-width': 1.4 },
     })
     this.ready = true
   }
@@ -221,6 +224,7 @@ export class FoodMap {
     this.focusId = key
     this.focus?.remove()
     this.focus = undefined
+    if (this.map.getLayer('place-tags')) this.map.setFilter('place-tags', p ? ['!=', ['get', 'id'], p.id] : null)
     if (!p) return
     const el = document.createElement('div')
     el.className = `focus-pin${selected ? ' is-selected' : ''}`

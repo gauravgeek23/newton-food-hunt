@@ -1,22 +1,23 @@
-import { Box, Check, ChevronDown, Copy, Dices, ExternalLink, Footprints, Globe, Leaf, LocateFixed, Building2, Clock, Info, Map as MapIcon, MapPin, Minus, Moon, Navigation, Phone, Plus, Satellite, Search, Share2, SlidersHorizontal, Star, TriangleAlert, Users, X, Heart } from 'lucide-react'
+import { Box, Building2, Check, ChevronDown, Clock, Copy, Dices, ExternalLink, Footprints, Globe, Heart, Info, Layers, LocateFixed, Map as MapIcon, MapPin, Minus, Moon, Navigation, Phone, Plus, Satellite, Search, Share2, SlidersHorizontal, Sparkles, Star, TriangleAlert, UtensilsCrossed, Wine, X } from 'lucide-react'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { AREAS, CHEAP, DEFAULTS, FOODS, KINDS, MAX_BUDGET, MAX_KM, MOODS, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, walkMinutes, type Filters, type Place } from './lib'
+import { CHEAP, DEFAULTS, KINDS, MAX_BUDGET, OCCASIONS, applied, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, understand, walkMinutes, wayOut, type Filters, type Place } from './lib'
+import { FilterPanel, type Facet } from './filters'
 import { FoodMap, type View } from './map'
-import { BudgetSlider, Chip, Count, Heartbeat, KIND_ICON, MOOD_ICON, Stepper, reduced } from './ui'
+import { Count, DietMark, Heartbeat, KIND_ICON, OCCASION_ICON, Stepper, reduced } from './ui'
+import { phone, useDismiss, useSheet, type Snap } from './sheet'
 
 const start = fromParams(location.hash.slice(1))
 const read = <T,>(key: string, fallback: T): T => {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback } catch { return fallback }
 }
 const write = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* private mode */ } }
-const phone = () => matchMedia('(max-width: 719px)').matches
-const isTeam = (f: Filters) => f.mood === 'lunch' || f.mood === 'dinner'
+const isTeam = (f: Filters) => f.occasion === 'lunch' || f.occasion === 'dinner'
 const VIEWS: { id: View; label: string; Icon: typeof MapIcon }[] = [
   { id: 'map', label: 'Map', Icon: MapIcon }, { id: 'satellite', label: 'Satellite', Icon: Satellite }, { id: 'night', label: 'Night', Icon: Moon },
 ]
 
 export function App() {
-  const [data, setData] = useState<{ osmBase: string; places: Place[] }>()
+  const [data, setData] = useState<{ checked: string; places: Place[] }>()
   const [failed, setFailed] = useState(false)
   const [f, setF] = useState<Filters>(start.filters)
   const [shared, setShared] = useState(start.list)
@@ -30,17 +31,20 @@ export function App() {
   const [won, setWon] = useState<string>()
   const [toast, setToast] = useState<{ text: string; n: number }>()
   const [mapError, setMapError] = useState<string>()
-  const [more, setMore] = useState(false)
-  const [snap, setSnap] = useState<'low' | 'mid' | 'high'>('mid')
+  const [facet, setFacet] = useState<Facet>()
+  const [layers, setLayers] = useState(false)
+  const [snap, setSnap] = useState<Snap>('mid')
 
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<FoodMap>(null)
   const panel = useRef<HTMLElement>(null)
   const query = useRef<HTMLInputElement>(null)
   const spinning = useRef(0)
+  const facetOpen = useRef(false)
+  facetOpen.current = !!facet
 
   const set = useCallback((patch: Partial<Filters>) => {
-    if ('mood' in patch || 'q' in patch || 'saved' in patch || 'areas' in patch || 'foods' in patch) { setPicked(undefined); setWon(undefined) }
+    if (!('sort' in patch)) { setPicked(undefined); setWon(undefined) }
     setF((x) => ({ ...x, ...patch }))
   }, [])
   const say = useCallback((text: string) => setToast((t) => ({ text, n: (t?.n ?? 0) + 1 })), [])
@@ -48,7 +52,7 @@ export function App() {
   const later = useDeferredValue(f)
   const showing = shared.length > 0
   const result = useMemo(() => {
-    if (!data) return { places: [], hiddenUnpriced: 0 }
+    if (!data) return []
     if (showing) return search(data.places, { ...DEFAULTS, saved: true }, new Set(shared))
     return search(data.places, later, saved)
   }, [data, later, saved, shared, showing])
@@ -61,7 +65,7 @@ export function App() {
   useEffect(loadPlaces, [loadPlaces])
 
   const stopSpin = useCallback(() => { clearTimeout(spinning.current); setSpin(undefined) }, [])
-  const choose = useCallback((id?: string) => { stopSpin(); setWon(undefined); setPicked(id) }, [stopSpin])
+  const choose = useCallback((id?: string) => { stopSpin(); if (id) setFacet(undefined); setWon(undefined); setPicked(id) }, [stopSpin])
 
   // The map lives outside React. It is created once and told about changes.
   useEffect(() => {
@@ -69,7 +73,7 @@ export function App() {
       onPick: (id) => choose(id), onHover: setHover, onEmpty: () => choose(undefined), onError: setMapError,
     })
     map.current = m
-    m.padding = phone() ? { top: 60, right: 0, bottom: innerHeight * 0.48, left: 0 } : { top: 0, right: 0, bottom: 0, left: 420 }
+    m.padding = phone() ? { top: 20, right: 0, bottom: innerHeight * 0.54, left: 0 } : { top: 0, right: 0, bottom: 0, left: 420 }
     m.map.once('style.load', () => { if (!start.place) m.intro() })
     return () => { m.destroy(); map.current = null }
     // eslint-disable-next-line
@@ -81,16 +85,16 @@ export function App() {
     write('hunt.view', view)
     void map.current?.setView(view)
   }, [view])
-  useEffect(() => { map.current?.setPlaces(result.places) }, [result])
+  useEffect(() => { map.current?.setPlaces(result) }, [result])
   useEffect(() => { map.current?.setRing(f.km) }, [f.km])
   // A new kind of search moves the map to its results, once typing has paused.
-  const what = [f.q, f.mood, f.areas, f.foods, f.saved, shared].join('~')
+  const what = [f.q, f.occasion, f.diet, f.drinks, f.cuisines, f.areas, f.vibes, f.rating, f.saved, shared].join('~')
   const framed = useRef(start.list.length ? '' : what)
   useEffect(() => {
     if (!data || framed.current === what) return
     const t = setTimeout(() => {
       framed.current = what
-      if (f.q || f.mood !== 'all' || f.areas.length || f.foods.length || f.saved || showing) map.current?.frame(result.places)
+      if (f.q || f.occasion !== 'all' || applied(f).length || f.saved || showing) map.current?.frame(result)
       else map.current?.toOffice()
     }, 320)
     return () => clearTimeout(t)
@@ -107,7 +111,7 @@ export function App() {
     if (!m) return
     const wide = innerWidth >= 1100
     m.padding = phone()
-      ? { top: 60, right: 0, bottom: place ? innerHeight * 0.55 : snap === 'low' ? 190 : innerHeight * 0.48, left: 0 }
+      ? { top: 20, right: 0, bottom: place ? innerHeight * 0.55 : snap === 'low' ? 132 : innerHeight * 0.54, left: 0 }
       : { top: 0, right: 0, bottom: 0, left: place && wide ? 800 : 420 }
     if (place) m.flyTo(place)
     // eslint-disable-next-line
@@ -128,7 +132,7 @@ export function App() {
     const key = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLInputElement && e.target.type === 'search'
       if (e.key === '/' && !typing) { e.preventDefault(); query.current?.focus() }
-      if (e.key === 'Escape') { if (typing) (e.target as HTMLElement).blur(); else choose(undefined) }
+      if (e.key === 'Escape') { if (typing) (e.target as HTMLElement).blur(); else if (facetOpen.current) setFacet(undefined); else choose(undefined) }
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
@@ -150,8 +154,8 @@ export function App() {
     const pp = perHead(p)
     return copy([
       `${p.name}, ${p.area}`,
-      [pp && `About ${rupees(pp)} a head`, `${distanceText(p.km)} from the office`].filter(Boolean).join(', '),
-      p.known, `Directions: ${directionsUrl(p)}`, `On the food map: ${linkTo(toParams(DEFAULTS, p.id))}`,
+      [p.rating && `Rated ${p.rating}`, pp && `about ${rupees(pp)} a head`, `${distanceText(p.km)} from the office`].filter(Boolean).join(', '),
+      p.why, `Directions: ${directionsUrl(p)}`, `On the food map: ${linkTo(toParams(DEFAULTS, p.id))}`,
     ].filter(Boolean).join('\n'), 'Copied. Paste it in Slack')
   }
 
@@ -160,8 +164,8 @@ export function App() {
     stopSpin()
     setPicked(undefined)
     setWon(undefined)
-    const good = result.places.filter((p) => !p.check && (p.two || p.known))
-    const pool = good.length > 2 ? good : result.places
+    const open = result.filter((p) => !p.check)
+    const pool = open.length ? open : result
     if (!pool.length) return
     const winner = pool[Math.floor(Math.random() * pool.length)]
     const land = () => { setSpin(undefined); setPicked(winner.id); setWon(winner.id) }
@@ -184,15 +188,25 @@ export function App() {
     )
   }
 
-  const extra = [f.km < MAX_KM, f.veg, f.open].filter(Boolean).length + f.areas.length + f.foods.length
-  const pickMood = (mood: Filters['mood']) => {
+  const pickOccasion = (occasion: Filters['occasion']) => {
+    setShared([])
     // Cheap & good sets the slider, and moving on puts it back unless they have changed it.
-    const budget = mood === 'cheap' ? Math.min(f.budget, CHEAP) : f.mood === 'cheap' && f.budget === CHEAP ? MAX_BUDGET : f.budget
-    set({ mood, budget, saved: false })
+    const budget = occasion === 'cheap' ? Math.min(f.budget, CHEAP) : f.occasion === 'cheap' && f.budget === CHEAP ? MAX_BUDGET : f.budget
+    set({ occasion, budget, saved: false })
   }
-  const toggle = (key: 'areas' | 'foods', v: string) => set({ [key]: f[key].includes(v) ? f[key].filter((x) => x !== v) : [...f[key], v] })
-  const mood = MOODS.find((m) => m.id === f.mood)!
+  // Places can leave the list later, so count only saved ones that are still on it.
+  const kept = data ? data.places.filter((p) => saved.has(p.id)).length : saved.size
+  const openFacet = (x: Facet) => { setPicked(undefined); setShared([]); setFacet(facet === x ? undefined : x) }
+  const now = OCCASIONS.find((o) => o.id === f.occasion)!
+  const on = applied(f)
+  const onFor = (key: string) => on.find((x) => x.key === key)
+  const heard = useMemo(() => understand(later.q).labels, [later.q])
   const drag = useSheet(panel, snap, setSnap)
+  const PILLS: { id: Facet; label: string; Icon?: typeof MapIcon }[] = [
+    { id: 'diet', label: 'Veg / non-veg' }, { id: 'cuisines', label: 'Cuisine', Icon: UtensilsCrossed }, { id: 'drinks', label: 'Drinks', Icon: Wine },
+    { id: 'budget', label: 'Budget' }, { id: 'rating', label: 'Rating', Icon: Star }, { id: 'km', label: 'Distance', Icon: Footprints },
+  ]
+  const others = on.filter((x) => !PILLS.some((p) => p.id === x.key)).length
 
   return (
     <div className="app" data-detail={!!place} data-snap={snap}>
@@ -204,105 +218,98 @@ export function App() {
           <div className="board-top">
             <div>
               <h1><span lang="kn">ಊಟ ಆಯ್ತಾ?</span></h1>
-              <p>Oota aytha? Find a meal near the office.</p>
+              <p>Oota aytha? Good food near the office.</p>
             </div>
-            <button type="button" className="board-saved" aria-pressed={f.saved} onClick={() => { setShared([]); set({ ...DEFAULTS, saved: !f.saved }) }} aria-label={`Shortlist, ${saved.size} saved`}>
-              <Heart size={18} aria-hidden /><span key={saved.size} className="bump">{saved.size}</span>
+            <button type="button" className="board-saved" aria-pressed={f.saved} onClick={() => { setShared([]); setFacet(undefined); set({ ...DEFAULTS, saved: !f.saved }) }} aria-label={`Shortlist, ${kept} saved`}>
+              <Heart size={18} aria-hidden /><span key={kept} className="bump">{kept}</span>
             </button>
           </div>
           <div className="search">
             <Search size={18} aria-hidden />
-            <input ref={query} type="search" enterKeyHint="search" autoComplete="off" placeholder="Try dosa, biryani or a place name" aria-label="Search places" value={f.q}
-              onFocus={() => phone() && setSnap('high')} onChange={(e) => { setShared([]); set({ q: e.target.value }) }} />
+            <input ref={query} type="search" enterKeyHint="search" autoComplete="off" placeholder="Try “pure veg under 300”" aria-label="Search by dish, cuisine, price or name" value={f.q}
+              onFocus={() => phone() && setSnap('high')} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} onChange={(e) => { setShared([]); set({ q: e.target.value }) }} />
             {f.q ? <button type="button" aria-label="Clear search" onClick={() => { set({ q: '' }); query.current?.focus() }}><X size={17} aria-hidden /></button> : <kbd>/</kbd>}
           </div>
         </header>
 
         <div className="scroll">
-          <div className="moods" role="group" aria-label="What are you after?">
-            {MOODS.map((m) => {
-              const Icon = MOOD_ICON[m.id]
+          {heard.length > 0 && <p className="heard"><Sparkles size={16} aria-hidden /><span>Looking for {heard.map((x) => <b key={x}>{x}</b>)}</span></p>}
+          <div className="moods" role="group" aria-label="What is the plan?">
+            {OCCASIONS.map((o) => {
+              const Icon = OCCASION_ICON[o.id]
               return (
-                <button key={m.id} type="button" className="mood" aria-pressed={f.mood === m.id} onClick={(e) => { setShared([]); pickMood(m.id); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }) }}>
-                  <span className="mood-plate"><Icon size={22} aria-hidden /></span>{m.label}
+                <button key={o.id} type="button" className="mood" aria-pressed={f.occasion === o.id} onClick={(e) => { pickOccasion(o.id); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }) }}>
+                  <span className="mood-plate"><Icon size={22} aria-hidden /></span>{o.label}
                 </button>
               )
             })}
           </div>
-          <p className="hint">{mood.hint}</p>
+          <p className="hint">{now.hint}</p>
+          {isTeam(f) && (
+            <div className="team"><span>People coming</span><Stepper value={people} min={1} max={60} onChange={setPeople} label="People coming" /></div>
+          )}
 
-          <section className="filters" aria-label="Filters">
-            <BudgetSlider value={f.budget} onChange={(budget) => set({ budget })} />
-            {isTeam(f) && (
-              <div className="team">
-                <span><Users size={18} aria-hidden /> People coming</span>
-                <Stepper value={people} min={1} max={60} onChange={setPeople} label="People coming" />
-              </div>
-            )}
-            <button type="button" className="more" aria-expanded={more} onClick={() => setMore(!more)}>
-              <SlidersHorizontal size={17} aria-hidden /> Distance, area, food and more
-              {extra > 0 && <span className="badge">{extra}</span>}
-              <ChevronDown size={18} className="more-arrow" aria-hidden />
-            </button>
-            <div className="fold" data-open={more} inert={!more}>
-              <div>
-                <div className="field-head"><label htmlFor="km">Distance from office</label><strong>{f.km < MAX_KM ? `Within ${distanceText(f.km)}` : 'Within 6 km'}</strong></div>
-                <input id="km" className="range" type="range" min={0.5} max={MAX_KM} step={0.5} value={f.km} style={{ '--at': (f.km - 0.5) / (MAX_KM - 0.5) } as React.CSSProperties}
-                  onChange={(e) => set({ km: +e.target.value })} onPointerUp={() => map.current?.fitRing()} onKeyUp={() => map.current?.fitRing()} />
-                <div className="chips"><Chip on={f.veg} onClick={() => set({ veg: !f.veg })}>Pure veg</Chip><Chip on={f.open} onClick={() => set({ open: !f.open })}>Open now</Chip></div>
-                {f.open && <p className="fine">Only about 1 in 9 places lists its hours, so this hides many that may be open.</p>}
-                <h2>Area</h2>
-                <div className="chips">{AREAS.map((a) => <Chip key={a} on={f.areas.includes(a)} onClick={() => toggle('areas', a)}>{a}</Chip>)}</div>
-                <h2>Food</h2>
-                <div className="chips">{FOODS.map((a) => <Chip key={a} on={f.foods.includes(a)} onClick={() => toggle('foods', a)}>{a}</Chip>)}</div>
-              </div>
+          <div className="stick">
+            <div className="pills" role="group" aria-label="Filters">
+              <button type="button" className="pill all" aria-expanded={facet === 'all'} data-on={others > 0} onClick={() => openFacet('all')}>
+                <SlidersHorizontal size={16} aria-hidden /> Filters{on.length > 0 && <span className="badge">{on.length}</span>}
+              </button>
+              {PILLS.map(({ id, label, Icon }) => {
+                const x = onFor(id)
+                return (
+                  <span key={id} className="pill-wrap" data-on={!!x}>
+                    <button type="button" className="pill" aria-expanded={facet === id} onClick={() => openFacet(id)}>
+                      {id === 'diet' ? <DietMark diet={f.diet === 'both' ? 'both' : 'veg'} label={false} /> : Icon && <Icon size={15} aria-hidden />}
+                      {x?.label ?? label}
+                    </button>
+                    {x && <button type="button" className="pill-x" aria-label={`Remove ${x.label}`} onClick={() => set(x.clear)}><X size={15} aria-hidden /></button>}
+                  </span>
+                )
+              })}
             </div>
-          </section>
-
-          <div className="results-bar">
-            <p role="status"><strong><Count value={result.places.length} /></strong> {showing ? 'places shared with you' : f.saved ? 'on your shortlist' : result.places.length === 1 ? 'place' : 'places'}</p>
-            {!showing && <label className="sort"><span className="sr">Sort by</span>
-              <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>
-                <option value="best">Best known</option><option value="near">Nearest</option><option value="cheap">Cheapest</option>
-              </select><ChevronDown size={15} aria-hidden /></label>}
-            <button type="button" className="decide" onClick={decide} disabled={!result.places.length || !!spin}><Dices size={19} aria-hidden /> Decide for us</button>
+            <div className="results-bar">
+              <p role="status"><strong><Count value={result.length} /></strong> {showing ? 'shared with you' : f.saved ? 'on your shortlist' : result.length === 1 ? 'place' : 'places'}</p>
+              {on.length > 0 && !showing && <button type="button" className="clear" onClick={() => setF({ ...DEFAULTS, occasion: f.occasion === 'cheap' ? 'all' : f.occasion, q: f.q, sort: f.sort })}>Clear filters</button>}
+              {!showing && <label className="sort"><span className="sr">Sort by</span>
+                <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>
+                  <option value="best">Top rated</option><option value="near">Nearest</option><option value="cheap">Cheapest</option>
+                </select><ChevronDown size={15} aria-hidden /></label>}
+            </div>
           </div>
 
           {showing && <div className="note-row">
             <button type="button" className="btn" onClick={() => { setSaved(new Set([...saved, ...shared.filter((id) => byId.has(id))])); setShared([]); set({ ...DEFAULTS, saved: true }); say('Added to your shortlist') }}><Heart size={16} aria-hidden /> Save all</button>
             <button type="button" className="btn" onClick={() => setShared([])}>See every place</button>
           </div>}
-          {f.saved && !showing && saved.size > 0 && <div className="note-row">
+          {f.saved && !showing && kept > 0 && <div className="note-row">
             <button type="button" className="btn" onClick={() => copy(linkTo(toParams(DEFAULTS, undefined, [...saved].slice(0, 60))), 'Shortlist link copied')}><Share2 size={16} aria-hidden /> Copy shortlist link</button>
           </div>}
-          {(result.hiddenUnpriced > 0 || f.unpriced) && !showing && (
-            <p className="note"><Info size={16} aria-hidden /><span>
-              {f.unpriced ? 'Including places with no listed price.' : `${result.hiddenUnpriced.toLocaleString('en-IN')} more fit, but have no listed price.`}{' '}
-              <button type="button" onClick={() => set({ unpriced: !f.unpriced })}>{f.unpriced ? 'Hide them' : 'Show them'}</button></span></p>
-          )}
-
           {failed ? <Empty title="The places did not load" action="Try again" onAction={loadPlaces}>Check your connection.</Empty>
             : !data ? <ul className="list" aria-label="Loading places">{Array.from({ length: 6 }, (_, i) => <li key={i} className="bone" />)}</ul>
-            : result.places.length === 0
-              ? f.saved && !saved.size
+            : result.length === 0
+              ? f.saved && !kept
                 ? <Empty title="Your shortlist is empty" action="See every place" onAction={() => set({ saved: false })}>Tap the heart on any place to keep it here, then share the list with your team.</Empty>
-                : <Empty title="Nothing fits all of that" action="Clear filters" onAction={() => setF({ ...DEFAULTS, sort: f.sort })}>Try a bigger budget, a wider distance or fewer filters.</Empty>
-              : <List places={result.places} picked={picked} hover={hover} saved={saved} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} onSave={toggleSave} />}
+                : <NoMatch options={wayOut(data.places, f, saved)} onPick={(clear) => setF({ ...f, ...clear })} onReset={() => setF({ ...DEFAULTS, sort: f.sort })} />
+              : <List places={result} picked={picked} hover={hover} saved={saved} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} onSave={toggleSave} />}
 
           {data && <footer>
-            <p>Places from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>, as of {new Date(data.osmBase).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. Prices are half of the cost for two shown on listing sites, so treat them as a guide.</p>
+            <p>{data.places.length} places picked on ratings and local write-ups, checked in {new Date(data.checked).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}. Prices are half of the listed cost for two, so treat them as a guide. Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
           </footer>}
         </div>
       </aside>
 
+      {data && <FilterPanel facet={facet} f={f} all={data.places} saved={saved} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q, sort: f.sort, saved: f.saved })} />}
+      {!place && !facet && <button type="button" className="decide" onClick={decide} disabled={!result.length || !!spin}><Dices size={20} aria-hidden /> Decide for us</button>}
+
       {place && <Detail key={place.id} place={place} won={won === place.id} saved={saved.has(place.id)} people={people} setPeople={setPeople} onSave={() => toggleSave(place)} onCopy={() => copyPlace(place)} onClose={() => choose(undefined)} onAgain={decide} />}
 
-      <div className="views" role="group" aria-label="Map view">
+      <div className="views" role="group" aria-label="Map view" data-open={layers}>
         <span className="views-thumb" aria-hidden style={{ transform: `translateX(${VIEWS.findIndex((v) => v.id === view) * 100}%)` }} />
-        {VIEWS.map(({ id, label, Icon }) => <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}><Icon size={17} aria-hidden />{label}</button>)}
+        {VIEWS.map(({ id, label, Icon }) => <button key={id} type="button" aria-pressed={view === id} onClick={() => { setView(id); setLayers(false) }}><Icon size={17} aria-hidden />{label}</button>)}
       </div>
 
       <div className="controls">
+        <button type="button" className="ctl layers" aria-label="Map view" aria-expanded={layers} onClick={() => setLayers(!layers)}><Layers size={20} aria-hidden /></button>
         <button type="button" className="ctl zoomer" aria-label="Zoom in" onClick={() => map.current?.zoom(1)}><Plus size={20} aria-hidden /></button>
         <button type="button" className="ctl zoomer" aria-label="Zoom out" onClick={() => map.current?.zoom(-1)}><Minus size={20} aria-hidden /></button>
         <button type="button" className="ctl" aria-label="Tilt the map" title="Tilt the map" aria-pressed={tilted} onClick={() => { map.current?.tilt(!tilted); setTilted(!tilted) }}><Box size={20} aria-hidden /></button>
@@ -326,6 +333,16 @@ function Empty({ title, action, onAction, children }: { title: string; action: s
   return <div className="empty"><span className="empty-plate" aria-hidden /><h2>{title}</h2><p>{children}</p><button type="button" className="btn solid" onClick={onAction}>{action}</button></div>
 }
 
+function NoMatch({ options, onPick, onReset }: { options: ReturnType<typeof wayOut>; onPick: (c: Partial<Filters>) => void; onReset: () => void }) {
+  return (
+    <div className="empty"><span className="empty-plate" aria-hidden /><h2>Nothing fits all of that</h2>
+      {options.length ? <><p>Drop one of these and you have somewhere to go.</p>
+        <div className="ways">{options.map((o) => <button key={o.key} type="button" className="btn" onClick={() => onPick(o.clear)}><X size={15} aria-hidden /> {o.label}<small>{o.n} {o.n === 1 ? 'place' : 'places'}</small></button>)}</div></>
+        : <><p>Start again with a clean plate.</p><button type="button" className="btn solid" onClick={onReset}>Clear everything</button></>}
+    </div>
+  )
+}
+
 const PAGE = 40
 function List({ places, picked, hover, saved, people, onHover, onPick, onSave }: { places: Place[]; picked?: string; hover?: string; saved: Set<string>; people: number; onHover: (id?: string) => void; onPick: (id: string) => void; onSave: (p: Place) => void }) {
   const [shown, setShown] = useState(PAGE)
@@ -347,9 +364,15 @@ function List({ places, picked, hover, saved, people, onHover, onPick, onSave }:
             <button type="button" className="row-main" onClick={() => onPick(p.id)} aria-current={p.id === picked || undefined}>
               <span className="tile" style={{ '--paint': KINDS[p.kind].color } as React.CSSProperties}><Icon size={19} aria-hidden /></span>
               <span className="row-text">
-                <span className="row-name">{p.name}{p.veg && <Leaf size={14} className="veg" aria-label="Pure veg" />}</span>
-                <span className="row-meta">{p.area}, {distanceText(p.km)}</span>
-                {p.known && <span className="row-known">{p.known}</span>}
+                <span className="row-name">{p.name}</span>
+                <span className="row-meta">
+                  {p.rating && <span className="rate"><Star size={13} aria-hidden /><span className="sr">Rated </span>{p.rating.toFixed(1)}</span>}
+                  {p.diet && <DietMark diet={p.diet} />}
+                  {p.alcohol && <Wine size={15} aria-label="Serves alcohol" />}
+                  <span>{p.area}, {distanceText(p.km)}</span>
+                </span>
+                <span className="row-known">{p.cuisines.slice(0, 3).join(', ')}</span>
+                {p.why && <span className="row-why">{p.why}</span>}
               </span>
               <span className="row-price">{pp ? <><b>{rupees(people ? pp * people : pp)}</b><small>{people ? `for ${people}` : 'a head'}</small></> : null}</span>
             </button>
@@ -398,10 +421,16 @@ function Detail({ place: p, won, saved, people, setPeople, onSave, onCopy, onClo
         <button type="button" className="sign-close" aria-label="Close" onClick={onClose}><X size={19} aria-hidden /></button>
         {p.kn && p.kn !== p.name && <span className="sign-kn" lang="kn">{p.kn}</span>}
         <h2>{p.name}</h2>
-        <span className="sign-kind">{KINDS[p.kind].label} in {p.area}</span>
+        <span className="sign-kind">{p.cuisines.slice(0, 3).join(', ') || KINDS[p.kind].label} in {p.area}</span>
       </div>
       <div className="detail-body">
         {won && <div className="won"><strong>That settles it.</strong><button type="button" className="btn" onClick={onAgain}><Dices size={16} aria-hidden /> Spin again</button></div>}
+        {(p.rating || p.diet || p.alcohol !== undefined) && <div className="marks">
+          {p.rating && <span><Star size={17} className="gold" aria-hidden /><b>{p.rating.toFixed(1)}</b>{p.votes ? ` from ${p.votes.toLocaleString('en-IN')}` : ''}</span>}
+          {p.diet && <span><DietMark diet={p.diet} label={false} />{p.diet === 'veg' ? 'Pure veg' : 'Veg and non-veg'}</span>}
+          {p.alcohol !== undefined && <span><Wine size={17} aria-hidden />{p.alcohol ? 'Serves alcohol' : 'No alcohol'}</span>}
+        </div>}
+        {p.why && <p className="why">{p.why}</p>}
         {pp ? (
           <div className="bill">
             <div><b>{rupees(pp)}</b> a head</div>
@@ -413,10 +442,9 @@ function Detail({ place: p, won, saved, people, setPeople, onSave, onCopy, onClo
         <ul className="facts">
           <li><Footprints size={18} aria-hidden /><span>{distanceText(p.km)} from the office{p.km <= 2 && `, about ${walkMinutes(p.km)} min on foot`}</span></li>
           {hours && <li data-open={hours.open}><Clock size={18} aria-hidden /><span>{hours.text}</span></li>}
-          {p.known && <li><Star size={18} aria-hidden /><span>{p.known}</span></li>}
-          {p.veg && <li><Leaf size={18} aria-hidden /><span>Pure veg</span></li>}
-          {p.team && <li><Users size={18} aria-hidden /><span>The format suits a group. Call to confirm a table</span></li>}
-          {p.street && <li><MapPin size={18} aria-hidden /><span>{p.street}</span></li>}
+          {p.order.length > 0 && <li><UtensilsCrossed size={18} aria-hidden /><span>Order the {p.order.join(', ')}</span></li>}
+          {p.vibes.length > 0 && <li><Info size={18} aria-hidden /><span>{p.vibes.join(', ')}</span></li>}
+          {(p.street || p.approx) && <li><MapPin size={18} aria-hidden /><span>{p.street}{p.approx && ' (the pin is approximate, so follow Directions)'}</span></li>}
         </ul>
         <div className="actions">
           <a className="btn solid" href={directionsUrl(p)} target="_blank" rel="noreferrer"><Navigation size={17} aria-hidden /> Directions</a>
@@ -426,74 +454,11 @@ function Detail({ place: p, won, saved, people, setPeople, onSave, onCopy, onClo
           {p.phone && <a className="btn" href={`tel:${p.phone.split(/[;,]/)[0].replace(/[^+\d]/g, '')}`}><Phone size={16} aria-hidden /> Call</a>}
           {p.web && <a className="btn" href={p.web} target="_blank" rel="noreferrer"><Globe size={16} aria-hidden /> Website</a>}
         </div>
-        {source && <p className="fine">Listed at {rupees(p.two!)} for two on <a href={p.src} target="_blank" rel="noreferrer">{source}</a>{p.from ? `, for the ${p.from} outlet` : ''}. Prices may have changed.</p>}
+        {(source || p.ratingSrc) && <p className="fine">
+          {source && <>Listed at {rupees(p.two!)} for two on <a href={p.src} target="_blank" rel="noreferrer">{source}</a>. </>}
+          {p.ratingSrc && <>Rating from <a href={p.ratingSrc} target="_blank" rel="noreferrer">{new URL(p.ratingSrc).hostname.replace(/^www\./, '')}</a>. </>}
+          {source && p.ratingSrc ? 'Both may' : 'It may'} have changed since.</p>}
       </div>
     </article>
   )
 }
-
-/** Phone bottom sheet: follows the finger, then settles on the nearest of three heights, or the way it was flicked. */
-function useSheet(el: React.RefObject<HTMLElement | null>, snap: 'low' | 'mid' | 'high', setSnap: (s: 'low' | 'mid' | 'high') => void) {
-  const g = useRef<{ id: number; y: number; from: number; t: number; moved: boolean }>(null)
-  const order = ['high', 'mid', 'low'] as const
-  const offset = (s: typeof snap) => { const h = el.current!.offsetHeight; return s === 'high' ? 0 : s === 'mid' ? h - innerHeight * 0.5 : h - 176 }
-  return {
-    onPointerDown: (e: React.PointerEvent) => {
-      if (!phone() || g.current || (e.target as Element).closest('button,input')) return
-      g.current = { id: e.pointerId, y: e.clientY, from: offset(snap), t: e.timeStamp, moved: false }
-      e.currentTarget.setPointerCapture(e.pointerId)
-    },
-    onPointerMove: (e: React.PointerEvent) => {
-      const s = g.current
-      if (!s || s.id !== e.pointerId) return
-      const y = s.from + e.clientY - s.y
-      if (Math.abs(e.clientY - s.y) > 4) s.moved = true
-      el.current!.style.transition = 'none'
-      el.current!.style.transform = `translateY(${y < 0 ? y / 4 : y}px)`
-    },
-    onPointerUp: (e: React.PointerEvent) => {
-      const s = g.current
-      if (!s || s.id !== e.pointerId) return
-      g.current = null
-      const dy = e.clientY - s.y
-      const speed = dy / Math.max(1, e.timeStamp - s.t)
-      const y = s.from + dy
-      const i = order.indexOf(snap)
-      const next = !s.moved ? (snap === 'high' ? 'mid' : 'high')
-        : Math.abs(speed) > 0.4 ? order[Math.min(2, Math.max(0, i + Math.sign(speed)))]
-        : [...order].sort((a, b) => Math.abs(offset(a) - y) - Math.abs(offset(b) - y))[0]
-      el.current!.style.transition = ''
-      el.current!.style.transform = ''
-      setSnap(next)
-    },
-    onPointerCancel: () => { g.current = null; if (el.current) { el.current.style.transition = ''; el.current.style.transform = '' } },
-  }
-}
-
-function useDismiss(el: React.RefObject<HTMLElement | null>, close: () => void) {
-  const g = useRef<{ id: number; y: number; t: number }>(null)
-  const reset = () => { if (el.current) { el.current.style.transition = ''; el.current.style.transform = '' } }
-  return {
-    onPointerDown: (e: React.PointerEvent) => {
-      if (!phone() || g.current || (e.target as Element).closest('button')) return
-      g.current = { id: e.pointerId, y: e.clientY, t: e.timeStamp }
-      e.currentTarget.setPointerCapture(e.pointerId)
-    },
-    onPointerMove: (e: React.PointerEvent) => {
-      if (g.current?.id !== e.pointerId) return
-      const dy = e.clientY - g.current.y
-      el.current!.style.transition = 'none'
-      el.current!.style.transform = `translateY(${dy < 0 ? dy / 5 : dy}px)`
-    },
-    onPointerUp: (e: React.PointerEvent) => {
-      if (g.current?.id !== e.pointerId) return
-      const dy = e.clientY - g.current.y
-      const speed = dy / Math.max(1, e.timeStamp - g.current.t)
-      g.current = null
-      if (dy > 110 || (dy > 20 && speed > 0.4)) close()
-      else reset()
-    },
-    onPointerCancel: () => { g.current = null; reset() },
-  }
-}
-

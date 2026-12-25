@@ -1,0 +1,3059 @@
+{
+ "checked": "2026-12-26",
+ "picks": [
+  {
+   "osm_id": "w349513865",
+   "name": "Taaza Thindi",
+   "area": "Jayanagar",
+   "address": "1004, 26th Main, 4th T Block, Jayanagar",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": false,
+   "cost_for_two": 100,
+   "price_source": "https://www.district.in/dining/bangalore/taaza-thindi-jayanagar",
+   "rating": 4.6,
+   "rating_count": 4881,
+   "rating_source": "https://www.district.in/dining/bangalore/taaza-thindi-jayanagar",
+   "order": [
+    "Idli",
+    "Masala dosa",
+    "Chow chow bath"
+   ],
+   "why": "Self-service tiffin spot praised for fluffy idlis and a masala dosa worth the queue",
+   "vibes": [
+    "Breakfast",
+    "Quick bite"
+   ],
+   "check": false,
+   "key": 0,
+   "evidence": "https://www.eazydiner.com/bengaluru/taaza-thindi-jayanagar-332695"
+  },
+  {
+   "osm_id": "w348257690",
+   "name": "SN Refreshments",
+   "area": "JP Nagar",
+   "address": "11, 12th Cross, 22nd Main, 2nd Phase, JP Nagar",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 100,
+   "price_source": "https://www.district.in/dining/bangalore/s-n-refreshments-jp-nagar",
+   "rating": 4.4,
+   "rating_count": 7584,
+   "rating_source": "https://yappe.in/karnataka/bengaluru/s-n-refreshments/831653",
+   "order": [
+    "Idli vada",
+    "Filter coffee"
+   ],
+   "why": "Classic JP Nagar darshini; regulars queue for idli-vada and the chutney",
+   "vibes": [
+    "Breakfast",
+    "Quick bite"
+   ],
+   "check": false,
+   "key": 1,
+   "evidence": "https://yappe.in/karnataka/bengaluru/s-n-refreshments/831653"
+  },
+  {
+   "osm_id": "n4447135317",
+   "name": "Vidyarthi Bhavan",
+   "area": "Basavanagudi",
+   "address": "32, Gandhi Bazaar Circle, Basavanagudi",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 150,
+   "price_source": "https://www.swiggy.com/city/bangalore/vidyarthi-bhavan-basavanagudi-rest3883",
+   "rating": 4.5,
+   "rating_count": 49000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/vidyarthi-bhavan-basavanagudi-rest3883",
+   "order": [
+    "Benne masala dosa",
+    "Khara bath",
+    "Filter coffee"
+   ],
+   "why": "Old Basavanagudi institution famous for crisp benne masala dosa",
+   "vibes": [
+    "Breakfast",
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 2,
+   "evidence": "https://www.eazydiner.com/bengaluru/vidyarthi-bhavan-basavanagudi-330370"
+  },
+  {
+   "osm_id": "n1617398428",
+   "name": "Brahmin's Coffee Bar",
+   "area": "Basavanagudi",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 100,
+   "price_source": "https://www.district.in/dining/bangalore/brahmins-coffee-bar-basavanagudi",
+   "rating": 4.9,
+   "rating_count": 2986,
+   "rating_source": "https://www.district.in/dining/bangalore/brahmins-coffee-bar-basavanagudi",
+   "order": [],
+   "why": "Tiny stand-and-eat counter with very highly scored food at pocket-change prices",
+   "vibes": [
+    "Breakfast",
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 3
+  },
+  {
+   "osm_id": "n429833271",
+   "name": "Mavalli Tiffin Rooms (MTR)",
+   "area": "Lalbagh Road",
+   "address": "14, Lalbagh Road",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 250,
+   "price_source": "https://www.district.in/dining/bangalore/mavalli-tiffin-room-mtr-basavanagudi-bangalore",
+   "rating": 4.2,
+   "rating_count": 18000,
+   "rating_source": "https://www.swiggy.com/restaurants/859365/dineout",
+   "order": [
+    "Rava idli",
+    "Kesari bath"
+   ],
+   "why": "The 1924 original on Lalbagh Road, a Bengaluru rite of passage for rava idli",
+   "vibes": [
+    "Breakfast"
+   ],
+   "check": false,
+   "key": 4,
+   "evidence": "https://www.eazydiner.com/bengaluru/mavalli-tiffin-room-mtr-basavanagudi-334669"
+  },
+  {
+   "osm_id": "n595408703",
+   "name": "Ganesh Darshan (Dosa Camp)",
+   "area": "Jayanagar",
+   "address": "244, 27th Cross, 9th Main, 3rd Block, Jayanagar",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://www.swiggy.com/city/bangalore/dose-camp-since-1990-jayanagar-rest1097030",
+   "rating": 4.1,
+   "rating_count": 7272,
+   "rating_source": "https://yappe.in/karnataka/bengaluru/dose-camp/1263118",
+   "order": [
+    "Dosa",
+    "Akki roti"
+   ],
+   "why": "Busy, quick and pocket-friendly; LBB rates its dosas and akki roti among 4th Block's best",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 5,
+   "evidence": "https://yappe.in/karnataka/bengaluru/dose-camp/1263118"
+  },
+  {
+   "osm_id": "n2505556376",
+   "name": "Brahmin Tiffins",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.2,
+   "rating_count": 3317,
+   "rating_source": "https://yappe.in/karnataka/bengaluru/brahmin-tiffins-jp-nagar/2134363",
+   "order": [],
+   "why": "Well-reviewed neighbourhood South Indian breakfast stop around RBI Layout",
+   "vibes": [
+    "Breakfast"
+   ],
+   "check": true,
+   "key": 6
+  },
+  {
+   "osm_id": null,
+   "name": "Udupi Sree Vishnum",
+   "area": "JP Nagar",
+   "address": "7/8, 3rd Main Road, JP Nagar 4th Phase, Dollar Colony",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://www.eazydiner.com/bengaluru/udupi-sree-vishnum-jp-nagar-south-bengaluru-707042",
+   "rating": 4.3,
+   "rating_count": 291,
+   "rating_source": "https://www.eazydiner.com/bengaluru/udupi-sree-vishnum-jp-nagar-south-bengaluru-707042",
+   "order": [],
+   "why": "Well-rated pure-veg Udupi stop that stays easy on the wallet",
+   "vibes": [],
+   "check": false,
+   "key": 7,
+   "at": {
+    "lat": 12.9051969,
+    "lon": 77.5950354,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n12734279042",
+   "name": "Sri Udupi Food Hub",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 199,
+   "price_source": "https://www.swiggy.com/restaurants/sri-udupi-food-hub-suraj-plaza-jayanagar-3rd-block-bangalore-303166",
+   "rating": 4.4,
+   "rating_count": 7900,
+   "rating_source": "https://www.swiggy.com/restaurants/sri-udupi-food-hub-suraj-plaza-jayanagar-3rd-block-bangalore-303166",
+   "order": [],
+   "why": "Cheap, heavily rated Udupi counter for a fast everyday meal",
+   "vibes": [
+    "Quick bite",
+    "Good for groups"
+   ],
+   "check": true,
+   "key": 8
+  },
+  {
+   "osm_id": null,
+   "name": "Maiyas",
+   "area": "Jayanagar",
+   "address": "459/30, 30th Cross, 4th Block, Jayanagar, Bengaluru 560011, opposite Ganesha temple",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": false,
+   "cost_for_two": 250,
+   "price_source": "https://www.eazydiner.com/bengaluru/maiyas-restaurants-jayanagar-334659",
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [
+    "Bisi bele bath"
+   ],
+   "why": "Long-running family institution known for its South Indian spread and bisi bele bath",
+   "vibes": [
+    "Kid friendly"
+   ],
+   "check": true,
+   "key": 9,
+   "evidence": "https://www.eazydiner.com/bengaluru/maiyas-restaurants-jayanagar-334659",
+   "at": {
+    "lat": 12.9285579,
+    "lon": 77.5872732,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n10032117240",
+   "name": "Cafe Amudham",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 400,
+   "price_source": "https://www.swiggy.com/city/bangalore/cafe-amudham-jayanagar-rest684427",
+   "rating": 4.6,
+   "rating_count": 11000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/cafe-amudham-jayanagar-rest684427",
+   "order": [],
+   "why": "One of the area's highest-rated South Indian cafes, with thousands of ratings",
+   "vibes": [],
+   "check": false,
+   "key": 10
+  },
+  {
+   "osm_id": "n9417473954",
+   "name": "Bengaluru Cafe",
+   "area": "Jayanagar",
+   "address": "9th Main Road, 2nd Block, Jayanagar",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 100,
+   "price_source": "https://www.district.in/dining/bangalore/bengaluru-cafe-jayanagar-bangalore",
+   "rating": 4.8,
+   "rating_count": 337,
+   "rating_source": "https://www.district.in/dining/bangalore/bengaluru-cafe-jayanagar-bangalore",
+   "order": [],
+   "why": "Small 2nd Block tiffin spot whose food scores very high at about Rs 50 a head",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": false,
+   "key": 11,
+   "evidence": "https://yappe.in/karnataka/bengaluru/bengaluru-cafe/831634"
+  },
+  {
+   "osm_id": "n12684804809",
+   "name": "Dakshin Thindi",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 300,
+   "price_source": "https://www.swiggy.com/city/bangalore/dakshin-thindi-jayanagar-rest936645",
+   "rating": 4.6,
+   "rating_count": 4500,
+   "rating_source": "https://www.swiggy.com/city/bangalore/dakshin-thindi-jayanagar-rest936645",
+   "order": [],
+   "why": "Highly rated tiffin stop for a cheap South Indian bite",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 12
+  },
+  {
+   "osm_id": "n4447090061",
+   "name": "Udupi Sri Krishna Bhavan",
+   "area": "Basavanagudi",
+   "address": "115 & 116, Gandhi Bazaar Main Road, Basavanagudi, Bengaluru 560004 (near National College Metro)",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://swiggy.com/city/bangalore/udupi-sri-krishna-bhavan-gandhi-bazar-main-road-basavanagudi-rest213902",
+   "rating": 4.6,
+   "rating_count": 7200,
+   "rating_source": "https://swiggy.com/city/bangalore/udupi-sri-krishna-bhavan-gandhi-bazar-main-road-basavanagudi-rest213902",
+   "order": [],
+   "why": "Gandhi Bazaar Udupi favourite with a strong rating and low prices",
+   "vibes": [],
+   "check": false,
+   "key": 13,
+   "evidence": "https://wanderlog.com/place/details/5359771/udupi-sri-krishna-bhavan"
+  },
+  {
+   "osm_id": null,
+   "name": "The Kailashdham Cafe",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 174,
+   "price_source": "https://www.swiggy.com/city/bangalore/the-kailashdham-cafe-jayanagar-rest1284333",
+   "rating": 4.6,
+   "rating_count": 172,
+   "rating_source": "https://www.swiggy.com/city/bangalore/the-kailashdham-cafe-jayanagar-rest1284333",
+   "order": [
+    "Idli"
+   ],
+   "why": "Well-scored low-price cafe where a two-piece idli is Rs 58",
+   "vibes": [],
+   "check": true,
+   "key": 14
+  },
+  {
+   "osm_id": "n10686139974",
+   "name": "The Rameshwaram Cafe",
+   "area": "JP Nagar",
+   "address": "Dr Puneeth Rajkumar Road, JP Nagar",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.2,
+   "rating_count": 17500,
+   "rating_source": "https://www.explurger.com/pd/wrjww2ghexth7ek2v",
+   "order": [],
+   "why": "Hugely popular, always-crowded tiffin counter; expect a wait and no table service",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": false,
+   "key": 15,
+   "evidence": "https://therameshwaramcafe.org"
+  },
+  {
+   "osm_id": null,
+   "name": "Basaveshwar Khanavali",
+   "area": "Jayanagar",
+   "address": "228/15, 9th Main Road, 3rd Block, Jayanagar, Bengaluru",
+   "cuisines": [
+    "South Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.7,
+   "rating_count": 4000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/basaveshwar-khanavali-jayanagar-south-bengaluru-684975",
+   "order": [],
+   "why": "North Karnataka meals house with a very high Google rating",
+   "vibes": [],
+   "check": true,
+   "key": 17
+  },
+  {
+   "osm_id": null,
+   "name": "Shivaji Military Hotel",
+   "area": "Jayanagar",
+   "address": "718, 1st C Main, 45th Cross, 8th Block, Jayanagar, Bengaluru 560082",
+   "cuisines": [
+    "South Indian",
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 450,
+   "price_source": "https://www.district.in/dining/bangalore/shivaji-military-hotel-since-1935-jayanagar-bangalore",
+   "rating": 4.2,
+   "rating_count": 2700,
+   "rating_source": "https://www.swiggy.com/city/bangalore/shivaji-military-hotel-since-1935-jayanagar-rest943372",
+   "order": [
+    "Mutton donne biryani",
+    "Chicken donne biryani"
+   ],
+   "why": "Since 1935: the donne biryani benchmark, served breakfast through mid-afternoon",
+   "vibes": [],
+   "check": true,
+   "key": 18,
+   "evidence": "https://www.eazydiner.com/bengaluru/shivaji-military-hotel-jayanagar-330810",
+   "at": {
+    "lat": 12.9176332,
+    "lon": 77.5788217,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Ranganna Military Hotel",
+   "area": "Jayanagar",
+   "address": "61, 1st Floor, KR Road, 7th Block, Jayanagar",
+   "cuisines": [
+    "South Indian",
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 350,
+   "price_source": "https://www.district.in/dining/bangalore/ranganna-military-hotel-jayanagar",
+   "rating": 4.0,
+   "rating_count": 1099,
+   "rating_source": "https://www.district.in/dining/bangalore/ranganna-military-hotel-jayanagar",
+   "order": [],
+   "why": "Old-style military hotel with solid food scores at friendly prices",
+   "vibes": [],
+   "check": false,
+   "key": 19,
+   "evidence": "https://www.eazydiner.com/bengaluru/ranganna-military-hotel-jayanagar-330534",
+   "at": {
+    "lat": 12.931652,
+    "lon": 77.5736556,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Ambur Star Briyani",
+   "area": "JP Nagar",
+   "address": "Shop 19, Ground Floor, Shiva Plaza, 24th Main, JP Nagar, Bengaluru",
+   "cuisines": [
+    "Biryani"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 900,
+   "price_source": "https://www.district.in/dining/bangalore/ambur-star-briyani-since-1890-jp-nagar-bangalore",
+   "rating": 4.0,
+   "rating_count": 206,
+   "rating_source": "https://www.district.in/dining/bangalore/ambur-star-briyani-since-1890-jp-nagar-bangalore",
+   "order": [],
+   "why": "The Ambur-style option in JP Nagar, from a name dating to 1890",
+   "vibes": [],
+   "check": true,
+   "key": 20,
+   "at": {
+    "lat": 12.900945,
+    "lon": 77.5858516,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n12894266887",
+   "name": "Meghana Foods",
+   "area": "Jayanagar",
+   "address": "33rd Cross, Jayanagar",
+   "cuisines": [
+    "Andhra",
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 1000,
+   "price_source": "https://www.district.in/dining/bangalore/meghana-foods-jayanagar",
+   "rating": 4.4,
+   "rating_count": 4316,
+   "rating_source": "https://www.district.in/dining/bangalore/meghana-foods-jayanagar",
+   "order": [
+    "Biryani"
+   ],
+   "why": "Crowd favourite for flavourful Andhra-style biryani; good for a team lunch",
+   "vibes": [],
+   "check": false,
+   "key": 21,
+   "evidence": "https://www.eazydiner.com/bengaluru/meghana-foods-jayanagar-334788"
+  },
+  {
+   "osm_id": "w347447341",
+   "name": "Nagarjuna",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Andhra"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1000,
+   "price_source": "https://www.district.in/dining/bangalore/nagarjuna-since-1984-koramangala-5th-block-bangalore",
+   "rating": 4.1,
+   "rating_count": 2681,
+   "rating_source": "https://www.district.in/dining/bangalore/nagarjuna-since-1984-koramangala-5th-block-bangalore",
+   "order": [
+    "Andhra meals"
+   ],
+   "why": "The go-to name for spicy Andhra meals",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 22,
+   "evidence": "https://www.eazydiner.com/bengaluru/nagarjuna-koramangala-335229"
+  },
+  {
+   "osm_id": "n13192247885",
+   "name": "Andhra Ruchulu",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Andhra"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.3,
+   "rating_count": 4600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/andhra-ruchulu-jp-nagar-south-bengaluru-700995",
+   "order": [
+    "Gongura chicken"
+   ],
+   "why": "Well-rated Andhra kitchen; try the gongura chicken",
+   "vibes": [],
+   "check": true,
+   "key": 23,
+   "evidence": "https://www.eazydiner.com/bengaluru/andhra-ruchulu-jp-nagar-south-bengaluru-700995"
+  },
+  {
+   "osm_id": null,
+   "name": "Nandhana Palace",
+   "area": "JP Nagar",
+   "address": "147, 24, R.K Colony, Marenahalli, 2nd Phase, JP Nagar, Bengaluru",
+   "cuisines": [
+    "Andhra"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.2,
+   "rating_count": 7600,
+   "rating_source": "https://www.explurger.com/pd/jhoh6ccnhna3k3d8h",
+   "order": [],
+   "why": "Popular Andhra-style restaurant with thousands of ratings",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": true,
+   "key": 24,
+   "evidence": "https://www.eazydiner.com/bengaluru/nandhana-palace-jp-nagar-south-bengaluru-663155"
+  },
+  {
+   "osm_id": null,
+   "name": "Coastal Mama",
+   "area": "JP Nagar",
+   "address": "312, 2nd Floor, 15th Cross, 100 Feet Road, 5th Phase, JP Nagar, Bengaluru 560078",
+   "cuisines": [
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 500,
+   "price_source": "https://www.eazydiner.com/bengaluru/coastal-mama-jp-nagar-south-bengaluru-712027",
+   "rating": 3.9,
+   "rating_count": 1700,
+   "rating_source": "https://www.eazydiner.com/bengaluru/coastal-mama-jp-nagar-south-bengaluru-712027",
+   "order": [
+    "Neer dosa",
+    "Ghee roast",
+    "Fish thali"
+   ],
+   "why": "LBB-backed Mangalorean seafood: neer dosa, ghee roast and fish thali",
+   "vibes": [],
+   "check": false,
+   "key": 25,
+   "evidence": "https://www.eazydiner.com/bengaluru/coastal-mama-jp-nagar-south-bengaluru-712027",
+   "at": {
+    "lat": 12.9062637,
+    "lon": 77.5927783,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Coast @ JP Nagar",
+   "area": "JP Nagar",
+   "address": "35/4, Achappa Layout, Puttenahalli, JP Nagar 7th Phase, Bengaluru 560078",
+   "cuisines": [
+    "Kerala & coastal",
+    "South Indian"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 500,
+   "price_source": "https://www.swiggy.com/restaurants/952734/dineout",
+   "rating": 4.5,
+   "rating_count": 2400,
+   "rating_source": "https://www.eazydiner.com/bengaluru/coast-at-jp-nagar-jp-nagar-south-bengaluru-674441",
+   "order": [],
+   "why": "Highly rated Tulu Nadu and Mangalorean seafood; no alcohol",
+   "vibes": [],
+   "check": true,
+   "key": 26,
+   "at": {
+    "lat": 12.8950778,
+    "lon": 77.5849188,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Mangaluru Kairuchi",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 400,
+   "price_source": "https://www.swiggy.com/city/bangalore/mangaluru-kairuchi-btm-layout-rest401448",
+   "rating": 4.1,
+   "rating_count": 995,
+   "rating_source": "https://www.swiggy.com/city/bangalore/mangaluru-kairuchi-btm-layout-rest401448",
+   "order": [],
+   "why": "Affordable Mangalorean seafood close to the office",
+   "vibes": [],
+   "check": false,
+   "key": 27
+  },
+  {
+   "osm_id": "n7160747616",
+   "name": "Kappa Chakka Kandhari",
+   "area": "Koramangala",
+   "address": "438, 18th Main Road, 6th Block, Koramangala",
+   "cuisines": [
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1200,
+   "price_source": "https://www.district.in/dining/bangalore/kappa-chakka-kandhari-koramangala-6th-block-bangalore",
+   "rating": 4.2,
+   "rating_count": 4400,
+   "rating_source": "https://www.eazydiner.com/bengaluru/kappa-chakka-kandhari-koramangala-south-bengaluru-670002",
+   "order": [],
+   "why": "Well-known Kerala dining room that serves drinks; on EazyDiner's top five",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 28
+  },
+  {
+   "osm_id": "n10068956762",
+   "name": "Moplah's",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.6,
+   "rating_count": null,
+   "rating_source": "https://www.eazydiner.com/food-trends/best-kerala-restaurants-in-bengaluru-where-to-find-authentic-malayali-food",
+   "order": [],
+   "why": "Malabar cooking that makes EazyDiner's five best Kerala restaurants",
+   "vibes": [],
+   "check": false,
+   "key": 29,
+   "evidence": "https://www.eazydiner.com/bengaluru/moplahs-koramangala-south-bengaluru-687303"
+  },
+  {
+   "osm_id": "n11096390254",
+   "name": "Shyamji's Chole Bhature",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Street food"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.1,
+   "rating_count": 555,
+   "rating_source": "https://www.explurger.com/pd/g953o1gee0pyvxupj",
+   "order": [
+    "Chole bhature"
+   ],
+   "why": "A plate of chole bhature is the whole point; casual and popular",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 30
+  },
+  {
+   "osm_id": null,
+   "name": "Kedia's Fun Food",
+   "area": "Jayanagar",
+   "address": "146, 6th C Main Road, 4th Block, Jayanagar",
+   "cuisines": [
+    "North Indian",
+    "Street food"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://www.swiggy.com/city/bangalore/kedias-funfood-jayanagar-rest5162",
+   "rating": 4.5,
+   "rating_count": 26000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/kedias-funfood-jayanagar-rest5162",
+   "order": [
+    "Chaat",
+    "Paratha"
+   ],
+   "why": "LBB pick for chaats and parathas near 4th Block",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 31,
+   "evidence": "https://www.district.in/dining/bangalore/kedias-fun-food-jayanagar-bangalore",
+   "at": {
+    "lat": 12.9281477,
+    "lon": 77.5898594,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n2357184843",
+   "name": "Barbeque Nation",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Mughlai & kebabs"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 559,
+   "rating_source": "https://www.eazydiner.com/bengaluru/barbeque-nation-jp-nagar-334444",
+   "order": [
+    "Grilled prawns",
+    "Kebabs",
+    "Kulfi"
+   ],
+   "why": "Table-grill buffet of kebabs, prawns and biryani; an easy pick for a team meal",
+   "vibes": [
+    "Buffet",
+    "Good for groups"
+   ],
+   "check": true,
+   "key": 32,
+   "evidence": "https://www.barbequenation.com/restaurants/bangalore/j-p-nagar"
+  },
+  {
+   "osm_id": "n12051379643",
+   "name": "AB's - Absolute Barbecues",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Mughlai & kebabs",
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1950,
+   "price_source": "https://www.eazydiner.com/bengaluru/absolute-barbecues-btm-south-bengaluru-600028",
+   "rating": 4.5,
+   "rating_count": 610,
+   "rating_source": "https://www.eazydiner.com/bengaluru/absolute-barbecues-btm-south-bengaluru-600028",
+   "order": [],
+   "why": "Well-rated live-grill buffet close to the office, popular for team events",
+   "vibes": [
+    "Buffet",
+    "Live music",
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 33
+  },
+  {
+   "osm_id": "n11125629939",
+   "name": "The Big Barbeque",
+   "area": "Bannerghatta Road",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Mughlai & kebabs"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1500,
+   "price_source": "https://www.district.in/dining/bangalore/the-big-barbeque-bannerghatta-road-bangalore",
+   "rating": 4.7,
+   "rating_count": 14000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-big-barbeque-bannerghatta-road-south-bengaluru-689200",
+   "order": [],
+   "why": "Very highly rated grill buffet on Bannerghatta Road, though some reviews report slow service",
+   "vibes": [
+    "Buffet"
+   ],
+   "check": true,
+   "key": 34
+  },
+  {
+   "osm_id": "n1474263758",
+   "name": "Subz",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Chinese",
+    "Bakery & desserts"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1200,
+   "price_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Subz/store/6087/",
+   "rating": 4.2,
+   "rating_count": 976,
+   "rating_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Subz/store/6087/",
+   "order": [],
+   "why": "Long pure-veg unlimited buffet with 40+ dishes and a banquet hall for office lunches",
+   "vibes": [
+    "Buffet",
+    "Private room",
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 35,
+   "evidence": "https://www.eazydiner.com/bengaluru/subz-jayanagar-330535"
+  },
+  {
+   "osm_id": "n4320467192",
+   "name": "24th Main Pan Indian Bistro",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1300,
+   "price_source": "https://www.eazydiner.com/bengaluru/24th-main-jp-nagar-330471",
+   "rating": 3.9,
+   "rating_count": 1494,
+   "rating_source": "https://www.district.in/dining/bangalore/24th-main-jp-nagar",
+   "order": [],
+   "why": "Pure-veg pan-Indian buffet, listed among JP Nagar's buffet options",
+   "vibes": [
+    "Buffet"
+   ],
+   "check": false,
+   "key": 36,
+   "evidence": "https://www.eazydiner.com/bengaluru/24th-main-jp-nagar-330471"
+  },
+  {
+   "osm_id": "n11293333405",
+   "name": "Sattvam",
+   "area": "JP Nagar",
+   "address": "281, 15th Cross, 5th Phase, JP Nagar",
+   "cuisines": [
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 2000,
+   "price_source": "https://www.district.in/dining/bangalore/sattvam-jp-nagar-bangalore",
+   "rating": 4.2,
+   "rating_count": 8600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/sattvam-jp-nagar-5th-phase-south-bengaluru-708647",
+   "order": [],
+   "why": "Sattvic pure-veg buffet with a big rating base",
+   "vibes": [
+    "Buffet"
+   ],
+   "check": true,
+   "key": 37,
+   "evidence": "https://www.eazydiner.com/bengaluru/sattvam-jp-nagar-5th-phase-south-bengaluru-708647"
+  },
+  {
+   "osm_id": null,
+   "name": "1947",
+   "area": "Jayanagar",
+   "address": "The High Street, No. 62, 11th Main Road, 4th Block, Jayanagar, Bengaluru",
+   "cuisines": [
+    "North Indian",
+    "Chinese",
+    "Street food"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.2,
+   "rating_count": 1900,
+   "rating_source": "https://www.eazydiner.com/bengaluru/1947-jayanagar-334862",
+   "order": [
+    "Panipuri",
+    "Gajar ka halwa",
+    "Kulfi"
+   ],
+   "why": "Pure-veg family favourite in Jayanagar 4th Block with an unlimited buffet and private dining",
+   "vibes": [
+    "Buffet",
+    "Private room",
+    "Kid friendly",
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 38,
+   "evidence": "https://www.eazydiner.com/bengaluru/1947-jayanagar-south-bengaluru-689489",
+   "at": {
+    "lat": 12.9275416,
+    "lon": 77.5861392
+   }
+  },
+  {
+   "osm_id": "n12411955440",
+   "name": "SpiceKlub",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 3.9,
+   "rating_count": 414,
+   "rating_source": "https://www.eazydiner.com/bengaluru/spiceklub-jayanagar-south-bengaluru-701228",
+   "order": [],
+   "why": "Pure-veg fine dining with a spice-forward take on Indian food",
+   "vibes": [],
+   "check": false,
+   "key": 39,
+   "evidence": "https://www.eazydiner.com/bengaluru/spiceklub-jayanagar-south-bengaluru-701228"
+  },
+  {
+   "osm_id": "n13013588714",
+   "name": "Kalpaney",
+   "area": "JP Nagar",
+   "address": "Shop 07, Marenahalli Road, JP Nagar 5th Phase",
+   "cuisines": [
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1400,
+   "price_source": "https://www.swiggy.com/restaurants/1160397/dineout",
+   "rating": 4.6,
+   "rating_count": 3000,
+   "rating_source": "https://www.swiggy.com/restaurants/1160397/dineout",
+   "order": [],
+   "why": "Highly rated multi-cuisine spot on the ring road",
+   "vibes": [],
+   "check": true,
+   "key": 40,
+   "evidence": "https://www.eazydiner.com/bengaluru/kalpaney-100ft-jp-nagar-outlet-ring-road-south-bengaluru-706126"
+  },
+  {
+   "osm_id": null,
+   "name": "The Rasoiya Street",
+   "area": "JP Nagar",
+   "address": "1st Floor, above Orion Suzuki, 100 Feet Ring Road, 15th Cross, opp. Renault Showroom, KR Layout, JP Nagar 6th Phase, Bengaluru 560078",
+   "cuisines": [
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1100,
+   "price_source": "https://www.district.in/dining/bangalore/the-rasoiya-street-1-jp-nagar-bangalore",
+   "rating": 4.4,
+   "rating_count": 2400,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-rasoiya-street-jp-nagar-south-bengaluru-708308",
+   "order": [],
+   "why": "Named among EazyDiner's five best places to eat in JP Nagar",
+   "vibes": [],
+   "check": false,
+   "key": 41,
+   "evidence": "https://www.eazydiner.com/bengaluru/the-rasoiya-street-jp-nagar-south-bengaluru-708308"
+  },
+  {
+   "osm_id": "n12379077731",
+   "name": "Jollygunj",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "North Indian",
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.eazydiner.com/bengaluru/jollygunj-jp-nagar-south-bengaluru-700115",
+   "rating": 4.4,
+   "rating_count": 2600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/jollygunj-jp-nagar-south-bengaluru-700115",
+   "order": [],
+   "why": "Adda-style bar with Kolkata Park Street food and cocktails, well rated",
+   "vibes": [],
+   "check": true,
+   "key": 42
+  },
+  {
+   "osm_id": null,
+   "name": "Chulha Chauki Da Dhaba",
+   "area": "Jayanagar",
+   "address": "5th Floor, Jodh Tower, corner of 27th Cross and 5th Main, Jayanagar 4th Block (near Jayanagar Metro)",
+   "cuisines": [
+    "Punjabi",
+    "North Indian"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [],
+   "why": "Much-listed Punjabi dhaba, now near Jayanagar metro after moving from JP Nagar",
+   "vibes": [],
+   "check": true,
+   "key": 43,
+   "evidence": "https://www.chulhachaukidadhaba.com/?p=5720",
+   "at": {
+    "lat": 12.9307527,
+    "lon": 77.5821794,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n12247875514",
+   "name": "Gyani Da Punjabi Dhaba",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Punjabi",
+    "North Indian"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 500,
+   "price_source": "https://www.swiggy.com/menu/383",
+   "rating": 4.2,
+   "rating_count": 33000,
+   "rating_source": "https://www.swiggy.com/menu/383",
+   "order": [],
+   "why": "Budget Punjabi food with a very large rating base",
+   "vibes": [],
+   "check": true,
+   "key": 44
+  },
+  {
+   "osm_id": "n951203524",
+   "name": "Punjabi Swag",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Punjabi",
+    "North Indian"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 700,
+   "price_source": "https://www.swiggy.com/restaurants/37744/dineout",
+   "rating": 4.1,
+   "rating_count": 7000,
+   "rating_source": "https://www.swiggy.com/restaurants/37744/dineout",
+   "order": [],
+   "why": "Well-rated Punjabi kitchen a short hop away in BTM",
+   "vibes": [],
+   "check": false,
+   "key": 45,
+   "evidence": "https://www.eazydiner.com/bengaluru/punjabi-swag-btm-south-bengaluru-666370"
+  },
+  {
+   "osm_id": "n4254309393",
+   "name": "Al-Bek",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Mughlai & kebabs",
+    "Middle Eastern"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 900,
+   "price_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Al-Bek/store/20335/",
+   "rating": 4.2,
+   "rating_count": 4465,
+   "rating_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Al-Bek/store/20335/",
+   "order": [
+    "Shawarma",
+    "Fried chicken"
+   ],
+   "why": "Quick shawarma and fried chicken near Jayadeva; well rated, service reviews are mixed",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 46
+  },
+  {
+   "osm_id": "n4881256663",
+   "name": "Empire Restaurant",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Mughlai & kebabs",
+    "North Indian",
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 700,
+   "price_source": "https://www.eazydiner.com/bengaluru/empire-restaurant-jayanagar-335675",
+   "rating": 4.2,
+   "rating_count": 31790,
+   "rating_source": "https://yappe.in/karnataka/bengaluru/empire-restaurant-jayanagar/832643",
+   "order": [
+    "Empire chicken kebab",
+    "Ghee rice",
+    "Shawarma"
+   ],
+   "why": "Dependable kebabs and ghee rice at a fair price",
+   "vibes": [],
+   "check": false,
+   "key": 48,
+   "evidence": "https://www.eazydiner.com/bengaluru/empire-restaurant-jayanagar-335675"
+  },
+  {
+   "osm_id": "n11303702484",
+   "name": "Paradise Biryani",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Biryani"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 800,
+   "price_source": "https://www.eazydiner.com/bengaluru/paradise-biryani-jp-nagar-south-bengaluru-670798",
+   "rating": 4.0,
+   "rating_count": 13000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/paradise-jp-nagar-south-bengaluru-701571",
+   "order": [
+    "Hyderabadi dum biryani"
+   ],
+   "why": "The best-known name for Hyderabadi dum biryani, well regarded at this outlet",
+   "vibes": [],
+   "check": false,
+   "key": 49,
+   "evidence": "https://www.eazydiner.com/bengaluru/paradise-jp-nagar-south-bengaluru-701571"
+  },
+  {
+   "osm_id": "n14318291477",
+   "name": "Sharief Bhai Biryani",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Biryani"
+   ],
+   "diet": null,
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.0,
+   "rating_count": null,
+   "rating_source": "https://blog.swiggy.com/?p=30785",
+   "order": [],
+   "why": "Budget Dakhni-style Hyderabadi biryani from a chain on Swiggy's best-biryani list",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": true,
+   "key": 50,
+   "evidence": "https://www.eazydiner.com/bengaluru/sharief-bhai-biryani-btm-south-bengaluru-693270"
+  },
+  {
+   "osm_id": null,
+   "name": "Khandani Rajdhani",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Rajasthani & Gujarati",
+    "North Indian"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 1550,
+   "price_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Khandani-Rajdhani/store/194656",
+   "rating": 4.3,
+   "rating_count": 155,
+   "rating_source": "https://magicpin.in/Bangalore/Jayanagar/Restaurant/Khandani-Rajdhani/store/194656",
+   "order": [
+    "Thali",
+    "Paneer paratha"
+   ],
+   "why": "Rajasthani-Gujarati thali house with a solid rating; also does snack boxes and breakfast",
+   "vibes": [],
+   "check": true,
+   "key": 51
+  },
+  {
+   "osm_id": "n7126122233",
+   "name": "Kesariya",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Rajasthani & Gujarati"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1200,
+   "price_source": "https://curlytales.com/best-rajasthani-places-in-bangalore/amp/",
+   "rating": 4.1,
+   "rating_count": null,
+   "rating_source": "https://venuelook.com/bangalore/kesariya-in-jp-nagar",
+   "order": [
+    "Thali"
+   ],
+   "why": "Listed by Curly Tales for Rajasthani food; reviewers mention very generous thali portions",
+   "vibes": [],
+   "check": true,
+   "key": 53,
+   "evidence": "https://www.asklaila.com/listing/Bangalore/j-p-nagar-2nd-phase/kesariya/h9zISCwe/"
+  },
+  {
+   "osm_id": "n1468025770",
+   "name": "Bhojohori Manna",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Bengali"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 1000,
+   "price_source": "https://www.swiggy.com/restaurants/bhojohori-manna-koramangala-bangalore-1038252/dineout",
+   "rating": 4.0,
+   "rating_count": 8000,
+   "rating_source": "https://www.swiggy.com/restaurants/bhojohori-manna-koramangala-bangalore-1038252/dineout",
+   "order": [],
+   "why": "Established Bengali kitchen with thousands of ratings; one recent review says it has slipped",
+   "vibes": [],
+   "check": true,
+   "key": 54,
+   "evidence": "https://www.eazydiner.com/bengaluru/bhojohori-manna-koramangala-334479"
+  },
+  {
+   "osm_id": null,
+   "name": "Sonar Bangla",
+   "area": "Koramangala",
+   "address": "50/1, Jyoti Nivas College Road, 5th Block, Koramangala, Bengaluru 560095",
+   "cuisines": [
+    "Bengali",
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 500,
+   "price_source": "https://www.swiggy.com/restaurants/73924/dineout",
+   "rating": 4.3,
+   "rating_count": 619,
+   "rating_source": "https://www.swiggy.com/restaurants/73924/dineout",
+   "order": [
+    "Daab chingri",
+    "Ilish shorshe"
+   ],
+   "why": "Affordable, well-liked Bengali seafood; reviewers praise the prawn and hilsa dishes",
+   "vibes": [],
+   "check": false,
+   "key": 55,
+   "at": {
+    "lat": 12.9331794,
+    "lon": 77.6148914,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n11380741685",
+   "name": "Bengali Fun Foods",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Bengali"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 300,
+   "price_source": "https://www.swiggy.com/city/bangalore/bengali-fun-foods-btm-layout-rest71298",
+   "rating": 4.4,
+   "rating_count": 28000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/bengali-fun-foods-btm-layout-rest71298",
+   "order": [],
+   "why": "Cheap Bengali food close by, with a very large rating base",
+   "vibes": [],
+   "check": false,
+   "key": 56,
+   "evidence": "https://www.swiggy.com/city/bangalore/bengali-fun-foods-btm-layout-rest71298"
+  },
+  {
+   "osm_id": "n4319280082",
+   "name": "Maria's Goan Kitchen",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Goan",
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 750,
+   "price_source": "https://www.eazydiner.com/bengaluru/marias-goan-kitchen-koramangala-south-bengaluru-643527/menu",
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [
+    "Goan fish curry",
+    "Pork vindaloo",
+    "Sorpotel"
+   ],
+   "why": "The most often recommended Goan kitchen around here",
+   "vibes": [],
+   "check": false,
+   "key": 57
+  },
+  {
+   "osm_id": "n4445404066",
+   "name": "Fish & Fries",
+   "area": "HSR Layout",
+   "address": "1677, 27th Main, 22nd Cross, 2nd Sector, HSR Layout",
+   "cuisines": [
+    "Goan",
+    "Kerala & coastal"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.0,
+   "rating_count": 2000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/fish-n-fries-hsr-332189",
+   "order": [],
+   "why": "Well-rated Goan and Mangalorean seafood, near the 6 km edge",
+   "vibes": [],
+   "check": false,
+   "key": 58,
+   "evidence": "https://www.eazydiner.com/bengaluru/fish-n-fries-hsr-332189"
+  },
+  {
+   "osm_id": null,
+   "name": "Sri Venkateshwara Sweet Meat Stall",
+   "area": "Jayanagar",
+   "address": "301A, 34th Cross, 9th Main, 4th Block, Jayanagar, Bengaluru 560011",
+   "cuisines": [
+    "Street food",
+    "Bakery & desserts"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 300,
+   "price_source": "https://www.swiggy.com/restaurants/bangalore/jayanagar/sri-venkateshwara-sweet-meat-stall-684890/dineout",
+   "rating": 4.3,
+   "rating_count": 3000,
+   "rating_source": "https://www.swiggy.com/restaurants/bangalore/jayanagar/sri-venkateshwara-sweet-meat-stall-684890/dineout",
+   "order": [
+    "Pani puri",
+    "Bhel puri"
+   ],
+   "why": "Well-rated sweet shop for pani puri and bhel in Jayanagar 4th Block",
+   "vibes": [
+    "Quick bite"
+   ],
+   "check": false,
+   "key": 59,
+   "evidence": "https://www.swiggy.com/restaurants/bangalore/jayanagar/sri-venkateshwara-sweet-meat-stall-684890/dineout",
+   "at": {
+    "lat": 12.9253471,
+    "lon": 77.5827983,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "VV Puram Food Street",
+   "area": "Basavanagudi",
+   "address": "Old Market Road, near Sajjan Rao Circle, VV Puram, Basavanagudi, Bengaluru",
+   "cuisines": [
+    "Street food"
+   ],
+   "diet": "veg",
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://yometro.com/travel-guide/attraction-vv-puram-food-street-bangalore",
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [
+    "Chaat"
+   ],
+   "why": "Bengaluru's classic evening food lane, with 20+ stalls in one short stretch",
+   "vibes": [
+    "Quick bite",
+    "Open late"
+   ],
+   "check": false,
+   "key": 60,
+   "evidence": "https://wikipedia.com/wiki/VV_Puram_Food_Street",
+   "at": {
+    "lat": 12.9523026,
+    "lon": 77.5768149,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n13013978949",
+   "name": "Tuk Tuk Thai",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Thai",
+    "Pan-Asian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.6,
+   "rating_count": 472,
+   "rating_source": "https://www.eazydiner.com/bengaluru/tuk-tuk-thai-pure-veg-asian-fine-dine-jp-nagar-south-bengaluru-694971",
+   "order": [],
+   "why": "All-veg Thai fine dining close by, with sushi too and a strong rating",
+   "vibes": [],
+   "check": false,
+   "key": 61,
+   "evidence": "https://www.eazydiner.com/bengaluru/tuk-tuk-thai-pure-veg-asian-fine-dine-jp-nagar-south-bengaluru-694971/reviews"
+  },
+  {
+   "osm_id": "n12083603354",
+   "name": "Thai Basil",
+   "area": "Koramangala",
+   "address": "Plot 32, 80 Feet Road, Koramangala",
+   "cuisines": [
+    "Thai"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 1400,
+   "price_source": "https://www.district.in/dining/bangalore/thai-basil-koramangala-1st-block-bangalore",
+   "rating": 4.5,
+   "rating_count": 1171,
+   "rating_source": "https://yappe.in/karnataka/bengaluru/thai-basil/2149111",
+   "order": [],
+   "why": "A Thai-first kitchen on 80 Feet Road, one of the few nearby; confirm it is open",
+   "vibes": [],
+   "check": true,
+   "key": 62
+  },
+  {
+   "osm_id": "n14454813043",
+   "name": "Mainland China",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Chinese"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1600,
+   "price_source": "https://www.eazydiner.com/bengaluru/mainland-china-jayanagar-335030",
+   "rating": 4.1,
+   "rating_count": 3800,
+   "rating_source": "https://www.eazydiner.com/bengaluru/mainland-china-jayanagar-335030",
+   "order": [
+    "Crispy ginger chicken",
+    "Sweet corn soup"
+   ],
+   "why": "Dependable sit-down Chinese with a bar, well rated across thousands of diners",
+   "vibes": [],
+   "check": false,
+   "key": 63
+  },
+  {
+   "osm_id": "n13408952364",
+   "name": "IKOI Tokyo",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Japanese",
+    "Bakery & desserts"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 1200,
+   "price_source": "https://www.eazydiner.com/bengaluru/ikoi-tokyo-jp-nagar-south-bengaluru-708325",
+   "rating": 4.5,
+   "rating_count": 967,
+   "rating_source": "https://www.swiggy.com/restaurants/bangalore/jp-nagar/ikoi-tokyo-1234790/dineout",
+   "order": [
+    "Veg ramen",
+    "Melon pan",
+    "Curry pan"
+   ],
+   "why": "Sushi, ramen and rice bowls plus its own Japanese bakery, a rarity in the city",
+   "vibes": [],
+   "check": false,
+   "key": 64,
+   "evidence": "https://www.eazydiner.com/bengaluru/ikoi-tokyo-jp-nagar-south-bengaluru-708325"
+  },
+  {
+   "osm_id": null,
+   "name": "Shokudo",
+   "area": "Jayanagar",
+   "address": "670, 1st Floor, 11th Main Road, Aurobindo Marg, 4th Block, Jayanagar, Bengaluru 560011",
+   "cuisines": [
+    "Japanese",
+    "Korean",
+    "Thai",
+    "Pan-Asian"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.6,
+   "rating_count": 5900,
+   "rating_source": "https://www.eazydiner.com/bengaluru/shokudo-japanese-and-pan-asian-restaurant-jayanagar-south-bengaluru-691371",
+   "order": [],
+   "why": "Vegetarian Japanese and pan-Asian with thousands of happy ratings and quick service",
+   "vibes": [],
+   "check": true,
+   "key": 65,
+   "at": {
+    "lat": 12.9273692,
+    "lon": 77.5863993,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Daily Sushi",
+   "area": "Jayanagar",
+   "address": "1st Floor, No. 5, 9th Main Road, 5th Block, Jayanagar, Bengaluru 560041",
+   "cuisines": [
+    "Japanese"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 901,
+   "rating_source": "https://www.eazydiner.com/bengaluru/daily-sushi-jayanagar-south-bengaluru-689385/reviews",
+   "order": [],
+   "why": "A sushi-focused spot in Jayanagar with a solid rating",
+   "vibes": [],
+   "check": true,
+   "key": 66,
+   "evidence": "https://www.eazydiner.com/bengaluru/daily-sushi-jayanagar-south-bengaluru-689385",
+   "at": {
+    "lat": 12.9201147,
+    "lon": 77.5836348,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n11293333432",
+   "name": "Yuki",
+   "area": "JP Nagar",
+   "address": "3, First Floor, 15th Cross Road, 5th Phase, JP Nagar",
+   "cuisines": [
+    "Pan-Asian",
+    "Japanese",
+    "Chinese"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.5,
+   "rating_count": 2600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/yuki-pan-asian-kitchen-and-bar-jp-nagar-south-bengaluru-687240/reviews",
+   "order": [],
+   "why": "Pan-Asian kitchen and bar known for cocktails; sushi alongside bigger plates",
+   "vibes": [],
+   "check": false,
+   "key": 67,
+   "evidence": "https://www.eazydiner.com/bengaluru/yuki-pan-asian-kitchen-and-bar-jp-nagar-south-bengaluru-687240"
+  },
+  {
+   "osm_id": "n12118862843",
+   "name": "Kazan Japanese Ramen",
+   "area": "Central Bengaluru",
+   "address": null,
+   "cuisines": [
+    "Japanese"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.6,
+   "rating_count": 2300,
+   "rating_source": "https://www.eazydiner.com/bengaluru/kazan-japanese-ramen-church-street-central-bengaluru-697973",
+   "order": [
+    "Kazan ramen"
+   ],
+   "why": "Ramen served in a hot stone bowl with the broth poured in at the table",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 68,
+   "evidence": "https://business.google.com/v/kazan-japanese-ramen/04632179868015111431/0c7e/_/lp/4521955363215378667/"
+  },
+  {
+   "osm_id": "n7176651785",
+   "name": "Azuki Japan Travel Bistro & Sake",
+   "area": "Central Bengaluru",
+   "address": null,
+   "cuisines": [
+    "Japanese"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.eazydiner.com/bengaluru/azukii-bistro-richmond-town-central-bengaluru-709626/reviews",
+   "rating": 4.6,
+   "rating_count": 1300,
+   "rating_source": "https://www.swiggy.com/city/bangalore/azuki-japan-travel-bistro-and-sake-richmond-town-central-bangalore-rest337861",
+   "order": [],
+   "why": "Japanese bistro in Richmond Town, on city best-of lists for Japanese food",
+   "vibes": [],
+   "check": false,
+   "key": 69,
+   "evidence": "https://www.eazydiner.com/bengaluru/azukii-bistro-richmond-town-central-bengaluru-709626"
+  },
+  {
+   "osm_id": "n11085704835",
+   "name": "Suku",
+   "area": "HSR Layout",
+   "address": "1329, 24th Main Road, 2nd Sector, HSR Layout",
+   "cuisines": [
+    "Japanese",
+    "Thai"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 1200,
+   "rating_source": "https://www.eazydiner.com/bengaluru/suku-hsr-south-bengaluru-688332",
+   "order": [],
+   "why": "Ramen with vegetarian options; picked among the city's best Japanese",
+   "vibes": [],
+   "check": true,
+   "key": 70,
+   "evidence": "https://www.eazydiner.com/bengaluru/suku-hsr-south-bengaluru-688332"
+  },
+  {
+   "osm_id": null,
+   "name": "Taiki",
+   "area": "JP Nagar",
+   "address": "Ground Floor, Goenka Chambers, 19th Main, JP Nagar, Bengaluru",
+   "cuisines": [
+    "Japanese",
+    "Korean"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.6,
+   "rating_count": 1900,
+   "rating_source": "https://www.eazydiner.com/bengaluru/taiki-jp-nagar-south-bengaluru-691055/reviews",
+   "order": [],
+   "why": "Japanese and Korean under one roof, with ramen; reviewers rate the Korean side",
+   "vibes": [],
+   "check": true,
+   "key": 71,
+   "evidence": "https://www.eazydiner.com/bengaluru/taiki-jp-nagar-south-bengaluru-691055",
+   "at": {
+    "lat": 12.9146576,
+    "lon": 77.5896031,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "The Himalayan",
+   "area": "Koramangala",
+   "address": "8/1, 1st Floor, Jailaxmi Nivas, 1st Cross, Koramangala 5th Block, Bengaluru",
+   "cuisines": [
+    "Korean"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1400,
+   "price_source": "https://www.district.in/dining/bangalore/the-himalayan-koramangala-5th-block-bangalore",
+   "rating": 4.6,
+   "rating_count": 481,
+   "rating_source": "https://www.district.in/dining/bangalore/the-himalayan-koramangala-5th-block-bangalore",
+   "order": [],
+   "why": "One of Koramangala's earliest Korean places; homely, rustic and friendly",
+   "vibes": [],
+   "check": true,
+   "key": 72,
+   "evidence": "https://lbb.in/bangalore/the-himalayan-korean-restaurant-koramangala/",
+   "at": {
+    "lat": 12.9374857,
+    "lon": 77.6199616,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Seoul Dak",
+   "area": "Koramangala",
+   "address": "Koramangala",
+   "cuisines": [
+    "Korean"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 1000,
+   "price_source": "https://www.eazydiner.com/bengaluru/seoul-dak-bengaluru-koramangala-south-bengaluru-713873",
+   "rating": 4.6,
+   "rating_count": 973,
+   "rating_source": "https://www.eazydiner.com/bengaluru/seoul-dak-bengaluru-koramangala-south-bengaluru-713873/reviews",
+   "order": [
+    "Korean fried chicken",
+    "Corn dogs",
+    "Buldak-style fire wings"
+   ],
+   "why": "Korean fried chicken, corn dogs and fiery wings; book ahead on weekends",
+   "vibes": [],
+   "check": false,
+   "key": 73,
+   "evidence": "https://www.eazydiner.com/bengaluru/seoul-dak-bengaluru-koramangala-south-bengaluru-713873"
+  },
+  {
+   "osm_id": "n11533130768",
+   "name": "Koriken",
+   "area": "HSR Layout",
+   "address": null,
+   "cuisines": [
+    "Korean"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 400,
+   "price_source": "https://www.eazydiner.com/bengaluru/koriken-hsr-south-bengaluru-713247",
+   "rating": 4.2,
+   "rating_count": 956,
+   "rating_source": "https://www.eazydiner.com/bengaluru/koriken-hsr-south-bengaluru-713247/reviews",
+   "order": [],
+   "why": "Pocket-friendly Korean; parking is tight and it gets busy at weekends",
+   "vibes": [],
+   "check": false,
+   "key": 74,
+   "evidence": "https://www.eazydiner.com/bengaluru/koriken-hsr-south-bengaluru-713247"
+  },
+  {
+   "osm_id": "n11739418608",
+   "name": "Tibetan Mother's Kitchen",
+   "area": "Koramangala",
+   "address": "Koramangala 7th Block",
+   "cuisines": [
+    "Tibetan"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 400,
+   "price_source": "https://www.eazydiner.com/bengaluru/tibetan-mothers-kitchen-koramangala-331321",
+   "rating": 4.2,
+   "rating_count": 7600,
+   "rating_source": "https://www.swiggy.com/restaurants/tibetan-mothers-kitchen-koramangala-bangalore-192029",
+   "order": [
+    "Thukpa",
+    "Momos"
+   ],
+   "why": "Much-praised Tibetan spot; diners single out the thukpa and momos",
+   "vibes": [],
+   "check": false,
+   "key": 75,
+   "evidence": "https://www.eazydiner.com/bengaluru/tibetan-mothers-kitchen-koramangala-331321"
+  },
+  {
+   "osm_id": "n14237974974",
+   "name": "Tenzin Kitchen",
+   "area": "Koramangala",
+   "address": "121, G-6, Money Center, 20th Main Road, 7th Block, Koramangala",
+   "cuisines": [
+    "Tibetan",
+    "Chinese"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 700,
+   "price_source": "https://www.district.in/dining/bangalore/tenzin-kitchen-koramangala-7th-block",
+   "rating": 4.3,
+   "rating_count": null,
+   "rating_source": "https://platelicker.talvinder.com/dishes/koramangala/momos",
+   "order": [
+    "Chicken momos",
+    "Thukpa",
+    "Laphing"
+   ],
+   "why": "Tiny Tibetan joint for momos, thukpa and laphing at modest prices",
+   "vibes": [],
+   "check": false,
+   "key": 76,
+   "evidence": "https://platelicker.talvinder.com/restaurants/tenzin-kitchen-tibetan-restaurant-koramangala"
+  },
+  {
+   "osm_id": "n1781918451",
+   "name": "Khawa Karpo",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Tibetan"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 300,
+   "price_source": "https://lbb.in/bangalore/khawa-kharpo-tibetan-restaurant-koramangala/",
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [],
+   "why": "The budget pick: homely Tibetan food for very little money",
+   "vibes": [],
+   "check": false,
+   "key": 77,
+   "evidence": "https://lbb.in/bangalore/khawa-kharpo-tibetan-restaurant-koramangala/"
+  },
+  {
+   "osm_id": "n11183640991",
+   "name": "Khmer Kitchen",
+   "area": "JP Nagar",
+   "address": "697, 15th Cross, 2nd Phase, JP Nagar",
+   "cuisines": [
+    "Pan-Asian",
+    "Japanese",
+    "Thai"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.5,
+   "rating_count": 4300,
+   "rating_source": "https://www.eazydiner.com/bengaluru/khmer-kitchen-jp-nagar-south-bengaluru-672852",
+   "order": [
+    "Fish Amok",
+    "Num Banh Chok",
+    "Spiced pumpkin dimsum"
+   ],
+   "why": "Rare Cambodian dishes alongside sushi, baos and ramen; very highly rated",
+   "vibes": [],
+   "check": false,
+   "key": 78,
+   "evidence": "https://www.eazydiner.com/bengaluru/khmer-kitchen-jp-nagar-south-bengaluru-672852"
+  },
+  {
+   "osm_id": "n9892036258",
+   "name": "KUBO",
+   "area": "JP Nagar",
+   "address": "Goenka Chambers, 2nd Phase, JP Nagar",
+   "cuisines": [
+    "Pan-Asian",
+    "Thai",
+    "Chinese"
+   ],
+   "diet": null,
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 97,
+   "rating_source": "https://www.eazydiner.com/bengaluru/kubo-jp-nagar-south-bengaluru-697664/reviews",
+   "order": [
+    "Dimsums"
+   ],
+   "why": "Small pan-Asian with Thai and Chinese plates; dimsums and desserts stand out",
+   "vibes": [],
+   "check": false,
+   "key": 79,
+   "evidence": "https://www.eazydiner.com/bengaluru/kubo-jp-nagar-south-bengaluru-697664"
+  },
+  {
+   "osm_id": null,
+   "name": "YouMee",
+   "area": "Bannerghatta Road",
+   "address": "R-03B, 3rd Floor, Vega City Mall, 172/1, Bannerghatta Road, Bengaluru 560076",
+   "cuisines": [
+    "Pan-Asian",
+    "Japanese",
+    "Chinese"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.3,
+   "rating_count": 393,
+   "rating_source": "https://www.eazydiner.com/bengaluru/youmee-vega-city-mall-bannerghatta-road-692843/reviews",
+   "order": [],
+   "why": "Easy mall option on Bannerghatta Road for Asian food",
+   "vibes": [],
+   "check": false,
+   "key": 80,
+   "evidence": "https://www.eazydiner.com/bengaluru/youmee-vega-city-mall-bannerghatta-road-692843",
+   "at": {
+    "lat": 12.9078071,
+    "lon": 77.6011572
+   }
+  },
+  {
+   "osm_id": "n5915569163",
+   "name": "Nasi and Mee",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Pan-Asian"
+   ],
+   "diet": null,
+   "alcohol": true,
+   "cost_for_two": 1200,
+   "price_source": "https://www.district.in/dining/bangalore/nasi-and-mee-koramangala-4th-block",
+   "rating": 4.6,
+   "rating_count": 4044,
+   "rating_source": "https://www.district.in/dining/bangalore/nasi-and-mee-koramangala-4th-block",
+   "order": [],
+   "why": "Neighbourhood pan-Asian that Time Out singles out for its sushi",
+   "vibes": [],
+   "check": false,
+   "key": 81,
+   "evidence": "https://www.eazydiner.com/bengaluru/nasi-and-mee-koramangala-334349"
+  },
+  {
+   "osm_id": "n11293484229",
+   "name": "The Pizza Bakery",
+   "area": "JP Nagar",
+   "address": "690/A, 14th Main, 100 Feet Ring Road, 2nd Phase, JP Nagar",
+   "cuisines": [
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1500,
+   "price_source": "https://www.eazydiner.com/bengaluru/the-pizza-bakery-jp-nagar-south-bengaluru-691406",
+   "rating": 4.5,
+   "rating_count": 1800,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-pizza-bakery-jp-nagar-south-bengaluru-691406",
+   "order": [],
+   "why": "Woodfired sourdough pizza and pasta, a JP Nagar favourite",
+   "vibes": [],
+   "check": false,
+   "key": 82,
+   "evidence": "https://www.swiggy.com/restaurants/803714/dineout"
+  },
+  {
+   "osm_id": null,
+   "name": "Onesta",
+   "area": "JP Nagar",
+   "address": "15, Outer Ring Road, 15th Cross, Dollar Layout, JP Nagar 4th Phase, Bengaluru 560076",
+   "cuisines": [
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.1,
+   "rating_count": 10000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/onesta-jp-nagar-south-bengaluru-657366/reviews",
+   "order": [],
+   "why": "Popular, roomy pizza-and-Italian choice with a huge number of ratings",
+   "vibes": [],
+   "check": false,
+   "key": 83,
+   "evidence": "https://www.eazydiner.com/bengaluru/onesta-jp-nagar-south-bengaluru-657366/reviews",
+   "at": {
+    "lat": 12.9057601,
+    "lon": 77.5994474,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n4581285892",
+   "name": "Toscano",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1600,
+   "price_source": "https://www.eazydiner.com/bengaluru/toscano-jayanagar-336286",
+   "rating": 4.2,
+   "rating_count": 4600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/toscano-jayanagar-336286/reviews",
+   "order": [],
+   "why": "Well-established Italian sit-down meal in Jayanagar",
+   "vibes": [],
+   "check": false,
+   "key": 84,
+   "evidence": "https://magicpin.in/Bangalore/Jayanagar-1st-Block/Restaurant/Toscano/store/579687"
+  },
+  {
+   "osm_id": "n2148655413",
+   "name": "Chianti",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 6200,
+   "rating_source": "https://www.eazydiner.com/bengaluru/chianti-koramangala-335223/reviews",
+   "order": [],
+   "why": "Long-running Koramangala Italian with thousands of strong ratings",
+   "vibes": [],
+   "check": false,
+   "key": 85,
+   "evidence": "https://www.eazydiner.com/bengaluru/chianti-koramangala-335223"
+  },
+  {
+   "osm_id": null,
+   "name": "Gnovi",
+   "area": "Jayanagar",
+   "address": "490 E, 1st Floor, Corporation Colony, 9th Block Main Road, Jayanagar, Bengaluru",
+   "cuisines": [
+    "Italian",
+    "European",
+    "Chinese"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 800,
+   "price_source": "https://www.eazydiner.com/bengaluru/gnovi-jayanagar-south-bengaluru-712621",
+   "rating": 4.5,
+   "rating_count": 143,
+   "rating_source": "https://www.eazydiner.com/bengaluru/gnovi-jayanagar-south-bengaluru-712621",
+   "order": [],
+   "why": "Pure-veg European and Italian plates at a gentle price",
+   "vibes": [],
+   "check": true,
+   "key": 86,
+   "evidence": "https://www.eazydiner.com/bengaluru/gnovi-jayanagar-south-bengaluru-712621",
+   "at": {
+    "lat": 12.9171428,
+    "lon": 77.5969184,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n11183618458",
+   "name": "Indian Biere House",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "European",
+    "North Indian",
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.eazydiner.com/bengaluru/indian-biere-house-jp-nagar-south-bengaluru-703951",
+   "rating": 4.7,
+   "rating_count": 6600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/indian-biere-house-jp-nagar-south-bengaluru-703951/reviews",
+   "order": [],
+   "why": "Brewpub with house craft beers and continental and Mediterranean food",
+   "vibes": [],
+   "check": true,
+   "key": 87,
+   "evidence": "https://www.eazydiner.com/bengaluru/indian-biere-house-jp-nagar-south-bengaluru-703951"
+  },
+  {
+   "osm_id": "n14144008301",
+   "name": "Truffles",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Cafe"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 350,
+   "price_source": "https://www.swiggy.com/city/bangalore/truffles-1st-phase-jp-nagar-rest64131",
+   "rating": 4.5,
+   "rating_count": 167000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/truffles-1st-phase-jp-nagar-rest64131",
+   "order": [
+    "The Truffles Rooster",
+    "Chicken Steak Burger"
+   ],
+   "why": "The city's burger staple, cheap and hugely rated",
+   "vibes": [],
+   "check": false,
+   "key": 88
+  },
+  {
+   "osm_id": "n12862846434",
+   "name": "The High Joint",
+   "area": "Koramangala",
+   "address": "1050, 1st Floor, 80 Feet Road, Koramangala 1st Block",
+   "cuisines": [
+    "American"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 800,
+   "price_source": "https://www.district.in/dining/bangalore/the-high-joint-koramangala-1st-block-bangalore",
+   "rating": 4.7,
+   "rating_count": 1000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/koramangala-restaurants/burger-cuisine-restaurants",
+   "order": [],
+   "why": "Burger specialist that tops Koramangala's delivery ratings",
+   "vibes": [],
+   "check": false,
+   "key": 89,
+   "evidence": "https://www.swiggy.com/restaurants/767339/dineout"
+  },
+  {
+   "osm_id": null,
+   "name": "Chinita Real Mexican Food",
+   "area": "Koramangala",
+   "address": "25, 1st Floor, 5th Cross, Koramangala 5th Block, Bengaluru 560095",
+   "cuisines": [
+    "Mexican"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 1200,
+   "price_source": "https://www.eazydiner.com/bengaluru/chinitafre-koramangala-south-bengaluru-656349",
+   "rating": 4.4,
+   "rating_count": 8500,
+   "rating_source": "https://www.swiggy.com/restaurants/chinita-real-mexican-food-koramangala-bangalore-41913",
+   "order": [
+    "Burrito bowl",
+    "Nachos",
+    "Tacos"
+   ],
+   "why": "The go-to for real Mexican: burrito bowls, nachos and tacos",
+   "vibes": [],
+   "check": true,
+   "key": 90,
+   "evidence": "https://www.eazydiner.com/bengaluru/chinitafre-koramangala-south-bengaluru-656349",
+   "at": {
+    "lat": 12.9361808,
+    "lon": 77.6212286,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Marrakesh",
+   "area": "JP Nagar",
+   "address": "46, 100 Feet Ring Road, JP Nagar 4th Phase, Dollar Layout",
+   "cuisines": [
+    "Middle Eastern"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1000,
+   "price_source": "https://www.eazydiner.com/bengaluru/marrakesh-jp-nagar-south-bengaluru-708439",
+   "rating": 4.3,
+   "rating_count": 68,
+   "rating_source": "https://www.eazydiner.com/bengaluru/marrakesh-jp-nagar-south-bengaluru-708439",
+   "order": [],
+   "why": "Arabian and Lebanese with a bar and live music",
+   "vibes": [
+    "Live music"
+   ],
+   "check": false,
+   "key": 91,
+   "evidence": "https://www.eazydiner.com/bengaluru/marrakesh-jp-nagar-south-bengaluru-708439",
+   "at": {
+    "lat": 12.9046372,
+    "lon": 77.5976425,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n12102864716",
+   "name": "The Palms Brew & Kitchen",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "North Indian",
+    "European",
+    "Pan-Asian"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.eazydiner.com/bengaluru/the-palms-brew-and-kitchen-jp-nagar-south-bengaluru-696916",
+   "rating": 4.7,
+   "rating_count": 6100,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-palms-brew-and-kitchen-jp-nagar-south-bengaluru-696916",
+   "order": [
+    "Gol gappe",
+    "Dilli 6 chicken tikka"
+   ],
+   "why": "Very highly rated brewpub with green, bohemian seating over two floors and a broad menu",
+   "vibes": [],
+   "check": true,
+   "key": 93
+  },
+  {
+   "osm_id": null,
+   "name": "BLR Brewing Co.",
+   "area": "JP Nagar",
+   "address": "Goenka Chambers, No. 55, 5th Floor, 19th Main, 2nd Phase, JP Nagar",
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1500,
+   "price_source": "https://www.eazydiner.com/bengaluru/blr-brewing-co-jp-nagar-south-bengaluru-683900",
+   "rating": 4.5,
+   "rating_count": 119,
+   "rating_source": "https://www.eazydiner.com/bengaluru/blr-brewing-co-jp-nagar-south-bengaluru-683900",
+   "order": [
+    "Butter Garlic Prawns",
+    "Vietnamese Fish",
+    "Tai Pai Chicken"
+   ],
+   "why": "Craft brewery with an extensive appetiser list, well rated on EazyDiner",
+   "vibes": [],
+   "check": false,
+   "key": 94,
+   "at": {
+    "lat": 12.9146576,
+    "lon": 77.5896031,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n11305178269",
+   "name": "Brahma Brews",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1500,
+   "price_source": "https://www.eazydiner.com/bengaluru/brahma-brews-jp-nagar-south-bengaluru-669770",
+   "rating": 4.6,
+   "rating_count": 11000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/brahma-brews-jp-nagar-south-bengaluru-669770/reviews",
+   "order": [],
+   "why": "One of JP Nagar's most popular breweries, with thousands of strong ratings",
+   "vibes": [],
+   "check": true,
+   "key": 95,
+   "evidence": "https://www.swiggy.com/restaurants/bangalore/jp-nagar/brahma-brews-902385/dineout"
+  },
+  {
+   "osm_id": "n12290419101",
+   "name": "The Pump House",
+   "area": "JP Nagar",
+   "address": "15th Cross, Outer Ring Road, JP Nagar",
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.5,
+   "rating_count": 30000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-pump-house-jp-nagar-south-bengaluru-662447/reviews",
+   "order": [
+    "Coriander chilli mushrooms",
+    "Garlic bread",
+    "Penne arrabbiata"
+   ],
+   "why": "Dependable working brewery with a relaxed crowd and a retractable roof",
+   "vibes": [],
+   "check": false,
+   "key": 96,
+   "evidence": "https://wanderlog.com/place/details/1184060/the-pump-house"
+  },
+  {
+   "osm_id": null,
+   "name": "Tyla - Brewery & Kitchen",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.eazydiner.com/bengaluru/tyla-brewery-kitchen-jp-nagar-south-bengaluru-712614",
+   "rating": 4.5,
+   "rating_count": 153,
+   "rating_source": "https://www.eazydiner.com/bengaluru/tyla-brewery-kitchen-jp-nagar-south-bengaluru-712614",
+   "order": [],
+   "why": "Well-rated craft beer spot suited to group outings",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 97,
+   "evidence": "https://www.eazydiner.com/bengaluru/tyla-brewery-kitchen-jp-nagar-south-bengaluru-712614"
+  },
+  {
+   "osm_id": "n11758069169",
+   "name": "URU Brewpark",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "Italian",
+    "Mughlai & kebabs"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.3,
+   "rating_count": 24000,
+   "rating_source": "https://www.eazydiner.com/bengaluru/uru-brewpark-jp-nagar-south-bengaluru-668456/reviews",
+   "order": [],
+   "why": "Popular pet-friendly brewpark liked for its brews and atmosphere; kebabs and Italian plates",
+   "vibes": [],
+   "check": false,
+   "key": 98,
+   "evidence": "https://www.eazydiner.com/bengaluru/uru-brewpark-jp-nagar-south-bengaluru-668456"
+  },
+  {
+   "osm_id": null,
+   "name": "Levitate Brewery & Kitchen",
+   "area": "JP Nagar",
+   "address": "No. 57, 1st Main Road, Sarakki Industrial Layout, Dollar Layout, 3rd Phase, JP Nagar, Bengaluru 560078",
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1400,
+   "price_source": "https://www.eazydiner.com/bengaluru/levitate-brewery-and-kitchen-jp-nagar-south-bengaluru-662446",
+   "rating": 4.1,
+   "rating_count": 122,
+   "rating_source": "https://www.eazydiner.com/bengaluru/levitate-brewery-and-kitchen-jp-nagar-south-bengaluru-662446",
+   "order": [],
+   "why": "Three floors of seating with a rooftop view; reviewers praise the cocktails",
+   "vibes": [
+    "Rooftop"
+   ],
+   "check": false,
+   "key": 99,
+   "evidence": "https://www.eazydiner.com/bengaluru/levitate-brewery-and-kitchen-jp-nagar-south-bengaluru-662446",
+   "at": {
+    "lat": 12.9147103,
+    "lon": 77.5986326,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": "n14464945699",
+   "name": "Stories Brewery & Kitchen",
+   "area": "BTM Layout",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 8600,
+   "rating_source": "https://www.eazydiner.com/bengaluru/stories-brewery-kitchen-btm-south-bengaluru-662827/reviews",
+   "order": [],
+   "why": "Green-themed BTM brewery with thousands of ratings on both Swiggy and EazyDiner",
+   "vibes": [],
+   "check": false,
+   "key": 100,
+   "evidence": "https://www.eazydiner.com/bengaluru/stories-brewery-kitchen-btm-south-bengaluru-662827"
+  },
+  {
+   "osm_id": "n12800674481",
+   "name": "Brew Meister",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "American",
+    "European"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 2200,
+   "price_source": "https://www.swiggy.com/restaurants/brew-meister-jayanagar-bangalore-94760/dineout",
+   "rating": 4.1,
+   "rating_count": 6700,
+   "rating_source": "https://www.eazydiner.com/bengaluru/brew-meister-jayanagar-south-bengaluru-644604",
+   "order": [],
+   "why": "Jayanagar's own craft brewery, with a solid rating over thousands of reviews",
+   "vibes": [],
+   "check": false,
+   "key": 101,
+   "evidence": "https://www.eazydiner.com/bengaluru/brew-meister-jayanagar-south-bengaluru-644604"
+  },
+  {
+   "osm_id": "n11303671252",
+   "name": "1522 - The Pub",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "North Indian",
+    "Chinese"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1500,
+   "price_source": "https://www.eazydiner.com/bengaluru/1522-jp-nagar-south-bengaluru-669528",
+   "rating": 4.2,
+   "rating_count": 6900,
+   "rating_source": "https://www.eazydiner.com/bengaluru/1522-jp-nagar-south-bengaluru-669528",
+   "order": [],
+   "why": "Neighbourhood pub and cocktail bar with a 4.2 rating across about 7K ratings",
+   "vibes": [],
+   "check": false,
+   "key": 102,
+   "evidence": "https://www.eazydiner.com/bengaluru/1522-jp-nagar-south-bengaluru-669528"
+  },
+  {
+   "osm_id": "n10114201658",
+   "name": "The Bier Library",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "European"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1800,
+   "price_source": "https://www.swiggy.com/restaurants/the-bier-library-koramangala-101968/dineout",
+   "rating": 4.4,
+   "rating_count": 23000,
+   "rating_source": "https://www.swiggy.com/restaurants/the-bier-library-koramangala-101968/dineout",
+   "order": [],
+   "why": "Brewery with an unusual European-Mediterranean menu and a very large rating base",
+   "vibes": [],
+   "check": false,
+   "key": 103,
+   "evidence": "https://www.eazydiner.com/bengaluru/the-bier-library-koramangala-south-bengaluru-657972"
+  },
+  {
+   "osm_id": "n11096397020",
+   "name": "Biergarten Brewery & Kitchen",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.5,
+   "rating_count": 284,
+   "rating_source": "https://www.eazydiner.com/bengaluru/biergarten-koramangala-south-bengaluru-658322/about",
+   "order": [],
+   "why": "Well-rated Koramangala 5th Block brewery listed on LBB",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": false,
+   "key": 104,
+   "evidence": "https://www.eazydiner.com/bengaluru/biergarten-koramangala-south-bengaluru-658322/reviews"
+  },
+  {
+   "osm_id": "n13366201890",
+   "name": "Timbar",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1000,
+   "price_source": "https://www.district.in/blog/coolest-beer-spots-jp-nagar",
+   "rating": 4.6,
+   "rating_count": 620,
+   "rating_source": "https://www.eazydiner.com/bengaluru/timbar-jp-nagar-south-bengaluru-708203",
+   "order": [],
+   "why": "Relaxed neighbourhood pub and the easiest on the wallet of District's JP Nagar beer picks",
+   "vibes": [],
+   "check": false,
+   "key": 105,
+   "evidence": "https://www.eazydiner.com/bengaluru/timbar-jp-nagar-south-bengaluru-708203"
+  },
+  {
+   "osm_id": "n5995081003",
+   "name": "The Yellow Submarine",
+   "area": "Bannerghatta Road",
+   "address": "Bannerghatta Road, opposite IIM Bangalore",
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.3,
+   "rating_count": null,
+   "rating_source": "https://www.venuemonk.com/venues/bangalore/the-yellow-submarine-bannerghatta-road",
+   "order": [],
+   "why": "Features in a guide to south Bengaluru's breweries; closest option on Bannerghatta Main Road",
+   "vibes": [
+    "Good for groups"
+   ],
+   "check": true,
+   "key": 106,
+   "evidence": "https://www.venuemonk.com/venues/bangalore/the-yellow-submarine-bannerghatta-road"
+  },
+  {
+   "osm_id": null,
+   "name": "G Super Club",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Bar food",
+    "North Indian",
+    "Chinese",
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1500,
+   "price_source": "https://www.eazydiner.com/bengaluru/g-super-club-koramangala-south-bengaluru-709264",
+   "rating": 4.4,
+   "rating_count": 283,
+   "rating_source": "https://www.eazydiner.com/bengaluru/g-super-club-koramangala-south-bengaluru-709264/reviews",
+   "order": [],
+   "why": "Reviewers rate its DJ and dance floor among Koramangala's best",
+   "vibes": [
+    "Dance floor"
+   ],
+   "check": false,
+   "key": 107,
+   "evidence": "https://www.eazydiner.com/bengaluru/g-super-club-koramangala-south-bengaluru-709264"
+  },
+  {
+   "osm_id": "w348322680",
+   "name": "Levels Pub & Kitchen",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1700,
+   "price_source": "https://www.district.in/blog/resto-bar-spots-jp-nagar-in-bengaluru",
+   "rating": 4.3,
+   "rating_count": 9200,
+   "rating_source": "https://www.eazydiner.com/bengaluru/levels-pub-and-kitchen-south-bengaluru-670647",
+   "order": [],
+   "why": "Multi-storey party pub where DJs play rock anthems and the dance floor stays busy",
+   "vibes": [
+    "Dance floor"
+   ],
+   "check": false,
+   "key": 108,
+   "evidence": "https://www.eazydiner.com/bengaluru/levels-pub-and-kitchen-south-bengaluru-670647"
+  },
+  {
+   "osm_id": null,
+   "name": "Jungle Feast Bar & Restaurant",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": 1000,
+   "price_source": "https://www.eazydiner.com/bengaluru/jungle-feast-bar-restaurant-jp-nagar-south-bengaluru-706745",
+   "rating": 4.6,
+   "rating_count": 300,
+   "rating_source": "https://www.eazydiner.com/bengaluru/jungle-feast-bar-restaurant-jp-nagar-south-bengaluru-706745",
+   "order": [],
+   "why": "Listed with a dance floor, DJ and live music, and a strong Google score",
+   "vibes": [
+    "Dance floor",
+    "Live music"
+   ],
+   "check": true,
+   "key": 109,
+   "evidence": "https://www.eazydiner.com/bengaluru/jungle-feast-bar-restaurant-jp-nagar-south-bengaluru-706745"
+  },
+  {
+   "osm_id": "n5915247699",
+   "name": "Indigo XP",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": "both",
+   "alcohol": true,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 3.9,
+   "rating_count": 2400,
+   "rating_source": "https://www.eazydiner.com/bengaluru/blah-bla-indigo-xp-koramangala-south-bengaluru-657928",
+   "order": [],
+   "why": "Koramangala party favourite with a rooftop lounge and a high-energy indoor dance floor",
+   "vibes": [
+    "Dance floor",
+    "Live music",
+    "Rooftop",
+    "Good for groups"
+   ],
+   "check": true,
+   "key": 110,
+   "evidence": "https://www.eazydiner.com/bengaluru/blah-bla-indigo-xp-koramangala-south-bengaluru-657928"
+  },
+  {
+   "osm_id": "n12917043442",
+   "name": "Third Wave Coffee Roasters",
+   "area": "Jayanagar",
+   "address": "9th Main Road, 5th Block, Jayanagar",
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 400,
+   "price_source": "https://www.swiggy.com/restaurants/374875/dineout",
+   "rating": 4.4,
+   "rating_count": 2000,
+   "rating_source": "https://www.swiggy.com/restaurants/374875/dineout",
+   "order": [],
+   "why": "Work-friendly coffee stop with indoor and covered outdoor seats, good for a one-on-one",
+   "vibes": [
+    "Work friendly",
+    "Outdoor seating"
+   ],
+   "check": false,
+   "key": 111
+  },
+  {
+   "osm_id": "n11296660887",
+   "name": "Blue Tokai Coffee Roasters",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 600,
+   "price_source": "https://www.swiggy.com/restaurants/569591/dineout",
+   "rating": 4.4,
+   "rating_count": 707,
+   "rating_source": "https://www.swiggy.com/restaurants/569591/dineout",
+   "order": [],
+   "why": "Estate coffee, comfy seats, Wi-Fi and charging points; can get crowded",
+   "vibes": [
+    "Work friendly"
+   ],
+   "check": false,
+   "key": 112
+  },
+  {
+   "osm_id": "n10763481568",
+   "name": "The Kind Roastery & Brew Room",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": "veg",
+   "alcohol": false,
+   "cost_for_two": 1200,
+   "price_source": "https://www.eazydiner.com/bengaluru/the-kind-roastery-and-brew-room-jp-nagar-jp-nagar-south-bengaluru-712289",
+   "rating": 4.4,
+   "rating_count": 2200,
+   "rating_source": "https://www.eazydiner.com/bengaluru/the-kind-roastery-and-brew-room-jp-nagar-jp-nagar-south-bengaluru-712289/reviews",
+   "order": [],
+   "why": "Vegetarian specialty roastery cafe, well liked in JP Nagar",
+   "vibes": [],
+   "check": true,
+   "key": 113,
+   "evidence": "https://www.eazydiner.com/bengaluru/the-kind-roastery-and-brew-room-jp-nagar-jp-nagar-south-bengaluru-712289"
+  },
+  {
+   "osm_id": "n13168786890",
+   "name": "Nombre",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 1400,
+   "price_source": "https://www.district.in/blog/speciality-coffee-places-bangalore",
+   "rating": 4.5,
+   "rating_count": null,
+   "rating_source": "https://www.district.in/blog/speciality-coffee-places-bangalore",
+   "order": [],
+   "why": "Serious specialty coffee, using beans that score above 80 on the SCA scale",
+   "vibes": [],
+   "check": false,
+   "key": 114
+  },
+  {
+   "osm_id": "n3510047245",
+   "name": "Dyu Art Cafe",
+   "area": "Koramangala",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 850,
+   "price_source": "https://www.district.in/dining/bangalore/dyu-art-cafe-koramangala-8th-block-bangalore",
+   "rating": 4.6,
+   "rating_count": 4734,
+   "rating_source": "https://www.district.in/dining/bangalore/dyu-art-cafe-koramangala-8th-block-bangalore",
+   "order": [],
+   "why": "Art, coffee and sandwiches in one cafe, with high District scores",
+   "vibes": [],
+   "check": false,
+   "key": 115,
+   "evidence": "https://www.swiggy.com/menu/390972"
+  },
+  {
+   "osm_id": "n10695273907",
+   "name": "Alchemy Coffee Roasters",
+   "area": "Jayanagar",
+   "address": "36th Cross, 5th Main Road, 5th Block, Jayanagar",
+   "cuisines": [
+    "Cafe",
+    "European",
+    "Italian"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1000,
+   "price_source": "https://www.swiggy.com/restaurants/alchemy-coffee-roasters-jayanagar-indiranagar-bangalore-859469/dineout",
+   "rating": 4.2,
+   "rating_count": 5000,
+   "rating_source": "https://www.swiggy.com/restaurants/alchemy-coffee-roasters-jayanagar-indiranagar-bangalore-859469/dineout",
+   "order": [
+    "Salted caramel latte",
+    "Iced mocha",
+    "Paneer peri peri"
+   ],
+   "why": "Neighbourhood roastery known for its home-roasted coffee",
+   "vibes": [],
+   "check": false,
+   "key": 116,
+   "evidence": "https://www.thecurrentindia.com/eateries/cafes-in-jayanagar"
+  },
+  {
+   "osm_id": null,
+   "name": "Dialogues Cafe",
+   "area": "JP Nagar",
+   "address": "57, 15th Cross Road, Gangadhar Nagar, JP Nagar 6th Phase",
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 600,
+   "price_source": "https://www.thecurrentindia.com/eateries/top-16-cafes-in-jp-nagar-bangalore",
+   "rating": null,
+   "rating_count": null,
+   "rating_source": null,
+   "order": [],
+   "why": "Cafe, coworking and community hub with books and board games, and little pressure to keep ordering",
+   "vibes": [
+    "Work friendly"
+   ],
+   "check": false,
+   "key": 118
+  },
+  {
+   "osm_id": "n12320273046",
+   "name": "Cafe Petriqor",
+   "area": "JP Nagar",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 1200,
+   "price_source": "https://www.district.in/blog/speciality-coffee-places-bangalore",
+   "rating": 4.2,
+   "rating_count": 1000,
+   "rating_source": "https://www.swiggy.com/restaurants/cafe-petriqor-jp-nagar-jp-nagar-466404/dineout",
+   "order": [],
+   "why": "Picked by District as a work-friendly coffee cafe",
+   "vibes": [
+    "Work friendly"
+   ],
+   "check": false,
+   "key": 119,
+   "evidence": "https://www.swiggy.com/restaurants/cafe-petriqor-jp-nagar-jp-nagar-466404/dineout"
+  },
+  {
+   "osm_id": "n2649085491",
+   "name": "Corner House Ice Creams",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Bakery & desserts"
+   ],
+   "diet": "both",
+   "alcohol": false,
+   "cost_for_two": 300,
+   "price_source": "https://www.district.in/dining/bangalore/corner-house-ice-creams-jayanagar-bangalore",
+   "rating": 4.7,
+   "rating_count": 77000,
+   "rating_source": "https://www.swiggy.com/city/bangalore/corner-house-ice-cream-jayanagar-rest1087",
+   "order": [
+    "Death By Chocolate"
+   ],
+   "why": "Bengaluru's classic sundae parlour; Death By Chocolate is the one to get",
+   "vibes": [],
+   "check": true,
+   "key": 120,
+   "evidence": "https://www.eazydiner.com/bengaluru/corner-house-ice-cream-jayanagar-334996/reviews"
+  },
+  {
+   "osm_id": "n11277885673",
+   "name": "Milano Ice Cream",
+   "area": "Jayanagar",
+   "address": null,
+   "cuisines": [
+    "Bakery & desserts",
+    "Italian"
+   ],
+   "diet": null,
+   "alcohol": false,
+   "cost_for_two": 400,
+   "price_source": "https://www.district.in/dining/bangalore/milano-ice-cream-jayanagar-bangalore",
+   "rating": 4.1,
+   "rating_count": null,
+   "rating_source": "https://www.district.in/dining/bangalore/milano-ice-cream-jayanagar-bangalore",
+   "order": [],
+   "why": "Freshly churned gelato and sorbets in a no-frills shop",
+   "vibes": [],
+   "check": false,
+   "key": 122,
+   "evidence": "https://www.eazydiner.com/bengaluru/milano-ice-cream-jayanagar-south-bengaluru-719238"
+  },
+  {
+   "osm_id": null,
+   "name": "GetAWay Ice Creams & Desserts",
+   "area": "JP Nagar",
+   "address": "3rd Phase, JP Nagar",
+   "cuisines": [
+    "Bakery & desserts"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 200,
+   "price_source": "https://swiggy.com/city/bangalore/getaway-ice-creams-and-desserts-3rd-phase-jp-nagar-rest484687",
+   "rating": 4.4,
+   "rating_count": 270,
+   "rating_source": "https://swiggy.com/city/bangalore/getaway-ice-creams-and-desserts-3rd-phase-jp-nagar-rest484687",
+   "order": [],
+   "why": "Budget-friendly, well-rated ice cream and dessert stop",
+   "vibes": [],
+   "check": false,
+   "key": 123,
+   "at": {
+    "lat": 12.9117853,
+    "lon": 77.5976188,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "The Baker's Holt",
+   "area": "JP Nagar",
+   "address": "1101, 24th Main Road, TMC Layout, 1st Phase, JP Nagar, Bengaluru 560078",
+   "cuisines": [
+    "Bakery & desserts"
+   ],
+   "diet": "both",
+   "alcohol": null,
+   "cost_for_two": 500,
+   "price_source": "https://www.swiggy.com/dineout/bangalore/jp-nagar/chinese-restaurants",
+   "rating": 4.6,
+   "rating_count": 75,
+   "rating_source": "https://www.swiggy.com/dineout/bangalore/jp-nagar/chinese-restaurants",
+   "order": [],
+   "why": "LBB says it is worth a visit for both desserts and savoury bakes",
+   "vibes": [],
+   "check": false,
+   "key": 124,
+   "evidence": "https://lbb.in/bangalore/the-bakers-holt",
+   "at": {
+    "lat": 12.9139032,
+    "lon": 77.580061,
+    "approx": true
+   }
+  },
+  {
+   "osm_id": null,
+   "name": "Lemaire Patisserie & Coffee Brew",
+   "area": "Basavanagudi",
+   "address": "31/2, Ground Floor, Bull Temple Road, Gandhi Bazaar, Basavanagudi, Bengaluru",
+   "cuisines": [
+    "Bakery & desserts",
+    "Cafe"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": 1200,
+   "price_source": "https://www.district.in/dining/bangalore/lemaire-patisserie-basavanagudi-bangalore",
+   "rating": 4.4,
+   "rating_count": 974,
+   "rating_source": "https://www.district.in/dining/bangalore/lemaire-patisserie-basavanagudi-bangalore",
+   "order": [],
+   "why": "Minimalist patisserie and coffee bar with consistently good District scores",
+   "vibes": [],
+   "check": true,
+   "key": 125,
+   "at": {
+    "lat": 12.9423443,
+    "lon": 77.5674769,
+    "approx": true
+   }
+  },
+  {
+   "key": 126,
+   "osm_id": "n5915230912",
+   "name": "Fandom at Gilly's Redefined",
+   "area": "Koramangala",
+   "address": "413, 100 Feet Road, 4th Block, Koramangala, Bengaluru 560034",
+   "cuisines": [
+    "Bar food"
+   ],
+   "diet": null,
+   "alcohol": null,
+   "cost_for_two": null,
+   "price_source": null,
+   "rating": 4.4,
+   "rating_count": 3300,
+   "rating_source": "https://www.explurger.com/pd/z4vodh6gnn55rze3j",
+   "order": [],
+   "why": "Gig and DJ venue in Koramangala. Check what is on before you go",
+   "vibes": [
+    "Dance floor",
+    "Live music"
+   ],
+   "check": false
+  }
+ ]
+}

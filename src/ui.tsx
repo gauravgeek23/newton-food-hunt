@@ -1,6 +1,6 @@
-import { Beer, Check, Coffee, IceCreamCone, Minus, Plus, Utensils, type LucideIcon } from 'lucide-react'
+import { Beer, Check, ChevronDown, Coffee, IceCreamCone, Minus, Plus, Utensils, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { MAX_BUDGET, rupees, type Kind, type Place } from './lib'
+import { MAX_BUDGET, rupees, type Filters, type Kind, type Place } from './lib'
 
 export const KIND_ICON: Record<Kind, LucideIcon> = { eat: Utensils, cafe: Coffee, sweet: IceCreamCone, bar: Beer }
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,6 +23,48 @@ export function Count({ value, format = (n: number) => Math.round(n).toLocaleStr
     return () => cancelAnimationFrame(raf)
   }, [value])
   return <span className="num">{format(shown)}</span>
+}
+
+const SORTS: { id: Filters['sort']; label: string }[] = [{ id: 'best', label: 'Top rated' }, { id: 'near', label: 'Nearest' }, { id: 'cheap', label: 'Cheapest' }]
+
+/** Our own menu: the system's select opens wherever it likes, in its own colours. */
+export function SortMenu({ value, onChange }: { value: Filters['sort']; onChange: (sort: Filters['sort']) => void }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const items = () => [...box.current!.querySelectorAll<HTMLButtonElement>('[role=menuitemradio]')]
+  useEffect(() => {
+    if (!open) return
+    items().find((x) => x.ariaChecked === 'true')?.focus({ preventScroll: true })
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    document.addEventListener('pointerdown', away, true)
+    return () => document.removeEventListener('pointerdown', away, true)
+  }, [open])
+  const close = () => { setOpen(false); button.current?.focus({ preventScroll: true }) }
+  return (
+    <div className="sort" ref={box} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+      onKeyDown={(e) => {
+        if (!open) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true) } return }
+        const all = items(), at = all.indexOf(document.activeElement as HTMLButtonElement)
+        const to = { ArrowDown: (at + 1) % all.length, ArrowUp: (at - 1 + all.length) % all.length, Home: 0, End: all.length - 1 }[e.key]
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() }
+        else if (e.key === 'Tab') setOpen(false)
+        else if (to !== undefined) { e.preventDefault(); all[to].focus() }
+      }}>
+      <button type="button" ref={button} className="sort-button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="sr">Sort by </span>{SORTS.find((s) => s.id === value)!.label}<ChevronDown size={15} aria-hidden />
+      </button>
+      {open && (
+        <div className="sort-menu" role="menu" aria-label="Sort by">
+          {SORTS.map((s) => (
+            <button key={s.id} type="button" role="menuitemradio" aria-checked={s.id === value} tabIndex={-1} onClick={() => { onChange(s.id); close() }}>
+              {s.label}{s.id === value && <Check size={16} strokeWidth={2.6} aria-hidden />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
 export function Chip({ on, n, onClick, children }: { on: boolean; n?: number; onClick: () => void; children: ReactNode }) {

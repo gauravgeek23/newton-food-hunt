@@ -94,10 +94,18 @@ h2 { font-weight: 800; letter-spacing: -.015em; line-height: 1.02; text-wrap: ba
 .results-bar { display: flex; align-items: center; gap: 14px; padding: 8px 20px 6px; min-height: 48px; }
 .results-bar p { flex: 1; font-size: 16px; color: var(--soft); }
 .results-bar strong { color: var(--ink); font-weight: 700; }
-.sort { position: relative; display: flex; align-items: center; font-size: 16px; font-weight: 550; }
-.sort select { appearance: none; -webkit-appearance: none; border: 0; background: none; height: 40px; padding: 2px 20px 0 0; cursor: pointer; }
-.sort option { background: var(--ground); color: var(--ink); }
-.sort svg { position: absolute; right: 0; pointer-events: none; }
+.sort { position: relative; font-size: 16px; font-weight: 550; }
+.sort-button { display: flex; align-items: center; gap: 5px; height: 40px; margin-right: -8px; padding: 2px 8px 0; border-radius: 7px; }
+.sort-button svg { margin-top: -2px; transition: transform .16s var(--out); }
+.sort-button[aria-expanded='true'] { background: var(--sunk); }
+.sort-button[aria-expanded='true'] svg { transform: rotate(180deg); }
+.sort-menu { position: absolute; z-index: 5; top: calc(100% + 4px); right: -8px; width: 176px; padding: 5px; border-radius: 11px; background: var(--ground); box-shadow: 0 0 0 1px var(--line), 0 12px 28px rgb(52 16 45 / .2); transform-origin: 100% 0; animation: sort-in .14s var(--out); }
+.sort-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding: 2px 11px 0; border-radius: 7px; text-align: left; }
+.sort-menu button[aria-checked='true'] { font-weight: 700; }
+.sort-menu button:focus-visible, .sort-menu button:focus { outline: 0; background: var(--sunk); }
+@keyframes sort-in { from { opacity: 0; transform: scale(.96); } }
+@media (hover: hover) { .sort-button:hover, .sort-menu button:hover { background: var(--sunk); } }
+@media (prefers-reduced-motion: reduce) { .sort-menu { animation: none; } }
 .clear { height: 40px; padding: 2px 0 0; font-size: 16px; font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
 
 .team { display: flex; justify-content: space-between; align-items: center; margin: 14px 20px 0; padding-left: 0; font-size: 18px; font-weight: 650; }

@@ -1,11 +1,11 @@
-import { Box, Building2, Check, ChevronDown, Layers, LocateFixed, Map as MapIcon, Minus, Moon, Navigation, Plus, Satellite, Search, TriangleAlert, X } from 'lucide-react'
+import { Box, Building2, Check, Layers, LocateFixed, Map as MapIcon, Minus, Moon, Navigation, Plus, Satellite, Search, TriangleAlert, X } from 'lucide-react'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { CHEAP, DEFAULTS, EDITOR, KINDS, MAX_BUDGET, OCCASIONS, applied, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, understand, walkMinutes, wayOut, type Filters, type Place } from './lib'
 import { Finder } from './finder'
 import { FilterPanel, type Facet } from './filters'
 import { FoodMap, type View } from './map'
 import { Logo } from './logo'
-import { Count, DietMark, Photo, Stepper, reduced } from './ui'
+import { Count, DietMark, Photo, SortMenu, Stepper, reduced } from './ui'
 import { phone, useDismiss, useSheet, type Snap } from './sheet'
 
 const start = fromParams(location.hash.slice(1))
@@ -225,10 +225,7 @@ export function App() {
             <div className="results-bar">
               <p role="status"><strong><Count value={result.length} /></strong> {result.length === 1 ? 'place' : 'places'}</p>
               {on.length > 0 && <button type="button" className="clear" onClick={() => setF({ ...DEFAULTS, occasion: f.occasion === 'cheap' ? 'all' : f.occasion, q: f.q })}>Clear filters</button>}
-              <label className="sort"><span className="sr">Sort by</span>
-                <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>
-                  <option value="best">Top rated</option><option value="near">Nearest</option><option value="cheap">Cheapest</option>
-                </select><ChevronDown size={15} aria-hidden /></label>
+              <SortMenu value={f.sort} onChange={(sort) => set({ sort })} />
             </div>
           </div>
 

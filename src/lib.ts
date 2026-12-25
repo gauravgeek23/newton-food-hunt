@@ -315,6 +315,8 @@ export function photoUrl(url: string, w: number, h: number) {
   const { origin, pathname, host } = new URL(url)
   if (host === 'b.zmtcdn.com') return `${origin}${pathname}?fit=around%7C${w}:${h}&crop=${w}:${h};*,*`
   if (host === 'dt4l9bx31tioh.cloudfront.net') return `${origin}${pathname}?width=${w}&height=${h}&mode=crop`
+  // WordPress keeps a small copy beside the large one.
+  if (host === 'www.designpataki.com' && w <= 240) return url.replace('-755x1024.', '-221x300.')
   return url
 }
 

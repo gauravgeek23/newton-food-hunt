@@ -23,7 +23,13 @@ const VIEWS: { id: View; label: string; Icon: typeof MapIcon }[] = [
   { id: 'map', label: 'Map', Icon: MapIcon }, { id: 'satellite', label: 'Satellite', Icon: Satellite }, { id: 'night', label: 'Night', Icon: Moon },
 ]
 
-export function App({ initial }: { initial?: Data }) {
+/** Whether this visit opens on exactly the page the build wrote, so React can take it over as it is. */
+export const opensAsBuilt = () => !toParams(start.filters, start.place) && read<View>('hunt.map', 'map') === 'map'
+
+export function App({ initial, built = false }: { initial?: Data; built?: boolean }) {
+  // The panels are not in the built page. They join right after React has taken it over.
+  const [panels, setPanels] = useState(!built)
+  useEffect(() => setPanels(true), [])
   const [data, setData] = useState(initial)
   const [failed, setFailed] = useState(!initial)
   const [f, setF] = useState<Filters>(start.filters)
@@ -248,7 +254,7 @@ export function App({ initial }: { initial?: Data }) {
               : f.occasion === 'editor' && f.sort === 'best'
                 ? (Object.keys(EDITOR) as (keyof typeof EDITOR)[]).map((k) => ({ k, places: result.filter((p) => p.editor === k).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)) })).filter((g) => g.places.length).map((g) => (
                   <section key={g.k} className="group"><h2>{EDITOR[g.k]}</h2><List places={g.places} picked={picked} hover={hover} people={0} own onHover={setHover} onPick={choose} /></section>))
-              : <List places={result} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
+              : <List places={result} built={built} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
 
           {data && <footer>
             <p>{data.places.length} places in Jayanagar and JP Nagar, picked on ratings and local write-ups, checked in {new Date(data.checked).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}. Prices are half of the listed cost for two, so treat them as a guide. Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
@@ -256,9 +262,9 @@ export function App({ initial }: { initial?: Data }) {
         </div>
       </aside>
 
-      {data && !SSR && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q })} />}
+      {data && panels && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q })} />}
       {!place && !facet && <button type="button" className="decide" data-open={finding} aria-expanded={finding} onClick={() => setFinding(true)} disabled={!data}>Find your best pick</button>}
-      {data && !SSR && <Finder open={finding} all={data.places} onClose={() => setFinding(false)} onPick={choose} />}
+      {data && panels && <Finder open={finding} all={data.places} onClose={() => setFinding(false)} onPick={choose} />}
 
       {place && <Detail key={place.id} place={place} team={isTeam(f)} people={people} setPeople={setPeople} onCopy={() => copyPlace(place)} onClose={() => choose(undefined)} />}
 
@@ -309,10 +315,11 @@ function NoMatch({ options, onPick, onReset }: { options: ReturnType<typeof wayO
 }
 
 const PAGE = 40
-function List({ places, picked, hover, people, own, onHover, onPick }: { places: Place[]; picked?: string; hover?: string; people: number; own?: boolean; onHover: (id?: string) => void; onPick: (id: string) => void }) {
-  const [shown, setShown] = useState(SSR ? Infinity : PAGE)
+function List({ places, built, picked, hover, people, own, onHover, onPick }: { places: Place[]; built?: boolean; picked?: string; hover?: string; people: number; own?: boolean; onHover: (id?: string) => void; onPick: (id: string) => void }) {
+  const [shown, setShown] = useState(built ? Infinity : PAGE)
   const end = useRef<HTMLLIElement>(null)
-  useEffect(() => setShown(PAGE), [places])
+  const first = useRef(places)
+  useEffect(() => { if (first.current !== places) setShown(PAGE) }, [places])
   useEffect(() => {
     if (!end.current) return
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown((n) => n + PAGE), { rootMargin: '600px' })

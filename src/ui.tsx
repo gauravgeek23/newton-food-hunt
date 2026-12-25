@@ -140,7 +140,7 @@ export function Photo({ place: p, big = false, soon = false }: { place: Place; b
   const Icon = KIND_ICON[p.kind]
   return (
     <span className="photo">
-      {p.img && !broken ? <img src={big ? photoUrl(p.img, 800, 500) : photoUrl(p.img, 240, 240)} width={big ? 800 : 240} height={big ? 500 : 240} alt={big ? p.name : ''} loading={big || soon ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} /> : <Icon size={big ? 56 : 28} strokeWidth={1.75} aria-hidden />}
+      {p.img && !broken ? <img src={big ? photoUrl(p.img, 800, 500) : photoUrl(p.img, 240, 240)} width={big ? 800 : 240} height={big ? 500 : 240} alt={big ? p.name : ''} loading={big || soon ? 'eager' : 'lazy'} fetchPriority={soon ? 'high' : undefined} decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} /> : <Icon size={big ? 56 : 28} strokeWidth={1.75} aria-hidden />}
     </span>
   )
 }

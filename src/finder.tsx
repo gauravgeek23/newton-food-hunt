@@ -98,7 +98,7 @@ function Pick({ place: p, big, onPick }: { place: Place; big: boolean; onPick: (
   const hours = openState(p)
   return (
     <li><button type="button" className="pick" onClick={() => onPick(p.id)}>
-      <Photo place={p} />
+      <Photo place={p} tag />
       <span>
         <b className="pick-name">{p.name}{p.diet && <DietMark diet={p.diet} />}</b>
         <span className="pick-why">{big && p.team ? p.team.note : p.why}</span>

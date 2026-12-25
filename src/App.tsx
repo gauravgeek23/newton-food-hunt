@@ -254,7 +254,7 @@ export function App({ initial, built = false }: { initial?: Data; built?: boolea
               : f.occasion === 'editor' && f.sort === 'best'
                 ? (Object.keys(EDITOR) as (keyof typeof EDITOR)[]).map((k) => ({ k, places: result.filter((p) => p.editor === k).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)) })).filter((g) => g.places.length).map((g) => (
                   <section key={g.k} className="group"><h2>{EDITOR[g.k]}</h2><List places={g.places} picked={picked} hover={hover} people={0} own onHover={setHover} onPick={choose} /></section>))
-              : <List places={result} built={built} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
+              : <List places={result} built={built} own={f.occasion === 'editor'} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
 
           {data && <footer>
             <p>{data.places.length} places in Jayanagar and JP Nagar, picked on ratings and local write-ups, checked in {new Date(data.checked).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}. Prices are half of the listed cost for two, so treat them as a guide. Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
@@ -345,7 +345,7 @@ function List({ places, built, picked, hover, people, own, onHover, onPick }: { 
         return (
           <li key={p.id} className="row" data-on={p.id === picked} data-hover={p.id === hover} onMouseEnter={() => onHover(p.id)} onMouseLeave={() => onHover(undefined)}>
             <button type="button" className="row-main" onClick={() => onPick(p.id)} aria-current={p.id === picked || undefined}>
-              <Photo place={p} soon={i < 4} />
+              <Photo place={p} soon={i < 4} tag={!own} />
               <span className="row-text">
                 <span className="row-name">{p.name}</span>
                 <span className="row-meta">

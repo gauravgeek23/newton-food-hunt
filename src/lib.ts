@@ -304,6 +304,14 @@ export function fromParams(text: string) {
 }
 export const RATINGS = [0, 4, 4.3, 4.5]
 
+/** The photo cropped to the size it is shown at, by the server it lives on. */
+export function photoUrl(url: string, w: number, h: number) {
+  const { origin, pathname, host } = new URL(url)
+  if (host === 'b.zmtcdn.com') return `${origin}${pathname}?fit=around%7C${w}:${h}&crop=${w}:${h};*,*`
+  if (host === 'dt4l9bx31tioh.cloudfront.net') return `${origin}${pathname}?width=${w}&height=${h}&mode=crop`
+  return url
+}
+
 export const directionsUrl = (p: Place) =>
   `https://www.google.com/maps/dir/?api=1&origin=${OFFICE.lat},${OFFICE.lon}&destination=${p.approx ? encodeURIComponent(`${p.name}, ${p.area}, Bengaluru`) : `${p.lat},${p.lon}`}`
 export const reviewsUrl = (p: Place) =>

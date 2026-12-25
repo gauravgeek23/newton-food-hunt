@@ -1,0 +1,2 @@
+/* The map library's own styles, in a layer so ours always win, whichever loads first. */
+@import 'maplibre-gl/dist/maplibre-gl.css' layer(maplibre);

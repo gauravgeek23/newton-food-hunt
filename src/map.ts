@@ -1,7 +1,7 @@
 import * as maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, Map as MapLibre, StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import './map.css'
 import { KINDS, OFFICE, perHead, rupees, type Place } from './lib'
 
 maplibregl.setWorkerUrl(workerUrl)
@@ -209,14 +209,19 @@ export class FoodMap {
       this.map.getContainer().dataset.view = view
       this.on.onError(undefined)
     } catch {
-      if (turn === this.turn) this.on.onError('The map background could not load. Check your connection, then pick a map view again.')
+      if (turn !== this.turn) return
+      // No background is no reason to hide the places.
+      if (!this.ready) { this.map.getContainer().dataset.view = view; if (this.map.isStyleLoaded()) this.addLayers(); else this.map.once('idle', () => this.addLayers()) }
+      this.on.onError('The map background could not load. Check your connection, then pick a map view again.')
     }
   }
 
   private addLayers() {
     const m = this.map
     if (m.getSource('places')) return
-    const view = m.getContainer().dataset.view as View
+    const view = m.getContainer().dataset.view as View | undefined
+    // The blank map it starts on is about to be replaced, so the pins wait for the real one.
+    if (!view) return
     m.addSource('places', { type: 'geojson', data: placeData(this.places, view === 'night') })
     m.addLayer({
       id: 'place-dots', type: 'circle', source: 'places',

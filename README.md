@@ -2,7 +2,7 @@
 
 A short list of the best places to eat, drink and take the team in Jayanagar and JP Nagar, near the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
 
-Open it: https://gauravgeek23.github.io/newton-food-hunt/
+Open it: https://newton-food-hunt.vercel.app/
 
 ## Run it
 
@@ -13,7 +13,7 @@ npm test
 npm run build    # static site in dist/
 ```
 
-Every push to `main` runs the tests and publishes the site to GitHub Pages.
+Every push to `main` runs the tests and publishes to Vercel, the main address, and to GitHub Pages. The build also writes the full list into the page for speed and search engines (`scripts/prerender.mjs`).
 
 The build is a static site with relative paths, so any static host works, at a domain root or in a sub-folder. There is no server.
 

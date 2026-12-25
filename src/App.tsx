@@ -3,12 +3,17 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { CHEAP, DEFAULTS, EDITOR, KINDS, MAX_BUDGET, OCCASIONS, applied, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, understand, walkMinutes, wayOut, type Filters, type Place } from './lib'
 import { Finder } from './finder'
 import { FilterPanel, type Facet } from './filters'
-import { FoodMap, type View } from './map'
+import type { FoodMap, View } from './map'
 import { Logo } from './logo'
 import { Count, DietMark, Photo, SortMenu, Stepper, reduced } from './ui'
 import { phone, useDismiss, useSheet, type Snap } from './sheet'
 
-const start = fromParams(location.hash.slice(1))
+/** Set while the list is being written into the page at build time, where there is no browser. */
+const SSR = import.meta.env.SSR
+export interface Data { checked: string; places: Place[] }
+export const fetchPlaces = (): Promise<Data> => fetch(`./places.json?v=${__PLACES__}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+
+const start = fromParams(SSR ? '' : location.hash.slice(1))
 const read = <T,>(key: string, fallback: T): T => {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback } catch { return fallback }
 }
@@ -18,9 +23,9 @@ const VIEWS: { id: View; label: string; Icon: typeof MapIcon }[] = [
   { id: 'map', label: 'Map', Icon: MapIcon }, { id: 'satellite', label: 'Satellite', Icon: Satellite }, { id: 'night', label: 'Night', Icon: Moon },
 ]
 
-export function App() {
-  const [data, setData] = useState<{ checked: string; places: Place[] }>()
-  const [failed, setFailed] = useState(false)
+export function App({ initial }: { initial?: Data }) {
+  const [data, setData] = useState(initial)
+  const [failed, setFailed] = useState(!initial)
   const [f, setF] = useState<Filters>(start.filters)
   const [people, setPeople] = useState(() => Math.min(60, Math.max(1, read('hunt.people', 6))))
   const [view, setView] = useState<View>(() => read<View>('hunt.map', 'map'))
@@ -36,6 +41,9 @@ export function App() {
 
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<FoodMap>(null)
+  const [mapUp, setMapUp] = useState(false)
+  const viewNow = useRef(view)
+  viewNow.current = view
   const panel = useRef<HTMLElement>(null)
   const query = useRef<HTMLInputElement>(null)
   const facetOpen = useRef(false)
@@ -53,22 +61,25 @@ export function App() {
   const result = useMemo(() => (data ? search(data.places, later) : []), [data, later])
   const place = picked ? byId.get(picked) : undefined
 
-  const loadPlaces = useCallback(() => {
-    setFailed(false)
-    fetch(`./places.json?v=${__PLACES__}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then(setData).catch(() => setFailed(true))
-  }, [])
-  useEffect(loadPlaces, [loadPlaces])
+  const loadPlaces = () => { setFailed(false); fetchPlaces().then(setData).catch(() => setFailed(true)) }
 
   const choose = useCallback((id?: string) => { if (id) { setFacet(undefined); setFinding(false) } setPicked(id) }, [])
 
   // The map lives outside React. It is created once and told about changes.
+  // Its code is most of the site's weight, so it loads after the list is on screen.
   useEffect(() => {
-    const m = new FoodMap(box.current!, view, {
+    let gone = false
+    let m: FoodMap | undefined
+    import('./map').then(({ FoodMap }) => {
+    if (gone) return
+    m = new FoodMap(box.current!, viewNow.current, {
       onPick: (id) => choose(id), onHover: setHover, onEmpty: () => choose(undefined), onError: setMapError,
     })
     map.current = m
     m.padding = phone() ? { top: 20, right: 0, bottom: innerHeight * 0.54, left: 0 } : { top: 0, right: 0, bottom: 90, left: 420 }
-    return () => { m.destroy(); map.current = null }
+    setMapUp(true)
+    }).catch(() => { if (!gone) setMapError('The map could not load. Check your connection and refresh the page.') })
+    return () => { gone = true; m?.destroy(); map.current = null; setMapUp(false) }
     // eslint-disable-next-line
   }, [])
   const firstView = useRef(true)
@@ -78,12 +89,12 @@ export function App() {
     write('hunt.map', view)
     void map.current?.setView(view)
   }, [view])
-  useEffect(() => { map.current?.setPlaces(result) }, [result])
+  useEffect(() => { map.current?.setPlaces(result) }, [result, mapUp])
   // A new kind of search moves the map to its results, once typing has paused.
   const what = [f.q, f.occasion, f.kinds, f.diet, f.drinks, f.cuisines, f.areas, f.vibes, f.rating].join('~')
   const framed = useRef<string>(undefined)
   useEffect(() => {
-    if (!data || framed.current === what) return
+    if (!data || !mapUp || framed.current === what) return
     const first = framed.current === undefined
     const t = setTimeout(() => {
       framed.current = what
@@ -92,12 +103,12 @@ export function App() {
     }, first ? 0 : 320)
     return () => clearTimeout(t)
     // eslint-disable-next-line
-  }, [what, data, result])
+  }, [what, data, result, mapUp])
   useEffect(() => {
     const h = hover ? byId.get(hover) : undefined
     map.current?.setFocus(place)
     map.current?.setHover(h && h.id !== picked ? h : undefined)
-  }, [hover, place, picked, byId])
+  }, [hover, place, picked, byId, mapUp])
   useEffect(() => {
     const m = map.current
     if (!m) return
@@ -107,7 +118,7 @@ export function App() {
       : { top: 0, right: 0, bottom: 90, left: place && wide ? 800 : 420 }
     if (place) m.flyTo(place)
     // eslint-disable-next-line
-  }, [place])
+  }, [place, mapUp])
 
   useEffect(() => {
     const q = toParams(f, picked)
@@ -154,6 +165,7 @@ export function App() {
     // Cheap & good sets the slider, and moving on puts it back unless they have changed it.
     const budget = occasion === 'cheap' ? Math.min(f.budget, CHEAP) : f.occasion === 'cheap' && f.budget === CHEAP ? MAX_BUDGET : f.budget
     // Every tab opens on its top rated places, whatever the last one was sorted by.
+    setPicked(undefined)
     set({ occasion, budget, sort: 'best' })
   }
   const openFacet = (x: Facet) => { setPicked(undefined); setFinding(false); setFacet(facet === x ? undefined : x) }
@@ -244,9 +256,9 @@ export function App() {
         </div>
       </aside>
 
-      {data && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q })} />}
+      {data && !SSR && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q })} />}
       {!place && !facet && <button type="button" className="decide" data-open={finding} aria-expanded={finding} onClick={() => setFinding(true)} disabled={!data}>Find your best pick</button>}
-      {data && <Finder open={finding} all={data.places} onClose={() => setFinding(false)} onPick={choose} />}
+      {data && !SSR && <Finder open={finding} all={data.places} onClose={() => setFinding(false)} onPick={choose} />}
 
       {place && <Detail key={place.id} place={place} team={isTeam(f)} people={people} setPeople={setPeople} onCopy={() => copyPlace(place)} onClose={() => choose(undefined)} />}
 
@@ -298,7 +310,7 @@ function NoMatch({ options, onPick, onReset }: { options: ReturnType<typeof wayO
 
 const PAGE = 40
 function List({ places, picked, hover, people, onHover, onPick }: { places: Place[]; picked?: string; hover?: string; people: number; onHover: (id?: string) => void; onPick: (id: string) => void }) {
-  const [shown, setShown] = useState(PAGE)
+  const [shown, setShown] = useState(SSR ? Infinity : PAGE)
   const end = useRef<HTMLLIElement>(null)
   useEffect(() => setShown(PAGE), [places])
   useEffect(() => {
@@ -309,13 +321,13 @@ function List({ places, picked, hover, people, onHover, onPick }: { places: Plac
   }, [shown, places])
   return (
     <ul className="list">
-      {places.slice(0, shown).map((p) => {
+      {places.slice(0, shown).map((p, i) => {
         const pp = perHead(p)
         const note = people && p.team ? p.team.note : p.why
         return (
           <li key={p.id} className="row" data-on={p.id === picked} data-hover={p.id === hover} onMouseEnter={() => onHover(p.id)} onMouseLeave={() => onHover(undefined)}>
             <button type="button" className="row-main" onClick={() => onPick(p.id)} aria-current={p.id === picked || undefined}>
-              <Photo place={p} />
+              <Photo place={p} soon={i < 4} />
               <span className="row-text">
                 <span className="row-name">{p.name}</span>
                 <span className="row-meta">

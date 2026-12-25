@@ -396,3 +396,6 @@ h2 { font-weight: 800; letter-spacing: -.015em; line-height: 1.02; text-wrap: ba
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* A shared link opens on one place or search. The built-in list waits for it (see index.html). */
+[data-deep] #root:not([data-live]) .list, [data-deep] #root:not([data-live]) .results-bar p { visibility: hidden; }

@@ -1,6 +1,6 @@
 import { Beer, Check, ChevronDown, Coffee, IceCreamCone, Minus, Plus, Utensils, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { MAX_BUDGET, rupees, type Filters, type Kind, type Place } from './lib'
+import { MAX_BUDGET, photoUrl, rupees, type Filters, type Kind, type Place } from './lib'
 
 export const KIND_ICON: Record<Kind, LucideIcon> = { eat: Utensils, cafe: Coffee, sweet: IceCreamCone, bar: Beer }
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -135,12 +135,12 @@ export function BudgetSlider({ value, prices, onChange }: { value: number; price
 }
 
 /** The place's photo. Without one, or if it will not load, its kind stands in on brand pink. */
-export function Photo({ place: p, big = false }: { place: Place; big?: boolean }) {
+export function Photo({ place: p, big = false, soon = false }: { place: Place; big?: boolean; soon?: boolean }) {
   const [broken, setBroken] = useState(false)
   const Icon = KIND_ICON[p.kind]
   return (
     <span className="photo">
-      {p.img && !broken ? <img src={p.img} alt={big ? `${p.name}` : ''} loading={big ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} /> : <Icon size={big ? 56 : 28} strokeWidth={1.75} aria-hidden />}
+      {p.img && !broken ? <img src={big ? photoUrl(p.img, 800, 500) : photoUrl(p.img, 240, 240)} width={big ? 800 : 240} height={big ? 500 : 240} alt={big ? p.name : ''} loading={big || soon ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} /> : <Icon size={big ? 56 : 28} strokeWidth={1.75} aria-hidden />}
     </span>
   )
 }

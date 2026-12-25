@@ -201,7 +201,7 @@ export function App({ initial, built = false }: { initial?: Data; built?: boolea
           </div>
         </header>
 
-        <div className="scroll">
+        <div className="scroll" onScroll={(e) => shrinkHeader(e.currentTarget)}>
           {heard.length > 0 && <p className="heard"><span>Looking for {heard.map((x) => <b key={x}>{x}</b>)}</span></p>}
           <div className="moods" role="group" aria-label="What is the plan?">
             {OCCASIONS.map((o) => {
@@ -288,6 +288,17 @@ export function App({ initial, built = false }: { initial?: Data; built?: boolea
       <div className="toasts" aria-live="polite">{toast && <p key={toast.n} className="toast"><Check size={16} strokeWidth={3} aria-hidden /> {toast.text}</p>}</div>
     </div>
   )
+}
+
+/**
+ * On a phone the header shrinks once the list is on the move, and comes back at the top.
+ * The gap between the two limits, and leaving short lists alone, keeps it from flickering as the list gains the room.
+ */
+function shrinkHeader(list: HTMLElement) {
+  const panel = list.parentElement!
+  const small = 'compact' in panel.dataset
+  if (!small && list.scrollTop > 56 && list.scrollHeight - list.clientHeight > 160) panel.dataset.compact = ''
+  else if (small && list.scrollTop < 8) delete panel.dataset.compact
 }
 
 function EditorNote({ count }: { count?: number }) {

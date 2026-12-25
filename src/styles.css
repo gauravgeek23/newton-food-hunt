@@ -407,3 +407,12 @@ h2 { font-weight: 800; letter-spacing: -.015em; line-height: 1.02; text-wrap: ba
   .pills { position: sticky; top: 0; z-index: 3; padding-bottom: 6px; background: var(--ground); }
   .results-bar { min-height: 42px; padding-top: 2px; padding-bottom: 2px; }
 }
+
+/* The header's small size, while the list scrolls (see shrinkHeader). */
+@media (max-width: 719px) {
+  .board, .board .logo, .board .search { transition: padding .2s var(--out), height .2s var(--out); }
+  [data-compact] .board { padding: 17px 16px 8px; }
+  [data-compact] .board .logo { height: 40px; }
+  [data-compact] .board .search { height: 40px; }
+}
+@media (max-width: 719px) and (prefers-reduced-motion: reduce) { .board, .board .logo, .board .search { transition: none; } }

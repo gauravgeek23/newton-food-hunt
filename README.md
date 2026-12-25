@@ -2,6 +2,8 @@
 
 A short list of the best places to eat, drink and take the team within 6 km of the Newton School office at Adwitiya Knowledge Park, Bannerghatta Road.
 
+Open it: https://gauravgeek23.github.io/newton-food-hunt/
+
 ## Run it
 
 ```bash
@@ -10,6 +12,8 @@ npm run dev      # http://localhost:5180
 npm test
 npm run build    # static site in dist/
 ```
+
+Every push to `main` runs the tests and publishes the site to GitHub Pages.
 
 The build is a static site with relative paths, so any static host works, at a domain root or in a sub-folder. There is no server. Shortlists stay in each person's browser and are shared by link.
 

@@ -1,6 +1,6 @@
 import raw from '../public/places.json?raw'
 import { describe, expect, it } from 'vitest'
-import { AREAS, DEFAULTS, OCCASIONS, applied, fromParams, openState, search, toParams, understand, wayOut, weekMinute, type Filters, type Place } from './lib'
+import { AREAS, DEFAULTS, EDITOR, OCCASIONS, applied, fromParams, openState, search, toParams, understand, wayOut, weekMinute, type Filters, type Place } from './lib'
 
 const place = (over: Partial<Place>): Place => ({ id: 'n1', name: 'X', lat: 0, lon: 0, km: 1, kind: 'eat', area: 'Jayanagar', cuisines: [], order: [], vibes: [], ...over })
 const all = [
@@ -99,6 +99,12 @@ describe('opening hours', () => {
   })
   it('says when it next opens', () => expect(openState(p, 600)).toEqual({ open: false, text: 'Closed, opens 12 pm' }))
   it('says nothing when hours are unknown', () => expect(openState(place({}), 5)).toBeUndefined())
+})
+
+it('every section of the editor’s list has places, in a set order', () => {
+  const real = JSON.parse(raw).places as Place[]
+  for (const k of Object.keys(EDITOR)) expect(real.filter((p) => p.editor === k).map((p) => p.rank).sort(), k).toEqual(real.filter((p) => p.editor === k).map((_, i) => i + 1))
+  expect(real.filter((p) => p.editor)).toHaveLength(24)
 })
 
 describe('links', () => {

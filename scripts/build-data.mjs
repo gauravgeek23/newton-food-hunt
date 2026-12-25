@@ -65,7 +65,7 @@ picks.forEach((p, i) => {
     diet: p.diet ?? undefined, alcohol: p.alcohol ?? undefined,
     rating: p.rating ?? undefined, votes: p.rating_count ?? undefined, ratingSrc: p.rating ? url(p.rating_source) : undefined,
     two: p.cost_for_two ?? undefined, src: p.cost_for_two ? url(p.price_source) : undefined,
-    why: p.why || undefined, gem: url(p.gem), editor: p.editor, img: url(p.photo?.url), imgSrc: url(p.photo?.page), ig: /^[\w.]{1,30}$/.test(p.instagram ?? '') ? p.instagram : undefined, order: p.order, vibes: p.vibes, team: p.team?.lunch || p.team?.dinner ? { lunch: p.team.lunch || undefined, dinner: p.team.dinner || undefined, note: p.team.note, sure: p.team.sure || undefined, thin: p.team.thin, src: url(p.team.source) } : undefined, check: p.check || undefined,
+    why: p.why || undefined, gem: url(p.gem), editor: p.editor, rank: p.editor_rank, says: p.editor_note, img: url(p.photo?.url), imgSrc: url(p.photo?.page), ig: /^[\w.]{1,30}$/.test(p.instagram ?? '') ? p.instagram : undefined, order: p.order, vibes: p.vibes, team: p.team?.lunch || p.team?.dinner ? { lunch: p.team.lunch || undefined, dinner: p.team.dinner || undefined, note: p.team.note, sure: p.team.sure || undefined, thin: p.team.thin, src: url(p.team.source) } : undefined, check: p.check || undefined,
     hours: weekly(t.opening_hours ?? p.hours), phone: t.phone ?? t['contact:phone'] ?? p.phone, web: url(t.website ?? t['contact:website']) ?? url(t['contact:instagram']) ?? url(p.website),
   })
 })

@@ -14,6 +14,9 @@ export interface Place {
   two?: number; src?: string
   /** The part of Gaurav's list it is on. */
   editor?: keyof typeof EDITOR
+  /** Where it comes in its section, and Gaurav's own words on it. */
+  rank?: number
+  says?: string
   /** A write-up that recommends it. */
   gem?: string
   /** Preview photo that the listing page publishes for links to it, and that page. */
@@ -39,7 +42,10 @@ export const KINDS: Record<Kind, { label: string; many: string; color: string; g
 
 /** Gaurav's own list, in his order. A place joins it with `editor` in picks.json. */
 export const EDITOR = {
-  veg: 'Veg so good, nobody misses the chicken', brunch: 'Brunch worth setting an alarm for', south: 'South Indian, done right', pizza: 'Pizza. Unmatched.', party: 'Big night out? Start here',
+  veg: 'Veg so good, nobody misses the chicken', south: 'South Indian, done right', military: 'Military hotel, the real deal',
+  asian: 'Asian, from easy to hardcore', pizza: 'Pizza. Unmatched.', brunch: 'Brunch worth setting an alarm for',
+  coffee: 'Coffee worth crossing the road for', sweet: 'Sugar craving? Sorted.', party: 'Big night out? Start here',
+  brew: 'Fresh beer, long evenings', dance: 'DJ on. Phone away. Dance.',
 }
 
 export type Occasion = 'all' | 'editor' | 'cheap' | 'quick' | 'lunch' | 'dinner'

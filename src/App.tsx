@@ -206,7 +206,7 @@ export function App({ initial }: { initial?: Data }) {
               )
             })}
           </div>
-          {f.occasion === 'editor' ? <EditorNote /> : f.occasion !== 'all' && <p className="hint">{now.hint}</p>}
+          {f.occasion === 'editor' ? <EditorNote count={data?.places.filter((p) => p.editor).length} /> : f.occasion !== 'all' && <p className="hint">{now.hint}</p>}
           {isTeam(f) && (
             <div className="team"><span>People coming</span><Stepper value={people} min={1} max={60} onChange={setPeople} label="People coming" /></div>
           )}
@@ -246,8 +246,8 @@ export function App({ initial }: { initial?: Data }) {
             : result.length === 0
               ? <NoMatch options={wayOut(data.places, f)} onPick={(clear) => setF({ ...f, ...clear })} onReset={() => setF(DEFAULTS)} />
               : f.occasion === 'editor' && f.sort === 'best'
-                ? (Object.keys(EDITOR) as (keyof typeof EDITOR)[]).map((k) => ({ k, places: result.filter((p) => p.editor === k) })).filter((g) => g.places.length).map((g) => (
-                  <section key={g.k} className="group"><h2>{EDITOR[g.k]}</h2><List places={g.places} picked={picked} hover={hover} people={0} onHover={setHover} onPick={choose} /></section>))
+                ? (Object.keys(EDITOR) as (keyof typeof EDITOR)[]).map((k) => ({ k, places: result.filter((p) => p.editor === k).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)) })).filter((g) => g.places.length).map((g) => (
+                  <section key={g.k} className="group"><h2>{EDITOR[g.k]}</h2><List places={g.places} picked={picked} hover={hover} people={0} own onHover={setHover} onPick={choose} /></section>))
               : <List places={result} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
 
           {data && <footer>
@@ -284,12 +284,12 @@ export function App({ initial }: { initial?: Data }) {
   )
 }
 
-function EditorNote() {
+function EditorNote({ count }: { count?: number }) {
   return (
     <div className="note">
-      <h2>Don’t know where to eat? I do.</h2>
-      <p>I’m Gaurav. I’ve lived around JP Nagar and Jayanagar for the last 2 to 3 years, and this is the list I’d hand a friend. Pick one, go hungry, thank me later.</p>
-      <p>More coming soon.</p>
+      <h2>Eat like you live here.</h2>
+      <p>I’m Gaurav. I’ve lived around JP Nagar and Jayanagar for the last 2 to 3 years, and this is the list I’d hand a friend. Find your craving, go hungry, thank me later.</p>
+      <p>{count} places and counting.</p>
     </div>
   )
 }
@@ -309,7 +309,7 @@ function NoMatch({ options, onPick, onReset }: { options: ReturnType<typeof wayO
 }
 
 const PAGE = 40
-function List({ places, picked, hover, people, onHover, onPick }: { places: Place[]; picked?: string; hover?: string; people: number; onHover: (id?: string) => void; onPick: (id: string) => void }) {
+function List({ places, picked, hover, people, own, onHover, onPick }: { places: Place[]; picked?: string; hover?: string; people: number; own?: boolean; onHover: (id?: string) => void; onPick: (id: string) => void }) {
   const [shown, setShown] = useState(SSR ? Infinity : PAGE)
   const end = useRef<HTMLLIElement>(null)
   useEffect(() => setShown(PAGE), [places])
@@ -335,7 +335,7 @@ function List({ places, picked, hover, people, onHover, onPick }: { places: Plac
                   {p.diet && <DietMark diet={p.diet} />}
                   <span>{p.cuisines.slice(0, 2).join(', ')}</span>
                 </span>
-                {note && <span className="row-why">{note}</span>}
+                {own && p.says ? <span className="row-why says">{p.says}</span> : note && <span className="row-why">{note}</span>}
                 <span className="row-foot">{pp && <span><b>{rupees(people ? pp * people : pp)}</b> {people > 1 ? `for ${people}` : 'a head'}</span>}<span>{distanceText(p.km)}</span></span>
               </span>
             </button>
@@ -387,7 +387,7 @@ function Detail({ place: p, team, people, setPeople, onCopy, onClose }: { place:
           {hours && <div data-open={hours.open}><dt>Hours</dt><dd>{hours.text}</dd></div>}
           {p.alcohol !== undefined && <div><dt>Drinks</dt><dd>{p.alcohol ? 'Serves alcohol' : 'No alcohol'}</dd></div>}
           {p.vibes.length > 0 && <div><dt>Known for</dt><dd>{p.vibes.join(', ')}</dd></div>}
-          {p.editor && <div><dt>Gaurav’s pick</dt><dd>{EDITOR[p.editor]}</dd></div>}
+          {p.editor && <div><dt>Gaurav’s pick</dt><dd>{p.says ?? EDITOR[p.editor]}</dd></div>}
           {p.gem && <div><dt>Tip from</dt><dd><a href={p.gem} target="_blank" rel="noreferrer">{site(p.gem)}</a></dd></div>}
           {p.street && <div><dt>Address</dt><dd>{p.street}</dd></div>}
         </dl>

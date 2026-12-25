@@ -162,6 +162,7 @@ h2 { font-weight: 800; letter-spacing: -.015em; line-height: 1.02; text-wrap: ba
 .row-meta svg { flex: none; margin-top: -2px; }
 .row-meta > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row-why { margin-top: 3px; font-size: 15.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row-why.says { font-weight: 700; color: var(--ink); }
 .row-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 5px; font-size: 15.5px; line-height: 1.2; color: var(--soft); }
 .row-foot b { color: var(--ink); font-weight: 750; }
 .diet { flex: none; }

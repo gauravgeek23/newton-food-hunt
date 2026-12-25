@@ -41,7 +41,8 @@
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/332695/0.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/taaza-thindi-jayanagar-332695"
    },
-   "editor": "south"
+   "editor": "south",
+   "editor_rank": 1
   },
   {
    "osm_id": "w348257690",
@@ -446,7 +447,9 @@
    "photo": {
     "url": "https://b.zmtcdn.com/data/pictures/3/20955983/1779088335c73660bd-26bc-423a-bd4f-aaf923227895.png",
     "page": "https://www.district.in/dining/bangalore/dakshin-thindi-jayanagar-bangalore"
-   }
+   },
+   "editor": "south",
+   "editor_rank": 3
   },
   {
    "osm_id": "n4447090061",
@@ -528,7 +531,8 @@
     "url": "https://b.zmtcdn.com/data/pictures/4/20018604/85a4c257b0273cf2f37669aa98fb727b.jpg",
     "page": "https://www.district.in/dining/bangalore/the-rameshwaram-cafe-jp-nagar-bangalore"
    },
-   "editor": "south"
+   "editor": "south",
+   "editor_rank": 2
   },
   {
    "osm_id": "n9134314454",
@@ -592,9 +596,12 @@
     "source": "https://www.district.in/dining/bangalore/shivaji-military-hotel-since-1935-jayanagar-bangalore"
    },
    "photo": {
-    "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/330810/4833_Template New a398.jpg?width=818&height=450&mode=fit",
-    "page": "https://www.eazydiner.com/bengaluru/shivaji-military-hotel-jayanagar-330810"
-   }
+    "url": "https://b.zmtcdn.com/data/pictures/2/52752/b8ecc11223835623dceaf019c1f1d7ed.jpg",
+    "page": "https://www.district.in/dining/bangalore/shivaji-military-hotel-since-1935-jayanagar-bangalore"
+   },
+   "editor": "military",
+   "editor_rank": 1,
+   "editor_note": "For authentic military food"
   },
   {
    "osm_id": null,
@@ -1351,7 +1358,8 @@
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/706126/restaurant020250724101314.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/kalpaney-100ft-jp-nagar-outlet-ring-road-south-bengaluru-706126"
    },
-   "editor": "veg"
+   "editor": "veg",
+   "editor_rank": 2
   },
   {
    "osm_id": null,
@@ -1403,7 +1411,8 @@
    "order": [],
    "why": "Adda-style bar with Kolkata Park Street food and cocktails, well rated",
    "vibes": [
-    "Good for groups"
+    "Good for groups",
+    "Dance floor"
    ],
    "check": false,
    "key": 42,
@@ -1418,7 +1427,10 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/700115/restaurant020241126085710.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/jollygunj-jp-nagar-south-bengaluru-700115"
-   }
+   },
+   "editor": "dance",
+   "editor_rank": 1,
+   "editor_note": "The best for dancing and a DJ night"
   },
   {
    "osm_id": null,
@@ -2068,7 +2080,10 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/691371/restaurant06a577d0e12ad5.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/shokudo-japanese-and-pan-asian-restaurant-jayanagar-south-bengaluru-691371"
-   }
+   },
+   "editor": "asian",
+   "editor_rank": 3,
+   "editor_note": "For hardcore Asian food"
   },
   {
    "osm_id": null,
@@ -2141,7 +2156,10 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/687240/restaurant420251211070838.jpeg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/yuki-pan-asian-kitchen-and-bar-jp-nagar-south-bengaluru-687240/reviews"
-   }
+   },
+   "editor": "asian",
+   "editor_rank": 1,
+   "editor_note": "The one for Indian taste buds"
   },
   {
    "osm_id": "n12118862843",
@@ -2251,7 +2269,10 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/691055/restaurant020231006043522.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/taiki-jp-nagar-south-bengaluru-691055/reviews"
-   }
+   },
+   "editor": "asian",
+   "editor_rank": 2,
+   "editor_note": "For hardcore Asian food"
   },
   {
    "osm_id": null,
@@ -2742,7 +2763,9 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/703951/restaurant420250426100830.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/indian-biere-house-jp-nagar-south-bengaluru-703951"
-   }
+   },
+   "editor": "brew",
+   "editor_rank": 3
   },
   {
    "osm_id": "n14144008301",
@@ -2912,7 +2935,9 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/696916/restaurant020240718044415.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/the-palms-brew-and-kitchen-jp-nagar-south-bengaluru-696916"
-   }
+   },
+   "editor": "brew",
+   "editor_rank": 2
   },
   {
    "osm_id": null,
@@ -2989,7 +3014,9 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/669770/restaurant020191128084758.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/brahma-brews-jp-nagar-south-bengaluru-669770"
-   }
+   },
+   "editor": "brew",
+   "editor_rank": 1
   },
   {
    "osm_id": "n12290419101",
@@ -3030,7 +3057,8 @@
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/662447/restaurant020250213054114.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/the-pump-house-jp-nagar-south-bengaluru-662447"
    },
-   "editor": "party"
+   "editor": "party",
+   "editor_rank": 2
   },
   {
    "osm_id": null,
@@ -3570,7 +3598,9 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/group/7743/menu020260309103514.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/the-kind-roastery-and-brew-room-jp-nagar-jp-nagar-south-bengaluru-712289"
-   }
+   },
+   "editor": "coffee",
+   "editor_rank": 3
   },
   {
    "osm_id": "n13168786890",
@@ -3765,7 +3795,9 @@
    "photo": {
     "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/group/1510/0.jpg?width=818&height=450&mode=fit",
     "page": "https://www.eazydiner.com/bengaluru/corner-house-ice-cream-jayanagar-334996/reviews"
-   }
+   },
+   "editor": "sweet",
+   "editor_rank": 1
   },
   {
    "osm_id": "n11277885673",
@@ -3976,7 +4008,8 @@
     "url": "https://b.zmtcdn.com/data/pictures/9/20955989/3522b21202623cb80dd9da969a7023c5.jpg",
     "page": "https://www.district.in/dining/bangalore/phurr-jayanagar-bangalore"
    },
-   "editor": "veg"
+   "editor": "veg",
+   "editor_rank": 1
   },
   {
    "key": 128,
@@ -4053,7 +4086,8 @@
     "url": "https://b.zmtcdn.com/data/pictures/4/20473034/4f0abb872c9db8522d66839e046c8e0e.jpg",
     "page": "https://www.district.in/dining/bangalore/154-breakfast-club-jp-nagar-bangalore"
    },
-   "editor": "brunch"
+   "editor": "brunch",
+   "editor_rank": 1
   },
   {
    "key": 130,
@@ -4277,7 +4311,9 @@
    "photo": {
     "url": "https://b.zmtcdn.com/data/pictures/5/20801585/e308fdaabd87f22dd68f4a1782ec2a83.jpg",
     "page": "https://www.district.in/dining/bangalore/the-scene-craft-kitchen-bar-jp-nagar-bangalore"
-   }
+   },
+   "editor": "party",
+   "editor_rank": 3
   },
   {
    "key": 136,
@@ -4548,7 +4584,10 @@
    "photo": {
     "url": "https://b.zmtcdn.com/data/pictures/4/21747324/c0823c802bbbafc73eac52aef9d8d5ad.jpg",
     "page": "https://www.district.in/dining/bangalore/block-two-coffee-jayanagar-bangalore"
-   }
+   },
+   "editor": "coffee",
+   "editor_rank": 2,
+   "editor_note": "I really love this one"
   },
   {
    "key": 143,
@@ -4678,7 +4717,14 @@
    "gem": "https://cafeblr.com/",
    "evidence": "Own site: Mon-Thu 9 AM-10 PM, Fri-Sun 8 AM-11 PM",
    "website": "https://dripanddropcoffee.in/",
-   "instagram": "dripanddropcoffee"
+   "instagram": "dripanddropcoffee",
+   "editor": "coffee",
+   "editor_rank": 1,
+   "editor_note": "I really love this one",
+   "photo": {
+    "url": "https://www.designpataki.com/wp-content/uploads/2024/12/Copy-of-IMG_1951-755x1024.jpeg",
+    "page": "https://www.designpataki.com/brewed-to-perfection-5-coffee-houses-in-bengaluru-blending-art-culture/"
+   }
   },
   {
    "key": 147,
@@ -5903,7 +5949,8 @@
    "price_source": "https://www.district.in/dining/bangalore/benedicts-jp-nagar-bangalore",
    "rating_source": "https://www.district.in/dining/bangalore/benedicts-jp-nagar-bangalore",
    "evidence": "https://www.district.in/dining/bangalore/benedicts-jp-nagar-bangalore",
-   "editor": "brunch"
+   "editor": "brunch",
+   "editor_rank": 2
   },
   {
    "osm_id": null,
@@ -5938,7 +5985,9 @@
    "price_source": "https://www.district.in/dining/bangalore/bobs-bar-1-jp-nagar-bangalore",
    "rating_source": "https://www.district.in/dining/bangalore/bobs-bar-1-jp-nagar-bangalore",
    "evidence": "https://www.district.in/dining/bangalore/bobs-bar-1-jp-nagar-bangalore",
-   "editor": "party"
+   "editor": "party",
+   "editor_rank": 1,
+   "editor_note": "All-time gold. My all-time favourite"
   },
   {
    "osm_id": null,
@@ -5972,7 +6021,43 @@
    "price_source": "https://www.district.in/dining/bangalore/si-nonnas-the-original-sourdough-pizza-jp-nagar-bangalore",
    "rating_source": "https://www.district.in/dining/bangalore/si-nonnas-the-original-sourdough-pizza-jp-nagar-bangalore",
    "evidence": "https://www.district.in/dining/bangalore/si-nonnas-the-original-sourdough-pizza-jp-nagar-bangalore",
-   "editor": "pizza"
+   "editor": "pizza",
+   "editor_rank": 1,
+   "editor_note": "Unmatched"
+  },
+  {
+   "osm_id": null,
+   "area": "JP Nagar",
+   "diet": null,
+   "alcohol": false,
+   "order": [],
+   "vibes": [],
+   "check": false,
+   "key": 182,
+   "name": "Harley's Fine Baking",
+   "address": "1316, 9th Main Road, 2nd Phase, JP Nagar, above Central Bank",
+   "cuisines": [
+    "Bakery & desserts",
+    "Cafe"
+   ],
+   "cost_for_two": 900,
+   "rating": 4.7,
+   "rating_count": 4097,
+   "why": "Bakery and dessert cafe, rated 4.7 by thousands of diners",
+   "phone": "+917861004444",
+   "at": {
+    "lat": 12.9105385,
+    "lon": 77.5893548
+   },
+   "photo": {
+    "url": "https://dt4l9bx31tioh.cloudfront.net/eazymedia/restaurant/702746/restaurant020250313100622.jpeg?width=818&height=450&mode=fit",
+    "page": "https://www.eazydiner.com/bengaluru/harleys-fine-baking-jp-nagar-south-bengaluru-702746"
+   },
+   "price_source": "https://www.swiggy.com/restaurants/bangalore/jp-nagar/harley-s-fine-baking-883474/dineout",
+   "rating_source": "https://www.eazydiner.com/bengaluru/harleys-fine-baking-jp-nagar-south-bengaluru-702746",
+   "evidence": "https://www.eazydiner.com/bengaluru/harleys-fine-baking-jp-nagar-south-bengaluru-702746",
+   "editor": "sweet",
+   "editor_rank": 2
   }
  ]
 }

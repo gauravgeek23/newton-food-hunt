@@ -30,7 +30,7 @@ The build is a static site with relative paths, so any static host works, at a d
 | `team` | Whether it suits 8 to 20 people at `lunch` and `dinner` (`null` is no evidence), with a `note` and `source`. This drives the team filters |
 | `closed` | Shut, with the reason. Keeps the place off the map and stops it being added again |
 | `gem` | Link to the write-up that recommends it. Shown in the listing as "Tip from" |
-| `editor` | Puts the place on Gaurav's list, under Editor's picks: `veg`, `brunch`, `south`, `pizza` or `party`. The headings are `EDITOR` in `src/lib.ts` |
+| `editor` | Puts the place on Gaurav's list, under Editor's picks: one of the sections in `EDITOR` in `src/lib.ts`. `editor_rank` is its place in the section and `editor_note` is Gaurav's own line on it |
 | `instagram` | The restaurant's own account, without the @. The listing links to it |
 | `photo` | `url` of the preview image a listing page publishes, and that `page`. Shown from the source with a credit, never copied here |
 | `check` | No recent proof that it is still open. The app tells people to call first |

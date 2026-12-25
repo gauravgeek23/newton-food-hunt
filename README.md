@@ -27,7 +27,13 @@ The build is a static site with relative paths, so any static host works, at a d
 | `diet` | `veg` is pure vegetarian, `both` serves non-veg, `null` is not confirmed |
 | `alcohol` | `true`, `false`, or `null` when not confirmed |
 | `rating`, `cost_for_two` | As shown by the listing site in the matching `_source` field |
-| `check` | A listing site showed it as closed. The app tells people to call first |
+| `team` | Whether it suits 8 to 20 people at `lunch` and `dinner` (`null` is no evidence), with a `note` and `source`. This drives the team filters |
+| `closed` | Shut, with the reason. Keeps the place off the map and stops it being added again |
+| `gem` | Link to the write-up that recommends it. Shown in the listing as "Tip from" |
+| `editor` | Puts the place on Gaurav's list, under Editor's picks: `veg`, `brunch`, `south`, `pizza` or `party`. The headings are `EDITOR` in `src/lib.ts` |
+| `instagram` | The restaurant's own account, without the @. The listing links to it |
+| `photo` | `url` of the preview image a listing page publishes, and that `page`. Shown from the source with a credit, never copied here |
+| `check` | No recent proof that it is still open. The app tells people to call first |
 
 Things to know before relying on it:
 
@@ -38,6 +44,8 @@ Things to know before relying on it:
 ## How the filters work
 
 People tend to pick the kind of food first, then rule places out on area, price and reviews, and groups start from the occasion. So the occasion row comes first, the pills under it cover the usual deal-breakers, and everything else is in the filter panel. Each option shows how many places it would leave, search understands phrases like "pure veg under 300", and an empty result offers the one filter to drop.
+
+"Find your best pick" asks what you want, who is coming, how far you will go and any must-haves, then suggests two places at a time. The rules are in `src/pick.ts`. If nothing fits, it eases one answer at a time and says so, but never pure veg. Places marked `check` are never suggested.
 
 ## Map tiles
 

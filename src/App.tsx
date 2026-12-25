@@ -1,10 +1,11 @@
-import { Box, Building2, Check, ChevronDown, Clock, Copy, Dices, ExternalLink, Footprints, Globe, Info, Layers, LocateFixed, Map as MapIcon, MapPin, Minus, Moon, Navigation, Phone, Plus, Satellite, Search, SlidersHorizontal, Sparkles, Star, TriangleAlert, UtensilsCrossed, Wallet, Wine, X } from 'lucide-react'
+import { Box, Building2, Check, ChevronDown, Layers, LocateFixed, Map as MapIcon, Minus, Moon, Navigation, Plus, Satellite, Search, TriangleAlert, X } from 'lucide-react'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { CHEAP, DEFAULTS, KINDS, MAX_BUDGET, OCCASIONS, applied, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, understand, walkMinutes, wayOut, type Filters, type Place } from './lib'
+import { CHEAP, DEFAULTS, EDITOR, KINDS, MAX_BUDGET, OCCASIONS, applied, directionsUrl, distanceText, fromParams, openState, perHead, reviewsUrl, rupees, search, toParams, understand, walkMinutes, wayOut, type Filters, type Place } from './lib'
+import { Finder } from './finder'
 import { FilterPanel, type Facet } from './filters'
 import { FoodMap, type View } from './map'
 import { Logo } from './logo'
-import { Count, DietMark, KIND_ICON, OCCASION_ICON, Stepper, reduced } from './ui'
+import { Count, DietMark, Photo, Stepper, reduced } from './ui'
 import { phone, useDismiss, useSheet, type Snap } from './sheet'
 
 const start = fromParams(location.hash.slice(1))
@@ -23,11 +24,10 @@ export function App() {
   const [f, setF] = useState<Filters>(start.filters)
   const [people, setPeople] = useState(() => Math.min(60, Math.max(1, read('hunt.people', 6))))
   const [view, setView] = useState<View>(() => read<View>('hunt.map', 'map'))
-  const [tilted, setTilted] = useState(true)
+  const [tilted, setTilted] = useState(false)
   const [picked, setPicked] = useState(start.place)
   const [hover, setHover] = useState<string>()
-  const [spin, setSpin] = useState<{ place: Place; n: number }>()
-  const [won, setWon] = useState<string>()
+  const [finding, setFinding] = useState(false)
   const [toast, setToast] = useState<{ text: string; n: number }>()
   const [mapError, setMapError] = useState<string>()
   const [facet, setFacet] = useState<Facet>()
@@ -38,12 +38,13 @@ export function App() {
   const map = useRef<FoodMap>(null)
   const panel = useRef<HTMLElement>(null)
   const query = useRef<HTMLInputElement>(null)
-  const spinning = useRef(0)
   const facetOpen = useRef(false)
   facetOpen.current = !!facet
+  const findingOpen = useRef(false)
+  findingOpen.current = finding
 
   const set = useCallback((patch: Partial<Filters>) => {
-    if (!('sort' in patch)) { setPicked(undefined); setWon(undefined) }
+    if (!('sort' in patch)) setPicked(undefined)
     setF((x) => ({ ...x, ...patch }))
   }, [])
   const say = useCallback((text: string) => setToast((t) => ({ text, n: (t?.n ?? 0) + 1 })), [])
@@ -58,8 +59,7 @@ export function App() {
   }, [])
   useEffect(loadPlaces, [loadPlaces])
 
-  const stopSpin = useCallback(() => { clearTimeout(spinning.current); setSpin(undefined) }, [])
-  const choose = useCallback((id?: string) => { stopSpin(); if (id) setFacet(undefined); setWon(undefined); setPicked(id) }, [stopSpin])
+  const choose = useCallback((id?: string) => { if (id) { setFacet(undefined); setFinding(false) } setPicked(id) }, [])
 
   // The map lives outside React. It is created once and told about changes.
   useEffect(() => {
@@ -67,7 +67,7 @@ export function App() {
       onPick: (id) => choose(id), onHover: setHover, onEmpty: () => choose(undefined), onError: setMapError,
     })
     map.current = m
-    m.padding = phone() ? { top: 20, right: 0, bottom: innerHeight * 0.54, left: 0 } : { top: 0, right: 0, bottom: 0, left: 420 }
+    m.padding = phone() ? { top: 20, right: 0, bottom: innerHeight * 0.54, left: 0 } : { top: 0, right: 0, bottom: 90, left: 420 }
     return () => { m.destroy(); map.current = null }
     // eslint-disable-next-line
   }, [])
@@ -80,7 +80,7 @@ export function App() {
   }, [view])
   useEffect(() => { map.current?.setPlaces(result) }, [result])
   // A new kind of search moves the map to its results, once typing has paused.
-  const what = [f.q, f.occasion, f.diet, f.drinks, f.cuisines, f.areas, f.vibes, f.rating].join('~')
+  const what = [f.q, f.occasion, f.kinds, f.diet, f.drinks, f.cuisines, f.areas, f.vibes, f.rating].join('~')
   const framed = useRef<string>(undefined)
   useEffect(() => {
     if (!data || framed.current === what) return
@@ -88,24 +88,23 @@ export function App() {
     const t = setTimeout(() => {
       framed.current = what
       if (!first) map.current?.frame(result)
-      else if (!start.place) map.current?.intro(result)
+      else if (!start.place) map.current?.frame(result)
     }, first ? 0 : 320)
     return () => clearTimeout(t)
     // eslint-disable-next-line
   }, [what, data, result])
   useEffect(() => {
-    if (spin) { map.current?.setFocus(spin.place); return }
     const h = hover ? byId.get(hover) : undefined
-    if (h && h.id !== picked) map.current?.setFocus(h)
-    else map.current?.setFocus(place, true)
-  }, [hover, place, picked, spin, byId])
+    map.current?.setFocus(place)
+    map.current?.setHover(h && h.id !== picked ? h : undefined)
+  }, [hover, place, picked, byId])
   useEffect(() => {
     const m = map.current
     if (!m) return
     const wide = innerWidth >= 1100
     m.padding = phone()
-      ? { top: 20, right: 0, bottom: place ? innerHeight * 0.55 : snap === 'low' ? 132 : innerHeight * 0.54, left: 0 }
-      : { top: 0, right: 0, bottom: 0, left: place && wide ? 800 : 420 }
+      ? { top: 20, right: 0, bottom: place ? innerHeight * 0.68 : snap === 'low' ? 132 : innerHeight * 0.54, left: 0 }
+      : { top: 0, right: 0, bottom: 90, left: place && wide ? 800 : 420 }
     if (place) m.flyTo(place)
     // eslint-disable-next-line
   }, [place])
@@ -124,7 +123,7 @@ export function App() {
     const key = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLInputElement && e.target.type === 'search'
       if (e.key === '/' && !typing) { e.preventDefault(); query.current?.focus() }
-      if (e.key === 'Escape') { if (typing) (e.target as HTMLElement).blur(); else if (facetOpen.current) setFacet(undefined); else choose(undefined) }
+      if (e.key === 'Escape') { if (typing) (e.target as HTMLElement).blur(); else if (findingOpen.current) setFinding(false); else if (facetOpen.current) setFacet(undefined); else choose(undefined) }
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
@@ -139,29 +138,8 @@ export function App() {
     return copy([
       `${p.name}, ${p.area}`,
       [p.rating && `Rated ${p.rating}`, pp && `about ${rupees(pp)} a head`, `${distanceText(p.km)} from the office`].filter(Boolean).join(', '),
-      p.why, `Directions: ${directionsUrl(p)}`, `On the food map: ${linkTo(toParams(DEFAULTS, p.id))}`,
+      p.why, `Directions: ${directionsUrl(p)}`, `On Newton Food Hunt: ${linkTo(toParams(DEFAULTS, p.id))}`,
     ].filter(Boolean).join('\n'), 'Copied. Paste it in Slack')
-  }
-
-  // "Decide for us": names flick past, slowing down, until one sign is left hanging.
-  const decide = () => {
-    stopSpin()
-    setPicked(undefined)
-    setWon(undefined)
-    const open = result.filter((p) => !p.check)
-    const pool = open.length ? open : result
-    if (!pool.length) return
-    const winner = pool[Math.floor(Math.random() * pool.length)]
-    const land = () => { setSpin(undefined); setPicked(winner.id); setWon(winner.id) }
-    if (reduced() || pool.length === 1) { land(); return }
-    if (phone()) setSnap('low')
-    const steps = 16
-    const tick = (n: number) => {
-      if (n === steps) { spinning.current = window.setTimeout(land, 420); setSpin({ place: winner, n }); return }
-      setSpin({ place: pool[Math.floor(Math.random() * pool.length)], n })
-      spinning.current = window.setTimeout(() => tick(n + 1), 55 + 210 * (n / steps) ** 3)
-    }
-    tick(0)
   }
 
   const locate = () => {
@@ -175,19 +153,19 @@ export function App() {
   const pickOccasion = (occasion: Filters['occasion']) => {
     // Cheap & good sets the slider, and moving on puts it back unless they have changed it.
     const budget = occasion === 'cheap' ? Math.min(f.budget, CHEAP) : f.occasion === 'cheap' && f.budget === CHEAP ? MAX_BUDGET : f.budget
-    set({ occasion, budget })
+    // Every tab opens on its top rated places, whatever the last one was sorted by.
+    set({ occasion, budget, sort: 'best' })
   }
-  const openFacet = (x: Facet) => { setPicked(undefined); setFacet(facet === x ? undefined : x) }
+  const openFacet = (x: Facet) => { setPicked(undefined); setFinding(false); setFacet(facet === x ? undefined : x) }
   const now = OCCASIONS.find((o) => o.id === f.occasion)!
   const on = applied(f)
   const onFor = (key: string) => on.find((x) => x.key === key)
   const heard = useMemo(() => understand(later.q).labels, [later.q])
   const drag = useSheet(panel, snap, setSnap)
-  const PILLS: { id: Facet; label: string; Icon?: typeof MapIcon }[] = [
-    { id: 'areas', label: 'Area', Icon: MapPin }, { id: 'diet', label: 'Veg / non-veg' }, { id: 'cuisines', label: 'Cuisine', Icon: UtensilsCrossed }, { id: 'drinks', label: 'Drinks', Icon: Wine },
-    { id: 'budget', label: 'Budget', Icon: Wallet }, { id: 'rating', label: 'Rating', Icon: Star },
+  const PILLS: { id: Facet; label: string }[] = [
+    { id: 'diet', label: 'Veg' }, { id: 'cuisines', label: 'Cuisine' }, { id: 'budget', label: 'Budget' }, { id: 'areas', label: 'Area' },
   ]
-  const others = on.filter((x) => !PILLS.some((p) => p.id === x.key)).length
+  const others = on.filter((x) => x.key !== 'kinds' && !PILLS.some((p) => p.id === x.key)).length
 
   return (
     <div className="app" data-detail={!!place} data-snap={snap}>
@@ -196,8 +174,7 @@ export function App() {
       <aside ref={panel} className="panel" aria-label="Find a place">
         <header className="board" {...drag}>
           <span className="grab" aria-hidden />
-          <h1><Logo /></h1>
-          <p>Good food in Jayanagar and JP Nagar</p>
+          <div className="brand"><h1><Logo /></h1><p>The food map for everyone at Newton School and Newton School of Technology</p></div>
           <div className="search">
             <Search size={18} aria-hidden />
             <input ref={query} type="search" enterKeyHint="search" autoComplete="off" placeholder="Try “pure veg under 300”" aria-label="Search by dish, cuisine, price or name" value={f.q}
@@ -207,33 +184,37 @@ export function App() {
         </header>
 
         <div className="scroll">
-          {heard.length > 0 && <p className="heard"><Sparkles size={16} aria-hidden /><span>Looking for {heard.map((x) => <b key={x}>{x}</b>)}</span></p>}
+          {heard.length > 0 && <p className="heard"><span>Looking for {heard.map((x) => <b key={x}>{x}</b>)}</span></p>}
           <div className="moods" role="group" aria-label="What is the plan?">
             {OCCASIONS.map((o) => {
-              const Icon = OCCASION_ICON[o.id]
               return (
                 <button key={o.id} type="button" className="mood" aria-pressed={f.occasion === o.id} onClick={(e) => { pickOccasion(o.id); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }) }}>
-                  <span className="mood-plate"><Icon size={22} aria-hidden /></span>{o.label}
+                  {o.label}
                 </button>
               )
             })}
           </div>
-          <p className="hint">{now.hint}</p>
+          {f.occasion === 'editor' ? <EditorNote /> : f.occasion !== 'all' && <p className="hint">{now.hint}</p>}
           {isTeam(f) && (
             <div className="team"><span>People coming</span><Stepper value={people} min={1} max={60} onChange={setPeople} label="People coming" /></div>
           )}
 
           <div className="stick">
+            <div className="kinds" role="group" aria-label="Type of place">
+              {(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((k) => (
+                <button key={k} type="button" aria-pressed={f.kinds.includes(k)} style={{ '--paint': view === 'night' ? KINDS[k].glow : KINDS[k].color } as React.CSSProperties}
+                  onClick={() => set({ kinds: f.kinds.includes(k) ? f.kinds.filter((x) => x !== k) : [...f.kinds, k] })}>{KINDS[k].many}</button>
+              ))}
+            </div>
             <div className="pills" role="group" aria-label="Filters">
               <button type="button" className="pill all" aria-expanded={facet === 'all'} data-on={others > 0} onClick={() => openFacet('all')}>
-                <SlidersHorizontal size={16} aria-hidden /> Filters{on.length > 0 && <span className="badge">{on.length}</span>}
+                Filters{on.length > 0 && <span className="badge">{on.length}</span>}
               </button>
-              {PILLS.map(({ id, label, Icon }) => {
+              {PILLS.map(({ id, label }) => {
                 const x = onFor(id)
                 return (
                   <span key={id} className="pill-wrap" data-on={!!x}>
                     <button type="button" className="pill" aria-expanded={facet === id} onClick={() => openFacet(id)}>
-                      {id === 'diet' ? <DietMark diet={f.diet === 'both' ? 'both' : 'veg'} label={false} /> : Icon && <Icon size={15} aria-hidden />}
                       {x?.label ?? label}
                     </button>
                     {x && <button type="button" className="pill-x" aria-label={`Remove ${x.label}`} onClick={() => set(x.clear)}><X size={15} aria-hidden /></button>}
@@ -243,7 +224,7 @@ export function App() {
             </div>
             <div className="results-bar">
               <p role="status"><strong><Count value={result.length} /></strong> {result.length === 1 ? 'place' : 'places'}</p>
-              {on.length > 0 && <button type="button" className="clear" onClick={() => setF({ ...DEFAULTS, occasion: f.occasion === 'cheap' ? 'all' : f.occasion, q: f.q, sort: f.sort })}>Clear filters</button>}
+              {on.length > 0 && <button type="button" className="clear" onClick={() => setF({ ...DEFAULTS, occasion: f.occasion === 'cheap' ? 'all' : f.occasion, q: f.q })}>Clear filters</button>}
               <label className="sort"><span className="sr">Sort by</span>
                 <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>
                   <option value="best">Top rated</option><option value="near">Nearest</option><option value="cheap">Cheapest</option>
@@ -254,24 +235,30 @@ export function App() {
           {failed ? <Empty title="The places did not load" action="Try again" onAction={loadPlaces}>Check your connection.</Empty>
             : !data ? <ul className="list" aria-label="Loading places">{Array.from({ length: 6 }, (_, i) => <li key={i} className="bone" />)}</ul>
             : result.length === 0
-              ? <NoMatch options={wayOut(data.places, f)} onPick={(clear) => setF({ ...f, ...clear })} onReset={() => setF({ ...DEFAULTS, sort: f.sort })} />
+              ? <NoMatch options={wayOut(data.places, f)} onPick={(clear) => setF({ ...f, ...clear })} onReset={() => setF(DEFAULTS)} />
+              : f.occasion === 'editor' && f.sort === 'best'
+                ? (Object.keys(EDITOR) as (keyof typeof EDITOR)[]).map((k) => ({ k, places: result.filter((p) => p.editor === k) })).filter((g) => g.places.length).map((g) => (
+                  <section key={g.k} className="group"><h2>{EDITOR[g.k]}</h2><List places={g.places} picked={picked} hover={hover} people={0} onHover={setHover} onPick={choose} /></section>))
               : <List places={result} picked={picked} hover={hover} people={isTeam(f) ? people : 0} onHover={setHover} onPick={choose} />}
 
           {data && <footer>
-            <p>{data.places.length} places picked on ratings and local write-ups, checked in {new Date(data.checked).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}. Prices are half of the listed cost for two, so treat them as a guide. Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
+            <p>{data.places.length} places in Jayanagar and JP Nagar, picked on ratings and local write-ups, checked in {new Date(data.checked).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}. Prices are half of the listed cost for two, so treat them as a guide. Map data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
           </footer>}
         </div>
       </aside>
 
-      {data && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q, sort: f.sort })} />}
-      {!place && !facet && <button type="button" className="decide" onClick={decide} disabled={!result.length || !!spin}><Dices size={20} aria-hidden /> Decide for us</button>}
+      {data && <FilterPanel facet={facet} f={f} all={data.places} count={result.length} set={set} onClose={() => setFacet(undefined)} onClear={() => set({ ...DEFAULTS, occasion: f.occasion, q: f.q })} />}
+      {!place && !facet && <button type="button" className="decide" data-open={finding} aria-expanded={finding} onClick={() => setFinding(true)} disabled={!data}>Find your best pick</button>}
+      {data && <Finder open={finding} all={data.places} onClose={() => setFinding(false)} onPick={choose} />}
 
-      {place && <Detail key={place.id} place={place} won={won === place.id} people={people} setPeople={setPeople} onCopy={() => copyPlace(place)} onClose={() => choose(undefined)} onAgain={decide} />}
+      {place && <Detail key={place.id} place={place} team={isTeam(f)} people={people} setPeople={setPeople} onCopy={() => copyPlace(place)} onClose={() => choose(undefined)} />}
 
       <div className="views" role="group" aria-label="Map view" data-open={layers}>
         <span className="views-thumb" aria-hidden style={{ transform: `translateX(${VIEWS.findIndex((v) => v.id === view) * 100}%)` }} />
         {VIEWS.map(({ id, label, Icon }) => <button key={id} type="button" aria-pressed={view === id} onClick={() => { setView(id); setLayers(false) }}><Icon size={17} aria-hidden />{label}</button>)}
       </div>
+
+      <ul className="key" aria-label="What the pin colours mean">{(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((k) => <li key={k} style={{ '--paint': view === 'night' ? KINDS[k].glow : KINDS[k].color } as React.CSSProperties}>{KINDS[k].many}</li>)}</ul>
 
       <div className="controls">
         <button type="button" className="ctl layers" aria-label="Map view" aria-expanded={layers} onClick={() => setLayers(!layers)}><Layers size={20} aria-hidden /></button>
@@ -282,14 +269,18 @@ export function App() {
         <button type="button" className="ctl" aria-label="Show where I am" title="Show where I am" onClick={locate}><LocateFixed size={20} aria-hidden /></button>
       </div>
 
-      {spin && <div className="spin" role="status" aria-label="Choosing a place">
-        <div className="sign spin-sign" style={{ '--paint': KINDS[spin.place.kind].color } as React.CSSProperties}>
-          <strong key={spin.n}>{spin.place.name}</strong><span>{spin.place.area}, {distanceText(spin.place.km)}</span>
-        </div>
-      </div>}
-
       {mapError && <p className="map-error" role="alert"><TriangleAlert size={17} aria-hidden /> {mapError}</p>}
       <div className="toasts" aria-live="polite">{toast && <p key={toast.n} className="toast"><Check size={16} strokeWidth={3} aria-hidden /> {toast.text}</p>}</div>
+    </div>
+  )
+}
+
+function EditorNote() {
+  return (
+    <div className="note">
+      <h2>Don’t know where to eat? I do.</h2>
+      <p>I’m Gaurav. I’ve lived around JP Nagar and Jayanagar for the last 2 to 3 years, and this is the list I’d hand a friend. Pick one, go hungry, thank me later.</p>
+      <p>More coming soon.</p>
     </div>
   )
 }
@@ -322,22 +313,22 @@ function List({ places, picked, hover, people, onHover, onPick }: { places: Plac
   return (
     <ul className="list">
       {places.slice(0, shown).map((p) => {
-        const Icon = KIND_ICON[p.kind]
         const pp = perHead(p)
+        const note = people && p.team ? p.team.note : p.why
         return (
           <li key={p.id} className="row" data-on={p.id === picked} data-hover={p.id === hover} onMouseEnter={() => onHover(p.id)} onMouseLeave={() => onHover(undefined)}>
             <button type="button" className="row-main" onClick={() => onPick(p.id)} aria-current={p.id === picked || undefined}>
-              <span className="tile" style={{ '--paint': KINDS[p.kind].color } as React.CSSProperties}><Icon size={18} aria-hidden />{p.rating && <b><span className="sr">Rated </span>{p.rating.toFixed(1)}</b>}</span>
+              <Photo place={p} />
               <span className="row-text">
                 <span className="row-name">{p.name}</span>
                 <span className="row-meta">
+                  {p.rating && <b><span className="sr">Rated </span>{p.rating.toFixed(1)}</b>}
                   {p.diet && <DietMark diet={p.diet} />}
-                  {p.alcohol && <Wine size={15} aria-label="Serves alcohol" />}
-                  <span>{p.cuisines.slice(0, 3).join(', ')}</span>
+                  <span>{p.cuisines.slice(0, 2).join(', ')}</span>
                 </span>
-                {p.why && <span className="row-why">{p.why}</span>}
+                {note && <span className="row-why">{note}</span>}
+                <span className="row-foot">{pp && <span><b>{rupees(people ? pp * people : pp)}</b> {people > 1 ? `for ${people}` : 'a head'}</span>}<span>{distanceText(p.km)}</span></span>
               </span>
-              <span className="row-price">{pp ? <><b>{rupees(people ? pp * people : pp)}</b><small>{people ? `for ${people}` : 'a head'}</small></> : null}<small className="row-area">{p.area}</small></span>
             </button>
           </li>
         )
@@ -347,79 +338,63 @@ function List({ places, picked, hover, people, onHover, onPick }: { places: Plac
   )
 }
 
-function Detail({ place: p, won, people, setPeople, onCopy, onClose, onAgain }: { place: Place; won: boolean; people: number; setPeople: (n: number) => void; onCopy: () => Promise<boolean>; onClose: () => void; onAgain: () => void }) {
+function Detail({ place: p, team, people, setPeople, onCopy, onClose }: { place: Place; team: boolean; people: number; setPeople: (n: number) => void; onCopy: () => Promise<boolean>; onClose: () => void }) {
   const [copied, setCopied] = useState(false)
   const card = useRef<HTMLElement>(null)
-  const burst = useRef<HTMLDivElement>(null)
   const pp = perHead(p)
   const hours = openState(p)
-  const source = p.src ? new URL(p.src).hostname.replace(/^www\./, '') : undefined
   const swipe = useDismiss(card, onClose)
-
-  useEffect(() => {
-    const el = burst.current
-    if (!won || !el || reduced()) return
-    const colors = ['#ffb81c', '#ffffff', '#e5484d', '#5a9e3a', '#1f5eff']
-    for (let i = 0; i < 26; i++) {
-      const bit = document.createElement('i')
-      bit.style.background = colors[i % colors.length]
-      el.append(bit)
-      const a = (i / 26) * Math.PI * 2
-      const far = 70 + Math.random() * 110
-      bit.animate([
-        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
-        { transform: `translate(${Math.cos(a) * far}px, ${Math.sin(a) * far * 0.7 - 30}px) rotate(${200 + i * 20}deg)`, opacity: 1, offset: 0.55 },
-        { transform: `translate(${Math.cos(a) * far * 1.15}px, ${Math.sin(a) * far * 0.7 + 90}px) rotate(${420 + i * 30}deg)`, opacity: 0 },
-      ], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }).onfinish = () => bit.remove()
-    }
-    return () => el.replaceChildren()
-  }, [won])
 
   return (
     <article ref={card} className="detail" aria-label={p.name}>
-      <div className="sign" style={{ '--paint': KINDS[p.kind].color } as React.CSSProperties} {...swipe}>
+      <div className="hero" data-bare={!p.img} {...swipe}>
         <span className="grab" aria-hidden />
-        <div ref={burst} className="burst" aria-hidden />
-        <button type="button" className="sign-close" aria-label="Close" onClick={onClose}><X size={19} aria-hidden /></button>
-        {p.kn && p.kn !== p.name && <span className="sign-kn" lang="kn">{p.kn}</span>}
-        <h2>{p.name}</h2>
-        <span className="sign-kind">{p.cuisines.slice(0, 3).join(', ') || KINDS[p.kind].label} in {p.area}</span>
+        <Photo place={p} big />
+        <button type="button" className="sign-close" aria-label="Close" onClick={onClose}><X size={22} aria-hidden /></button>
       </div>
       <div className="detail-body">
-        {won && <div className="won"><strong>That settles it.</strong><button type="button" className="btn" onClick={onAgain}><Dices size={16} aria-hidden /> Spin again</button></div>}
-        {(p.rating || p.diet || p.alcohol !== undefined) && <div className="marks">
-          {p.rating && <span><Star size={17} className="gold" aria-hidden /><b>{p.rating.toFixed(1)}</b>{p.votes ? ` from ${p.votes.toLocaleString('en-IN')}` : ''}</span>}
-          {p.diet && <span><DietMark diet={p.diet} label={false} />{p.diet === 'veg' ? 'Pure veg' : 'Veg and non-veg'}</span>}
-          {p.alcohol !== undefined && <span><Wine size={17} aria-hidden />{p.alcohol ? 'Serves alcohol' : 'No alcohol'}</span>}
-        </div>}
-        {p.why && <p className="why">{p.why}</p>}
-        {pp ? (
+        <header>
+          <h2>{p.name}</h2>
+          {p.kn && p.kn !== p.name && <p className="kn" lang="kn">{p.kn}</p>}
+          <p className="kind">{p.diet && <DietMark diet={p.diet} />}{p.cuisines.slice(0, 3).join(', ') || KINDS[p.kind].label}</p>
+        </header>
+        <ul className="figures">
+          {p.rating && <li><b>{p.rating.toFixed(1)}</b>{p.votes ? `${p.votes.toLocaleString('en-IN')} ratings` : 'rating'}</li>}
+          {pp && <li><b>{rupees(pp)}</b>a head</li>}
+          <li><b>{distanceText(p.km)}</b>{p.km <= 2 ? `${walkMinutes(p.km)} min walk` : 'from the office'}</li>
+        </ul>
+        {p.why && <p className="why">{p.why}.</p>}
+        {team && p.team && <p className="why"><b>For a team:</b> {p.team.note}{p.team.src && <> (<a href={p.team.src} target="_blank" rel="noreferrer">source</a>)</>}</p>}
+        {team && pp && (
           <div className="bill">
-            <div><b>{rupees(pp)}</b> a head</div>
             <Stepper value={people} min={1} max={60} onChange={setPeople} label="People" />
             <div className="bill-total">{people === 1 ? 'Just you' : `For ${people}`}<b><Count value={pp * people} format={rupees} /></b></div>
           </div>
-        ) : <p className="bill-none">No listed price. The Google Maps reviews usually show a menu.</p>}
-        {p.check && <p className="warn"><TriangleAlert size={17} aria-hidden /> One listing site marks this place as closed. Call or check Google Maps before you go.</p>}
-        <ul className="facts">
-          <li><Footprints size={18} aria-hidden /><span>{distanceText(p.km)} from the office{p.km <= 2 && `, about ${walkMinutes(p.km)} min on foot`}</span></li>
-          {hours && <li data-open={hours.open}><Clock size={18} aria-hidden /><span>{hours.text}</span></li>}
-          {p.order.length > 0 && <li><UtensilsCrossed size={18} aria-hidden /><span>Order the {p.order.join(', ')}</span></li>}
-          {p.vibes.length > 0 && <li><Info size={18} aria-hidden /><span>{p.vibes.join(', ')}</span></li>}
-          {(p.street || p.approx) && <li><MapPin size={18} aria-hidden /><span>{p.street}{p.approx && ' (the pin is approximate, so follow Directions)'}</span></li>}
-        </ul>
+        )}
+        {p.check && <p className="warn"><TriangleAlert size={17} aria-hidden /> We could not confirm that this place is still open. Call or check Google Maps before you go.</p>}
+        <a className="btn solid go" href={directionsUrl(p)} target="_blank" rel="noreferrer"><Navigation size={18} aria-hidden /> Directions</a>
+        <dl className="facts">
+          {p.order.length > 0 && <div><dt>Order</dt><dd>{p.order.join(', ')}</dd></div>}
+          {hours && <div data-open={hours.open}><dt>Hours</dt><dd>{hours.text}</dd></div>}
+          {p.alcohol !== undefined && <div><dt>Drinks</dt><dd>{p.alcohol ? 'Serves alcohol' : 'No alcohol'}</dd></div>}
+          {p.vibes.length > 0 && <div><dt>Known for</dt><dd>{p.vibes.join(', ')}</dd></div>}
+          {p.editor && <div><dt>Gaurav’s pick</dt><dd>{EDITOR[p.editor]}</dd></div>}
+          {p.gem && <div><dt>Tip from</dt><dd><a href={p.gem} target="_blank" rel="noreferrer">{site(p.gem)}</a></dd></div>}
+          {p.street && <div><dt>Address</dt><dd>{p.street}</dd></div>}
+        </dl>
         <div className="actions">
-          <a className="btn solid" href={directionsUrl(p)} target="_blank" rel="noreferrer"><Navigation size={17} aria-hidden /> Directions</a>
-          <a className="btn" href={reviewsUrl(p)} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden /> Reviews</a>
-          <button type="button" className="btn" onClick={async () => { if (await onCopy()) { setCopied(true); setTimeout(() => setCopied(false), 1800) } }}>{copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? 'Copied' : 'Copy for Slack'}</button>
-          {p.phone && <a className="btn" href={`tel:${p.phone.split(/[;,]/)[0].replace(/[^+\d]/g, '')}`}><Phone size={16} aria-hidden /> Call</a>}
-          {p.web && <a className="btn" href={p.web} target="_blank" rel="noreferrer"><Globe size={16} aria-hidden /> Website</a>}
+          <a href={reviewsUrl(p)} target="_blank" rel="noreferrer">Google Maps</a>
+          {p.ig && <a href={`https://www.instagram.com/${p.ig}/`} target="_blank" rel="noreferrer">Instagram</a>}
+          {p.web && !p.web.includes('instagram.com') && <a href={p.web} target="_blank" rel="noreferrer">Website</a>}
+          {p.phone && <a href={`tel:${p.phone.split(/[;,]/)[0].replace(/[^+\d]/g, '')}`}>Call</a>}
+          <button type="button" onClick={async () => { if (await onCopy()) { setCopied(true); setTimeout(() => setCopied(false), 1800) } }}>{copied ? 'Copied' : 'Copy for Slack'}</button>
         </div>
-        {(source || p.ratingSrc) && <p className="fine">
-          {source && <>Listed at {rupees(p.two!)} for two on <a href={p.src} target="_blank" rel="noreferrer">{source}</a>. </>}
-          {p.ratingSrc && <>Rating from <a href={p.ratingSrc} target="_blank" rel="noreferrer">{new URL(p.ratingSrc).hostname.replace(/^www\./, '')}</a>. </>}
-          {source && p.ratingSrc ? 'Both may' : 'It may'} have changed since.</p>}
+        {(p.src || p.ratingSrc || p.imgSrc) && <p className="fine">
+          {[p.src && <>Price from <Site url={p.src} /></>, p.ratingSrc && <>rating from <Site url={p.ratingSrc} /></>, p.imgSrc && <>photo from <Site url={p.imgSrc} /></>].filter(Boolean).map((x, i) => <span key={i}>{i > 0 && ', '}{x}</span>)}. Prices and ratings may have changed.</p>}
       </div>
     </article>
   )
 }
+
+const site = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+function Site({ url }: { url: string }) { return <a href={url} target="_blank" rel="noreferrer">{site(url)}</a> }

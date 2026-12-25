@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
-import { AREAS, CUISINES, MAX_BUDGET, RATINGS, VIBES, perHead, search, type Filters, type Place } from './lib'
+import { AREAS, CUISINES, KINDS, MAX_BUDGET, RATINGS, VIBES, perHead, search, type Filters, type Place } from './lib'
 import { phone, useDismiss } from './sheet'
 import { BudgetSlider, Chip, Count, DietMark, Segments } from './ui'
 
@@ -38,6 +38,7 @@ export function FilterPanel({ facet, f, all, count, set, onClose, onClear }: {
       diet: { any: count({ diet: 'any' }), veg: count({ diet: 'veg' }), both: count({ diet: 'both' }) },
       drinks: { any: count({ drinks: 'any' }), yes: count({ drinks: 'yes' }), no: count({ drinks: 'no' }) },
       cuisine: Object.fromEntries(CUISINES.flatMap((g) => g.items).map((c) => [c, count({ cuisines: [c] })])),
+      kind: Object.fromEntries(Object.keys(KINDS).map((k) => [k, count({ kinds: [k] })])),
       anywhere: count({ areas: [] }),
       area: Object.fromEntries(AREAS.map((a) => [a, count({ areas: [a] })])),
       vibe: Object.fromEntries(VIBES.map((v) => [v, count({ vibes: f.vibes.includes(v) ? f.vibes : [...f.vibes, v] })])),
@@ -57,6 +58,10 @@ export function FilterPanel({ facet, f, all, count, set, onClose, onClear }: {
       </header>
       <div className="filter-body">
         {n && <>
+          <section>
+            <h3>Type of place</h3>
+            <div className="chips">{Object.entries(KINDS).map(([k, x]) => <Chip key={k} on={f.kinds.includes(k)} n={n.kind[k]} onClick={() => set({ kinds: flip(f.kinds, k) })}>{x.many}</Chip>)}</div>
+          </section>
           <section data-facet="areas">
             <h3>Area</h3>
             <Segments label="Area" value={f.areas.length === 1 ? f.areas[0] : 'both'} onChange={(a) => set({ areas: a === 'both' ? [] : [a] })} options={[

@@ -3,7 +3,7 @@ export const MAX_BUDGET = 1300
 /** Where the budget slider goes when someone picks "Cheap & good". */
 export const CHEAP = 250
 
-export type Kind = 'eat' | 'cafe' | 'sweet' | 'bar' | 'club'
+export type Kind = 'eat' | 'cafe' | 'sweet' | 'bar'
 
 export interface Place {
   id: string; name: string; kn?: string; lat: number; lon: number; km: number
@@ -12,30 +12,44 @@ export interface Place {
   rating?: number; votes?: number; ratingSrc?: string
   /** Listed cost for two. */
   two?: number; src?: string
+  /** The part of Gaurav's list it is on. */
+  editor?: keyof typeof EDITOR
+  /** A write-up that recommends it. */
+  gem?: string
+  /** Preview photo that the listing page publishes for links to it, and that page. */
+  img?: string
+  imgSrc?: string
+  /** The restaurant's own Instagram account. */
+  ig?: string
   why?: string; order: string[]; vibes: string[]; check?: true
+  /** Suits a team of about 8 to 20, and why. `sure` means the evidence is strong, `thin` that it is weak. */
+  team?: { lunch?: true; dinner?: true; note: string; sure?: true; thin?: true; src?: string }
   /** The pin is on the right street, not the exact door. */
   approx?: true
   hours?: [number, number][]; phone?: string; web?: string
 }
 
-export const KINDS: Record<Kind, { label: string; color: string }> = {
-  eat: { label: 'Restaurant', color: '#0b6b4f' },
-  cafe: { label: 'Café', color: '#7a4a2a' },
-  sweet: { label: 'Bakery & desserts', color: '#c2255c' },
-  bar: { label: 'Bar & brewery', color: '#6d28a8' },
-  club: { label: 'Club', color: '#3730c9' },
+/** Colours tell the types apart on the map: `color` by day, `glow` on the night map. */
+export const KINDS: Record<Kind, { label: string; many: string; color: string; glow: string }> = {
+  eat: { label: 'Restaurant', many: 'Restaurants', color: '#157a4a', glow: '#74d6a0' },
+  cafe: { label: 'Café', many: 'Coffee', color: '#8f4a1c', glow: '#e6ad7c' },
+  sweet: { label: 'Bakery & desserts', many: 'Desserts', color: '#d4367a', glow: '#ff9ac2' },
+  bar: { label: 'Bar, brewery & club', many: 'Bars & clubs', color: '#6a3ec2', glow: '#c0a5ff' },
 }
 
-export type Occasion = 'all' | 'cheap' | 'quick' | 'lunch' | 'dinner' | 'drinks' | 'coffee' | 'sweet'
+/** Gaurav's own list, in his order. A place joins it with `editor` in picks.json. */
+export const EDITOR = {
+  veg: 'Veg so good, nobody misses the chicken', brunch: 'Brunch worth setting an alarm for', south: 'South Indian, done right', pizza: 'Pizza. Unmatched.', party: 'Big night out? Start here',
+}
+
+export type Occasion = 'all' | 'editor' | 'cheap' | 'quick' | 'lunch' | 'dinner'
 export const OCCASIONS: { id: Occasion; label: string; hint: string }[] = [
   { id: 'all', label: 'Best picks', hint: 'Picked on ratings and local write-ups' },
+  { id: 'editor', label: 'Editor’s picks', hint: 'Gaurav’s own list' },
   { id: 'cheap', label: 'Cheap eats', hint: 'Proper food at everyday prices' },
-  { id: 'quick', label: 'Near office', hint: 'Within 2.5 km, for when the next meeting is close' },
-  { id: 'lunch', label: 'Team lunch', hint: 'Places that suit a group, without the bar crowd. Call ahead for a table' },
-  { id: 'dinner', label: 'Team dinner', hint: 'Places that suit a group, breweries included. Call ahead for a table' },
-  { id: 'drinks', label: 'Drinks', hint: 'Breweries, pubs, bars and a dance floor' },
-  { id: 'coffee', label: 'Coffee', hint: 'Cafés for a break or a one-on-one' },
-  { id: 'sweet', label: 'Dessert', hint: 'Ice cream, cakes and mithai' },
+  { id: 'quick', label: 'Near office', hint: 'Within 1.5 km, for when the next meeting is close' },
+  { id: 'lunch', label: 'Team lunch', hint: 'Room for a team, and open for lunch. Call ahead for a table' },
+  { id: 'dinner', label: 'Team dinner', hint: 'Room for a team, breweries included. Call ahead for a table' },
 ]
 
 export const CUISINES: { group: string; items: string[] }[] = [
@@ -50,11 +64,11 @@ export const VIBES = ['Good for groups', 'Outdoor seating', 'Rooftop', 'Buffet',
 
 export interface Filters {
   q: string; occasion: Occasion; diet: 'any' | 'veg' | 'both'; drinks: 'any' | 'yes' | 'no'
-  cuisines: string[]; budget: number; areas: string[]; vibes: string[]
+  kinds: string[]; cuisines: string[]; budget: number; areas: string[]; vibes: string[]
   rating: number; open: boolean; sort: 'best' | 'near' | 'cheap'
 }
 export const DEFAULTS: Filters = {
-  q: '', occasion: 'all', diet: 'any', drinks: 'any', cuisines: [], budget: MAX_BUDGET,
+  q: '', occasion: 'all', diet: 'any', drinks: 'any', kinds: [], cuisines: [], budget: MAX_BUDGET,
   areas: [], vibes: [], rating: 0, open: false, sort: 'best',
 }
 
@@ -138,17 +152,13 @@ export function understand(q: string): { patch: Partial<Filters>; labels: string
 }
 
 function occasionFits(p: Place, o: Occasion) {
-  const group = p.vibes.some((v) => v === 'Good for groups' || v === 'Buffet' || v === 'Private room')
-  const bar = p.kind === 'bar' || p.kind === 'club'
   switch (o) {
     case 'all': return true
+    case 'editor': return !!p.editor
     case 'cheap': return p.kind === 'eat'
-    case 'quick': return p.km <= 2.5 && !bar
-    case 'lunch': return group && !bar
-    case 'dinner': return group
-    case 'drinks': return bar
-    case 'coffee': return p.kind === 'cafe'
-    case 'sweet': return p.kind === 'sweet'
+    case 'quick': return p.km <= 1.5
+    case 'lunch': return !!p.team?.lunch
+    case 'dinner': return !!p.team?.dinner
   }
 }
 
@@ -158,6 +168,29 @@ export const score = (p: Place) => {
   return ((p.rating ?? 4) * votes + 4.1 * 300) / (votes + 300) - (p.check ? 0.4 : 0)
 }
 
+/** Letters to add, drop or change to turn one word into the other. */
+function edits(a: string, b: string) {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i]
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    row = next
+  }
+  return row[b.length]
+}
+/** Close enough to be the same name spelled by ear: "Kalpana" for "Kalpaney". Short words must match. */
+const soundsLike = (w: string, name: string) => {
+  const slack = w.length >= 7 ? 2 : w.length >= 5 ? 1 : 0
+  return slack > 0 && name.split(' ').some((n) => n[0] === w[0] && edits(w, n) <= slack)
+}
+
+const DIGIT: Record<string, string> = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five' }
+/** Every typed word is in the name itself, reading "2" and "two" as the same. */
+const namedBy = (words: string[], p: Place) => {
+  const name = plain(p.name)
+  return words.length > 0 && words.every((w) => name.includes(w) || (DIGIT[w] !== undefined && name.split(' ').includes(DIGIT[w])))
+}
+
 const any = (want: string[], have: string[]) => !want.length || want.some((x) => have.includes(x))
 
 export function search(all: Place[], f: Filters, now = weekMinute()): Place[] {
@@ -165,12 +198,11 @@ export function search(all: Place[], f: Filters, now = weekMinute()): Place[] {
   // Typed limits narrow what the filters already say. They never widen it.
   const g: Filters = { ...f, ...patch, budget: Math.min(f.budget, patch.budget ?? MAX_BUDGET), occasion: f.occasion === 'all' ? patch.occasion ?? 'all' : f.occasion, vibes: f.vibes, cuisines: f.cuisines }
   // Nobody crosses town for a weekday lunch, so distance counts for more there.
-  const far = f.occasion === 'lunch' ? 0.12 : 0.04
-  const found = all.filter((p) => {
+  const matching = (loose: boolean) => all.filter((p) => {
     if (!occasionFits(p, g.occasion)) return false
     if (g.diet !== 'any' && p.diet !== g.diet) return false
     if (g.drinks !== 'any' && p.alcohol !== (g.drinks === 'yes')) return false
-    if (!any(g.cuisines, p.cuisines) || !any(patch.cuisines ?? [], p.cuisines) || !any(g.areas, [p.area])) return false
+    if (!any(g.cuisines, p.cuisines) || !any(patch.cuisines ?? [], p.cuisines) || !any(g.areas, [p.area]) || !any(g.kinds, [p.kind])) return false
     // Every chosen extra has to hold: "rooftop" and "live music" means both.
     if (![...g.vibes, ...(patch.vibes ?? [])].every((v) => p.vibes.includes(v))) return false
     if (g.rating && (p.rating ?? 0) < g.rating) return false
@@ -178,16 +210,25 @@ export function search(all: Place[], f: Filters, now = weekMinute()): Place[] {
     const pp = perHead(p)
     if (g.budget < MAX_BUDGET && (pp === undefined || pp > g.budget)) return false
     if (words.length) {
-      const hay = plain([p.name, p.kn, p.area, KINDS[p.kind].label, p.why, p.street, ...p.cuisines, ...p.order, ...p.vibes].filter(Boolean).join(' '))
-      if (!words.every((w) => hay.includes(w) || DISH.some(([re, c]) => re.test(w) && p.cuisines.includes(c)))) return false
+      const hay = plain([p.name, p.kn, p.area, p.vibes.includes('Dance floor') ? 'club' : '', p.kind === 'bar' ? 'bar brewery' : KINDS[p.kind].label, p.why, p.street, ...p.cuisines, ...p.order, ...p.vibes].filter(Boolean).join(' '))
+      if (!words.every((w) => hay.includes(w) || namedBy([w], p) || (loose && soundsLike(w, plain(p.name))) || DISH.some(([re, c]) => re.test(w) && p.cuisines.includes(c)))) return false
     }
     return true
   })
+  const exact = matching(false)
+  // Only guess at spelling when what they typed finds nothing.
+  const found = exact.length || !words.length ? exact : matching(true)
+  // The list goes by the rating it shows. A rating from a handful of people waits behind the rest.
+  const stars = (p: Place) => (p.votes !== undefined && p.votes < 20 ? 0 : p.rating ?? 0)
+  // Among equal ratings, a place proven to work for a team comes first.
+  const proven = (p: Place) => ((f.occasion === 'lunch' || f.occasion === 'dinner') ? (p.team?.sure ? 0.3 : p.team?.thin ? -0.3 : 0) : 0)
   const cost = (p: Place) => p.two ?? Infinity
   return found.sort((a, b) =>
+    Number(namedBy(words, b)) - Number(namedBy(words, a)) || (
     f.sort === 'near' ? a.km - b.km
     : f.sort === 'cheap' ? (cost(a) === cost(b) ? a.km - b.km : cost(a) - cost(b))
-    : score(b) - b.km * far - (score(a) - a.km * far) || a.km - b.km)
+    // Places with a photo lead. Nearest and Cheapest stay true to their names.
+    : Number(!!b.img) - Number(!!a.img) || stars(b) - stars(a) || proven(b) - proven(a) || score(b) - score(a) || a.km - b.km))
 }
 
 export interface Applied { key: string; label: string; clear: Partial<Filters> }
@@ -195,6 +236,7 @@ export interface Applied { key: string; label: string; clear: Partial<Filters> }
 /** What is switched on, in words, each with the change that undoes it. */
 export function applied(f: Filters): Applied[] {
   const out: Applied[] = []
+  if (f.kinds.length) out.push({ key: 'kinds', label: summary(f.kinds.map((k) => KINDS[k as Kind].many)), clear: { kinds: [] } })
   if (f.diet !== 'any') out.push({ key: 'diet', label: f.diet === 'veg' ? 'Pure veg' : 'Serves non-veg', clear: { diet: 'any' } })
   if (f.drinks !== 'any') out.push({ key: 'drinks', label: f.drinks === 'yes' ? 'Serves alcohol' : 'No alcohol', clear: { drinks: 'any' } })
   if (f.cuisines.length) out.push({ key: 'cuisines', label: summary(f.cuisines), clear: { cuisines: [] } })
@@ -228,6 +270,7 @@ export function toParams(f: Filters, place?: string) {
   const q = new URLSearchParams()
   if (f.q) q.set('q', f.q)
   if (f.occasion !== 'all') q.set('for', f.occasion)
+  if (f.kinds.length) q.set('type', f.kinds.join('|'))
   if (f.diet !== 'any') q.set('diet', f.diet)
   if (f.drinks !== 'any') q.set('drinks', f.drinks)
   if (f.budget < MAX_BUDGET) q.set('budget', String(f.budget))
@@ -236,7 +279,6 @@ export function toParams(f: Filters, place?: string) {
   if (f.areas.length) q.set('area', f.areas.join('|'))
   if (f.vibes.length) q.set('with', f.vibes.join('|'))
   if (f.open) q.set('open', '1')
-  if (f.sort !== 'best') q.set('sort', f.sort)
   if (place) q.set('place', place)
   return q.toString()
 }
@@ -254,8 +296,9 @@ export function fromParams(text: string) {
     occasion: one('for', OCCASIONS.map((o) => o.id), 'all'),
     diet: one('diet', ['any', 'veg', 'both'], 'any'), drinks: one('drinks', ['any', 'yes', 'no'], 'any'),
     budget: num('budget', 50, MAX_BUDGET), rating: RATINGS.find((r) => String(r) === q.get('rated')) ?? 0,
-    cuisines: pick('cuisine', ALL_CUISINES), areas: pick('area', AREAS), vibes: pick('with', VIBES),
-    open: q.has('open'), sort: one('sort', ['best', 'near', 'cheap'], 'best'),
+    // Drinks, coffee and dessert were tabs once. Links to them open the matching type.
+    kinds: ({ drinks: ['bar'], coffee: ['cafe'], sweet: ['sweet'] } as Record<string, string[]>)[q.get('for') ?? ''] ?? pick('type', Object.keys(KINDS)), cuisines: pick('cuisine', ALL_CUISINES), areas: pick('area', AREAS), vibes: pick('with', VIBES),
+    open: q.has('open'),
   }
   return { filters, place: q.get('place') ?? undefined }
 }

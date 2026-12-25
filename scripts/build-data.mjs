@@ -36,7 +36,7 @@ const ALSO = { Punjabi: 'North Indian', 'Mughlai & kebabs': 'North Indian', Andh
 
 const kindOf = (p) => {
   const c = p.cuisines
-  if (p.vibes.includes('Dance floor')) return 'club'
+  if (p.vibes.includes('Dance floor')) return 'bar'
   if (c[0] === 'Bar food') return 'bar'
   if (c[0] === 'Cafe') return 'cafe'
   if (c[0] === 'Bakery & desserts') return 'sweet'
@@ -48,8 +48,10 @@ const AREAS = ['JP Nagar', 'Jayanagar']
 
 const places = []
 const skipped = []
+const shut = []
 picks.forEach((p, i) => {
   if (!AREAS.includes(p.area)) return
+  if (p.closed) { shut.push(p.name); return }
   const e = p.osm_id && osm.get(p.osm_id)
   const at = e ?? p.at
   if (!at) { skipped.push(`${p.name} (no location)`); return }
@@ -63,8 +65,8 @@ picks.forEach((p, i) => {
     diet: p.diet ?? undefined, alcohol: p.alcohol ?? undefined,
     rating: p.rating ?? undefined, votes: p.rating_count ?? undefined, ratingSrc: p.rating ? url(p.rating_source) : undefined,
     two: p.cost_for_two ?? undefined, src: p.cost_for_two ? url(p.price_source) : undefined,
-    why: p.why || undefined, order: p.order, vibes: p.vibes, check: p.check || undefined,
-    hours: weekly(t.opening_hours), phone: t.phone ?? t['contact:phone'], web: url(t.website ?? t['contact:website']) ?? url(t['contact:instagram']),
+    why: p.why || undefined, gem: url(p.gem), editor: p.editor, img: url(p.photo?.url), imgSrc: url(p.photo?.page), ig: /^[\w.]{1,30}$/.test(p.instagram ?? '') ? p.instagram : undefined, order: p.order, vibes: p.vibes, team: p.team?.lunch || p.team?.dinner ? { lunch: p.team.lunch || undefined, dinner: p.team.dinner || undefined, note: p.team.note, sure: p.team.sure || undefined, thin: p.team.thin, src: url(p.team.source) } : undefined, check: p.check || undefined,
+    hours: weekly(t.opening_hours ?? p.hours), phone: t.phone ?? t['contact:phone'] ?? p.phone, web: url(t.website ?? t['contact:website']) ?? url(t['contact:instagram']) ?? url(p.website),
   })
 })
 places.sort((a, b) => a.km - b.km)
@@ -73,4 +75,5 @@ const has = (k) => places.filter((p) => p[k] !== undefined).length
 console.log(`${places.length} places. Known: diet ${has('diet')}, alcohol ${has('alcohol')}, price ${has('two')}, rating ${has('rating')}, hours ${has('hours')}`)
 const tally = (fn) => Object.entries(places.flatMap(fn).reduce((o, k) => ({ ...o, [k]: (o[k] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')
 console.log(tally((p) => p.area)); console.log(tally((p) => p.kind)); console.log(tally((p) => p.cuisines)); console.log(tally((p) => p.vibes))
+if (shut.length) console.log('closed, left out:', shut.join('; '))
 if (skipped.length) console.log('skipped:', skipped.join('; '))

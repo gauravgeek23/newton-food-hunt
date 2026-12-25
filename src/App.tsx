@@ -174,7 +174,7 @@ export function App() {
       <aside ref={panel} className="panel" aria-label="Find a place">
         <header className="board" {...drag}>
           <span className="grab" aria-hidden />
-          <div className="brand"><h1><Logo /></h1><p>The food map for everyone at Newton School and Newton School of Technology</p></div>
+          <div className="brand"><h1><Logo /></h1><p>The food map for everyone at Newton School</p></div>
           <div className="search">
             <Search size={18} aria-hidden />
             <input ref={query} type="search" enterKeyHint="search" autoComplete="off" placeholder="Try “pure veg under 300”" aria-label="Search by dish, cuisine, price or name" value={f.q}

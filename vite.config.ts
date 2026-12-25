@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -5,6 +7,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // Changes with the list, so a browser never pairs a new app with an old cached list.
+  define: { __PLACES__: JSON.stringify(createHash('sha256').update(readFileSync('public/places.json')).digest('hex').slice(0, 10)) },
   server: { port: 5180, strictPort: true },
   preview: { port: 5181, strictPort: true },
   optimizeDeps: { exclude: ['maplibre-gl'] },

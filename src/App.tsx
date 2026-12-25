@@ -54,7 +54,7 @@ export function App() {
 
   const loadPlaces = useCallback(() => {
     setFailed(false)
-    fetch('./places.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then(setData).catch(() => setFailed(true))
+    fetch(`./places.json?v=${__PLACES__}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then(setData).catch(() => setFailed(true))
   }, [])
   useEffect(loadPlaces, [loadPlaces])
 
